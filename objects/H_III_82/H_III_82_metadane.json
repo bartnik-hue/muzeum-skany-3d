@@ -1,0 +1,129 @@
+{
+  "inventory_number": "H_III_82",
+  "object_name": "Obiekt muzealny H_III_82 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód, materiał metalu PBR))",
+  "digitization_date": "2026:11:28 23:26:15",
+  "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
+  "method_and_equipment": {
+    "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
+    "camera_make": "Canon",
+    "camera_model": "Canon EOS R5 C",
+    "lens": "EF100mm f/2.8L Macro IS USM",
+    "image_resolution_px": [
+      8192,
+      5464
+    ],
+    "calibration_targets": "Przymiar L-kształtny (_D1A2917.jpg) + ColorChecker Passport"
+  },
+  "software": {
+    "photogrammetry": "RealityScan 2.2.0.119430",
+    "postprocessing_qa": "Blender 5.2 / Python 3.14 / RemBG 2.0.88"
+  },
+  "photos": {
+    "total_in_set": 546,
+    "registered": 545
+  },
+  "point_cloud": {
+    "file": "01_Chmura_Punktow/H_III_82_chmura_punktow.xyz",
+    "format": "XYZRGB (ASCII, X Y Z R G B)",
+    "points_count": 12000000,
+    "web_points_count": 297913,
+    "unit": "m",
+    "web_spacing_mm": {
+      "global_median_mm": 0.1671,
+      "global_p95_mm": 0.277
+    },
+    "spacing_3_regions_mm": [
+      {
+        "name": "Obszar 1: Góra obiektu",
+        "center_m": [
+          -0.006468011997640133,
+          -0.0095195472240448,
+          0.1944165974855423
+        ],
+        "radius_mm": 25.0,
+        "count": 888413,
+        "median_mm": 0.021,
+        "p95_mm": 0.0434
+      },
+      {
+        "name": "Obszar 2: Część środkowa",
+        "center_m": [
+          -0.0055222101509571075,
+          -0.019179396331310272,
+          0.09954904019832611
+        ],
+        "radius_mm": 25.0,
+        "count": 1259673,
+        "median_mm": 0.021,
+        "p95_mm": 0.0436
+      },
+      {
+        "name": "Obszar 3: Dolna partia / podstawa",
+        "center_m": [
+          -0.019717160612344742,
+          -0.024489648640155792,
+          0.0471830815076828
+        ],
+        "radius_mm": 25.0,
+        "count": 1029297,
+        "median_mm": 0.0209,
+        "p95_mm": 0.0436
+      }
+    ]
+  },
+  "models": {
+    "high_poly": {
+      "file": "02_Model_Archiwalny_HighPoly/H_III_82_highpoly.obj",
+      "triangles": 13165787,
+      "vertices": 6585917,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "8192x8192",
+          "format": "PNG"
+        }
+      ]
+    },
+    "low_poly": {
+      "file": "03_Model_Uzytkowy_LowPoly/H_III_82_lowpoly.glb",
+      "file_size_mb": 14.79,
+      "triangles": 279999,
+      "vertices": 140688,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "4096x4096",
+          "format": "JPG (Q=92)"
+        }
+      ],
+      "deviation_vs_highpoly_mm": {
+        "tol_mm": 1.0,
+        "median_mm": 0.0333,
+        "mean_mm": 0.0391,
+        "p95_mm": 0.0794,
+        "p99_mm": 0.139,
+        "max_mm": 1.5969,
+        "within_tol_pct": 99.992
+      }
+    },
+    "stl_export": {
+      "file": "04_Eksport_Geometrii/H_III_82_geometria.stl",
+      "format": "Binary STL",
+      "triangles": 13165787,
+      "unit": "m"
+    }
+  },
+  "scale": {
+    "unit": "m (1 jednostka = 1 metr)",
+    "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (29.79 px/mm -> -defineDistance + -update w RealityScan).",
+    "dimensions_model_mm": {
+      "height_Z": 223.52,
+      "width_X": 64.01,
+      "depth_Y": 50.2
+    }
+  },
+  "interpolated_or_filled_areas": [
+    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i pusty spód bez zamykania otworów.",
+    "Zmodyfikowany model HighPoly (.obj) z przypisanym materiałem metalu (Metallic = 1.0, Roughness = 0.4) przeniesionym do modelu użytkowego LowPoly GLB."
+  ]
+}

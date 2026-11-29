@@ -2,7 +2,7 @@
   "collectionTitle": "Cyfrowe Archiwum Muzealne 3D",
   "institution": "Digitalizacja 3D obiektów zabytkowych",
   "archiveBaseUrl": "",
-  "cacheVersion": "20261128-2326",
+  "cacheVersion": "20261129-0925",
   "objects": [
     {
       "id": "MPŁW_E_1212",
@@ -47,8 +47,8 @@
         "lowPolyGlb": {
           "triangles": "325 674 trójkątów",
           "vertices": "162 786 wierzchołków",
-          "fileSize": "15,06 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (4,58 MB)"
+          "fileSize": "17,70 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "72 066 560 trójkątów",
@@ -168,8 +168,8 @@
         "lowPolyGlb": {
           "triangles": "300 000 trójkątów",
           "vertices": "150 000 wierzchołków",
-          "fileSize": "25,85 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,07 MB)"
+          "fileSize": "28,20 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "8 939 577 trójkątów",
@@ -294,8 +294,8 @@
         "lowPolyGlb": {
           "triangles": "229 999 trójkątów",
           "vertices": "115 003 wierzchołków",
-          "fileSize": "8,94 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,09 MB)"
+          "fileSize": "11,31 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "7 680 326 trójkątów",
@@ -420,8 +420,8 @@
         "lowPolyGlb": {
           "triangles": "219 999 trójkątów",
           "vertices": "109 994 wierzchołków",
-          "fileSize": "9,07 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,42 MB)"
+          "fileSize": "11,65 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "11 856 323 trójkątów",
@@ -546,8 +546,8 @@
         "lowPolyGlb": {
           "triangles": "250 000 trójkątów",
           "vertices": "125 004 wierzchołków",
-          "fileSize": "9,98 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,38 MB)"
+          "fileSize": "12,75 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "22 811 913 trójkątów",
@@ -672,8 +672,8 @@
         "lowPolyGlb": {
           "triangles": "219 999 trójkątów",
           "vertices": "110 001 wierzchołków",
-          "fileSize": "8,77 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,37 MB)"
+          "fileSize": "11,75 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "9 557 371 trójkątów",
@@ -798,8 +798,8 @@
         "lowPolyGlb": {
           "triangles": "280 000 trójkątów",
           "vertices": "139 995 wierzchołków",
-          "fileSize": "11,08 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,46 MB)"
+          "fileSize": "13,45 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "29 421 078 trójkątów",
@@ -924,8 +924,8 @@
         "lowPolyGlb": {
           "triangles": "250 000 trójkątów",
           "vertices": "125 000 wierzchołków",
-          "fileSize": "10,40 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,55 MB)"
+          "fileSize": "12,93 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "20 690 272 trójkątów",
@@ -1050,8 +1050,8 @@
         "lowPolyGlb": {
           "triangles": "260 000 trójkątów",
           "vertices": "129 998 wierzchołków",
-          "fileSize": "11,27 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,86 MB)"
+          "fileSize": "14,29 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "34 959 797 trójkątów",
@@ -1176,8 +1176,8 @@
         "lowPolyGlb": {
           "triangles": "240 000 trójkątów",
           "vertices": "120 003 wierzchołków",
-          "fileSize": "9,88 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,51 MB)"
+          "fileSize": "12,48 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "14 537 351 trójkątów",
@@ -1302,8 +1302,8 @@
         "lowPolyGlb": {
           "triangles": "280 000 trójkątów",
           "vertices": "139 992 wierzchołków",
-          "fileSize": "11,82 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,82 MB)"
+          "fileSize": "14,85 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "29 879 010 trójkątów",
@@ -1428,8 +1428,8 @@
         "lowPolyGlb": {
           "triangles": "230 000 trójkątów",
           "vertices": "115 002 wierzchołków",
-          "fileSize": "10,12 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (3,07 MB)"
+          "fileSize": "13,27 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "13 813 207 trójkątów",
@@ -1554,8 +1554,8 @@
         "lowPolyGlb": {
           "triangles": "229 999 trójkątów",
           "vertices": "115 000 wierzchołków",
-          "fileSize": "8,97 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,20 MB)"
+          "fileSize": "11,21 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "10 748 415 trójkątów",
@@ -1680,8 +1680,8 @@
         "lowPolyGlb": {
           "triangles": "269 999 trójkątów",
           "vertices": "134 996 wierzchołków",
-          "fileSize": "11,07 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,74 MB)"
+          "fileSize": "13,96 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "19 572 037 trójkątów",
@@ -1806,8 +1806,8 @@
         "lowPolyGlb": {
           "triangles": "220 000 trójkątów",
           "vertices": "109 989 wierzchołków",
-          "fileSize": "9,18 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,52 MB)"
+          "fileSize": "11,67 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "11 011 650 trójkątów",
@@ -1932,8 +1932,8 @@
         "lowPolyGlb": {
           "triangles": "209 999 trójkątów",
           "vertices": "105 066 wierzchołków",
-          "fileSize": "8,40 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,24 MB)"
+          "fileSize": "10,53 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "7 936 836 trójkątów",
@@ -2058,8 +2058,8 @@
         "lowPolyGlb": {
           "triangles": "260 000 trójkątów",
           "vertices": "130 001 wierzchołków",
-          "fileSize": "10,26 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,42 MB)"
+          "fileSize": "12,57 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "20 459 788 trójkątów",
@@ -2184,8 +2184,8 @@
         "lowPolyGlb": {
           "triangles": "259 999 trójkątów",
           "vertices": "129 996 wierzchołków",
-          "fileSize": "10,04 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,35 MB)"
+          "fileSize": "12,29 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "16 908 453 trójkątów",
@@ -2310,8 +2310,8 @@
         "lowPolyGlb": {
           "triangles": "209 999 trójkątów",
           "vertices": "104 998 wierzchołków",
-          "fileSize": "8,16 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,00 MB)"
+          "fileSize": "10,16 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "6 282 057 trójkątów",
@@ -2436,8 +2436,8 @@
         "lowPolyGlb": {
           "triangles": "250 000 trójkątów",
           "vertices": "124 998 wierzchołków",
-          "fileSize": "9,63 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,23 MB)"
+          "fileSize": "11,83 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "11 203 751 trójkątów",
@@ -2562,8 +2562,8 @@
         "lowPolyGlb": {
           "triangles": "209 999 trójkątów",
           "vertices": "105 002 wierzchołków",
-          "fileSize": "8,30 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,05 MB)"
+          "fileSize": "10,63 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "7 264 724 trójkątów",
@@ -2688,8 +2688,8 @@
         "lowPolyGlb": {
           "triangles": "230 000 trójkątów",
           "vertices": "114 998 wierzchołków",
-          "fileSize": "9,25 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,22 MB)"
+          "fileSize": "11,45 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "15 171 474 trójkątów",
@@ -2814,8 +2814,8 @@
         "lowPolyGlb": {
           "triangles": "229 999 trójkątów",
           "vertices": "115 002 wierzchołków",
-          "fileSize": "9,38 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,38 MB)"
+          "fileSize": "12,12 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "13 951 041 trójkątów",
@@ -2940,8 +2940,8 @@
         "lowPolyGlb": {
           "triangles": "210 000 trójkątów",
           "vertices": "105 002 wierzchołków",
-          "fileSize": "8,34 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,11 MB)"
+          "fileSize": "10,41 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "8 502 478 trójkątów",
@@ -3066,8 +3066,8 @@
         "lowPolyGlb": {
           "triangles": "240 000 trójkątów",
           "vertices": "119 997 wierzchołków",
-          "fileSize": "9,36 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,20 MB)"
+          "fileSize": "11,84 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "13 959 096 trójkątów",
@@ -3192,8 +3192,8 @@
         "lowPolyGlb": {
           "triangles": "269 999 trójkątów",
           "vertices": "135 000 wierzchołków",
-          "fileSize": "10,39 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,35 MB)"
+          "fileSize": "12,80 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "14 106 524 trójkątów",
@@ -3318,8 +3318,8 @@
         "lowPolyGlb": {
           "triangles": "219 999 trójkątów",
           "vertices": "110 000 wierzchołków",
-          "fileSize": "8,59 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,09 MB)"
+          "fileSize": "10,60 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "10 368 322 trójkątów",
@@ -3444,8 +3444,8 @@
         "lowPolyGlb": {
           "triangles": "209 999 trójkątów",
           "vertices": "104 996 wierzchołków",
-          "fileSize": "8,18 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,07 MB)"
+          "fileSize": "10,54 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "5 143 439 trójkątów",
@@ -3570,8 +3570,8 @@
         "lowPolyGlb": {
           "triangles": "220 000 trójkątów",
           "vertices": "110 001 wierzchołków",
-          "fileSize": "8,66 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,16 MB)"
+          "fileSize": "10,81 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "12 664 514 trójkątów",
@@ -3696,8 +3696,8 @@
         "lowPolyGlb": {
           "triangles": "270 000 trójkątów",
           "vertices": "135 027 wierzchołków",
-          "fileSize": "10,26 MB (.glb)",
-          "texture": "4096 × 4096 px JPG (2,09 MB)"
+          "fileSize": "12,31 MB (.glb)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, drewno)"
         },
         "stl": {
           "triangles": "11 262 607 trójkątów",
@@ -3785,7 +3785,7 @@
       "title": "Srebrna wieżyczka ażurowa (H_III_82)",
       "author": "Złotnictwo / zbiory muzealne",
       "category": "Srebrna wieżyczka ażurowa / złotnictwo",
-      "material": "Srebro (metal ażurowy, PBR Metallic 1.0 / Roughness 0.4)",
+      "material": "Srebro antyczne (metal ażurowy, PBR Metallic/Roughness/Normal)",
       "glbUrl": "objects/H_III_82/H_III_82_lowpoly.glb",
       "pointCloudUrl": "objects/H_III_82/H_III_82_chmura_punktow_web.ply",
       "highPolyUrl": "objects/H_III_82/highpoly/H_III_82_highpoly.zip",
@@ -3822,8 +3822,8 @@
         "lowPolyGlb": {
           "triangles": "279 999 trójkątów",
           "vertices": "140 688 wierzchołków",
-          "fileSize": "14,79 MB (.glb, Metallic=1.0, Roughness=0.4)",
-          "texture": "4096 × 4096 px JPG (2,52 MB)"
+          "fileSize": "18,18 MB (.glb, PBR ORM + Normal)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, srebro metaliczne)"
         },
         "stl": {
           "triangles": "13 165 787 trójkątów",

@@ -56,9 +56,22 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
-const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const envRoom = new RoomEnvironment();
+// Add subtle studio negative-fill panels so curved antique silver gets crisp dark/bright reflection bands
+const negFillMat = new THREE.MeshBasicMaterial({ color: 0x161412, side: THREE.DoubleSide });
+const negFillLeft = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 5.5), negFillMat);
+negFillLeft.position.set(-4.2, 1.8, 1.2);
+negFillLeft.lookAt(0, 1.5, 0);
+envRoom.add(negFillLeft);
+const negFillRight = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 5.0), negFillMat);
+negFillRight.position.set(4.5, 1.2, -1.8);
+negFillRight.lookAt(0, 1.5, 0);
+envRoom.add(negFillRight);
+const envTexture = pmrem.fromScene(envRoom, 0.012).texture;
+envRoom.dispose();
+negFillMat.dispose();
 scene.environment = envTexture;
-scene.environmentIntensity = 0.48;
+scene.environmentIntensity = 1.0;
 
 const camera = new THREE.PerspectiveCamera(40, 1, 0.005, 25);
 const controls = new OrbitControls(camera, canvas);
@@ -648,6 +661,12 @@ async function ensureMeshLoaded(obj, gen) {
       return null;
     }
 
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const isMetalObj = Boolean(
+      (obj.slug && obj.slug.startsWith('H_III')) ||
+      (obj.material && /srebro|metal/i.test(obj.material))
+    );
+
     root.traverse((child) => {
       if (child.isMesh) {
         child.castShadow = true;
@@ -656,8 +675,17 @@ async function ensureMeshLoaded(obj, gen) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((m) => {
             m.wireframe = isWireframe;
-            if (m.roughness !== undefined && m.roughness < 0.7) m.roughness = 0.85;
-            if (m.metalness !== undefined) m.metalness = 0.0;
+            // Preserve embedded PBR maps & factors (metalness, roughness, normalMap, aoMap)
+            const isMetalMat = isMetalObj || (m.metalness !== undefined && m.metalness > 0.5);
+            if (m.envMapIntensity !== undefined) {
+              m.envMapIntensity = isMetalMat ? 1.25 : 0.48;
+            }
+            for (const texKey of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) {
+              if (m[texKey]) {
+                m[texKey].anisotropy = maxAniso;
+              }
+            }
+            m.needsUpdate = true;
           });
         }
       }

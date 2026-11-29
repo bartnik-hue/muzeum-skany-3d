@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_84",
-  "object_name": "Obiekt muzealny H_III_84 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód, materiał metalu PBR))",
-  "digitization_date": "2026:11:29 10:39:54",
+  "object_name": "Obiekt muzealny H_III_84 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód, pełny model z 3 nóżkami + materiał metalu PBR))",
+  "digitization_date": "2026:11:29 11:50:47",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -26,56 +26,56 @@
     "file": "01_Chmura_Punktow/H_III_84_chmura_punktow.xyz",
     "format": "XYZRGB (ASCII, X Y Z R G B)",
     "points_count": 12000000,
-    "web_points_count": 210609,
+    "web_points_count": 331418,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.1663,
-      "global_p95_mm": 0.2779
+      "global_median_mm": 0.1676,
+      "global_p95_mm": 0.2773
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          0.010443296283483505,
-          -0.013110514730215073,
-          0.16376401484012604
+          0.005861120764166117,
+          -0.012129317037761211,
+          0.23043592274188995
         ],
         "radius_mm": 25.0,
-        "count": 1163567,
-        "median_mm": 0.0176,
-        "p95_mm": 0.0366
+        "count": 738460,
+        "median_mm": 0.0222,
+        "p95_mm": 0.0461
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          0.00674584973603487,
-          -0.017159946262836456,
-          0.09613576531410217
+          0.005299025680869818,
+          -0.018665825948119164,
+          0.1247909814119339
         ],
         "radius_mm": 25.0,
-        "count": 2698429,
-        "median_mm": 0.0176,
-        "p95_mm": 0.0366
+        "count": 967131,
+        "median_mm": 0.0222,
+        "p95_mm": 0.0462
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          0.00971204973757267,
-          -0.018765894696116447,
-          0.020287392660975456
+          0.002726943464949727,
+          -0.01980997994542122,
+          0.02643122896552086
         ],
         "radius_mm": 25.0,
-        "count": 1653335,
-        "median_mm": 0.0177,
-        "p95_mm": 0.0367
+        "count": 1323154,
+        "median_mm": 0.0222,
+        "p95_mm": 0.0462
       }
     ]
   },
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/H_III_84_highpoly.obj",
-      "triangles": 7036685,
-      "vertices": 3519602,
+      "triangles": 10364517,
+      "vertices": 5182376,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_84_lowpoly.glb",
-      "file_size_mb": 13.89,
+      "file_size_mb": 14.28,
       "triangles": 280000,
-      "vertices": 140375,
+      "vertices": 140080,
       "textures": [
         {
           "count": 1,
@@ -98,18 +98,18 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.025,
-        "mean_mm": 0.026,
-        "p95_mm": 0.0454,
-        "p99_mm": 0.0668,
-        "max_mm": 0.7485,
-        "within_tol_pct": 100.0
+        "median_mm": 0.039,
+        "mean_mm": 0.0441,
+        "p95_mm": 0.0825,
+        "p99_mm": 0.1174,
+        "max_mm": 4.2546,
+        "within_tol_pct": 99.962
       }
     },
     "stl_export": {
       "file": "04_Eksport_Geometrii/H_III_84_geometria.stl",
       "format": "Binary STL",
-      "triangles": 7036685,
+      "triangles": 10364517,
       "unit": "m"
     }
   },
@@ -117,13 +117,13 @@
     "unit": "m (1 jednostka = 1 metr)",
     "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (26.80 px/mm -> -defineDistance + -update w RealityScan).",
     "dimensions_model_mm": {
-      "height_Z": 197.01,
-      "width_X": 62.41,
-      "depth_Y": 39.51
+      "height_Z": 263.67,
+      "width_X": 71.27,
+      "depth_Y": 60.57
     }
   },
   "interpolated_or_filled_areas": [
-    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i pusty spód bez zamykania otworów.",
-    "Model HighPoly (.obj/.stl) wyeksportowany po ręcznej edycji i oczyszczeniu w Blenderze (H_III_84_highpoly.blend) z pełnym materiałem PBR srebra antycznego (Metallic/Roughness/Normal) przeniesionym do HighPoly MTL i LowPoly GLB."
+    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i pusty spód dzwonowatej stopy na 3 nóżkach bez zamykania otworów.",
+    "Pełna rekonstrukcja HighPoly w RealityScan 2.2 (MVS Normal ds=2, 10,36 mln trójk.) po korekcie boxa rekonstrukcyjnego + chirurgiczne oczyszczenie skrawków obrotnicy pod końcami nóżek w Blenderze + pełny materiał PBR srebra antycznego (Metallic/Roughness/Normal) w HighPoly MTL i LowPoly GLB."
   ]
 }

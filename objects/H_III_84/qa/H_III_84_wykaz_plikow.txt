@@ -2,13 +2,13 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_84 (Srebrna wieżyczka / obiekt ażur
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_84_chmura_punktow.xyz                      |    458,538,114 | 56abf7db2c52db4bc9a0717738f887309a48ef6409c86becb9178fe09723fcdf
-02_Model_Archiwalny_HighPoly\H_III_84_highpoly.obj                 |  1,147,244,199 | fa0595af20c6de32286de00680f88d26cd63c2ab926efe39b1d0025e05639132
-02_Model_Archiwalny_HighPoly\H_III_84_highpoly.mtl                 |            413 | f9f1962a94c6c221265c44c750320d32adf41342544051458442424f34de386e
-02_Model_Archiwalny_HighPoly\H_III_84_highpoly_u1_v1_diffuse.png   |     57,561,162 | df45819e3b5bb7d45f051aecad16920ac2f1c077b50ca5847e002703c6dad3bf
-03_Model_Uzytkowy_LowPoly\H_III_84_lowpoly.glb                     |     14,975,220 | d23c5ef0838d2e12c1372aea653986d72b43762aba49e1c24a3382cb050840c3
-03_Model_Uzytkowy_LowPoly\textures\H_III_84_lowpoly_diffuse.jpg    |      3,072,717 | 243838300292c4f9935b0fb92edce1ce41c545c25aac0e6082315ef4b4e0e282
-04_Eksport_Geometrii\H_III_84_geometria.stl                        |    518,225,934 | 147dcfcaee9b053dc448f7c300cec40f4c1a32bdec8b58b0798e7b0b86c73894
+01_Chmura_Punktow\H_III_84_chmura_punktow.xyz                      |    455,835,138 | 0eca071ce010c798e1d7aa31f64ac2fb9e03a789f4444c6157676be8e6166332
+02_Model_Archiwalny_HighPoly\H_III_84_highpoly.obj                 |  1,145,906,796 | ae04287447a2f5f855cd0b5f208d12f574dee6d889e20519b298a9321e1e0dd3
+02_Model_Archiwalny_HighPoly\H_III_84_highpoly.mtl                 |            409 | 72b7838855ed160c6beeeddafa0d6622abef36fe49f3f4e4c0bf2066fdd5419a
+02_Model_Archiwalny_HighPoly\H_III_84_highpoly_u1_v1_diffuse.png   |     50,391,008 | 0b6289ebdd2095000bf64167eb32e901966270b30b6775e3f5322896ca4d23a1
+03_Model_Uzytkowy_LowPoly\H_III_84_lowpoly.glb                     |     14,972,748 | 0d66c3102672206b0e7d29cfcaee628378b3bcc1e49c0a0e922fc699f9cfd621
+03_Model_Uzytkowy_LowPoly\textures\H_III_84_lowpoly_diffuse.jpg    |      3,074,209 | 4227eb3565aaf562ea44be115321a4d4425a94c7096480fa6b7c4c2771e8ef23
+04_Eksport_Geometrii\H_III_84_geometria.stl                        |    518,181,384 | 60170103c3835f6b1d0b374f73406fcb671e9d7feadd53b2e0cd0a667324094f
 06_Projekt_Roboczy\H_III_84.rsproj                                 |        203,743 | 29db33554432b390ae884b58f43fbc4b17d39d6a8612b3a8062bd9685847c230
 ----------------------------------------------------------------------------------------------------
 Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

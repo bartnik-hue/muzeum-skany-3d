@@ -1,0 +1,130 @@
+{
+  "inventory_number": "H_III_92",
+  "object_name": "Obiekt muzealny H_III_92 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód))",
+  "digitization_date": "2026:11:29 21:07:06",
+  "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
+  "method_and_equipment": {
+    "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
+    "camera_make": "Canon",
+    "camera_model": "Canon EOS R5 C",
+    "lens": "EF100mm f/2.8L Macro IS USM",
+    "image_resolution_px": [
+      8192,
+      5464
+    ],
+    "calibration_targets": "Przymiar L-kształtny (_D1A4442.jpg) + ColorChecker Passport"
+  },
+  "software": {
+    "photogrammetry": "RealityScan 2.2.0.119430",
+    "postprocessing_qa": "Blender 5.2 / Python 3.14 / RemBG 2.0.88"
+  },
+  "photos": {
+    "total_in_set": 425,
+    "registered": 401
+  },
+  "point_cloud": {
+    "file": "01_Chmura_Punktow/H_III_92_chmura_punktow.xyz",
+    "format": "XYZRGB (ASCII, X Y Z R G B)",
+    "points_count": 12000000,
+    "web_points_count": 373703,
+    "unit": "m",
+    "web_spacing_mm": {
+      "global_median_mm": 0.1679,
+      "global_p95_mm": 0.2751
+    },
+    "spacing_3_regions_mm": [
+      {
+        "name": "Obszar 1: Góra obiektu",
+        "center_m": [
+          -0.0007090226281434298,
+          -0.008758031763136387,
+          0.20175640285015106
+        ],
+        "radius_mm": 25.0,
+        "count": 725914,
+        "median_mm": 0.0235,
+        "p95_mm": 0.0489
+      },
+      {
+        "name": "Obszar 2: Część środkowa",
+        "center_m": [
+          -0.004660916049033403,
+          -0.05296643078327179,
+          0.13056522607803345
+        ],
+        "radius_mm": 25.0,
+        "count": 168575,
+        "median_mm": 0.0235,
+        "p95_mm": 0.0489
+      },
+      {
+        "name": "Obszar 3: Dolna partia / podstawa",
+        "center_m": [
+          -0.002296997932717204,
+          -0.027096351608633995,
+          0.057101696729660034
+        ],
+        "radius_mm": 25.0,
+        "count": 706917,
+        "median_mm": 0.0235,
+        "p95_mm": 0.0488
+      }
+    ]
+  },
+  "models": {
+    "high_poly": {
+      "file": "02_Model_Archiwalny_HighPoly/H_III_92_highpoly.obj",
+      "triangles": 15491642,
+      "vertices": 7747634,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "8192x8192",
+          "format": "PNG"
+        }
+      ]
+    },
+    "low_poly": {
+      "file": "03_Model_Uzytkowy_LowPoly/H_III_92_lowpoly.glb",
+      "file_size_mb": 14.04,
+      "triangles": 279999,
+      "vertices": 140614,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "4096x4096",
+          "format": "JPG (Q=92)"
+        }
+      ],
+      "deviation_vs_highpoly_mm": {
+        "tol_mm": 1.0,
+        "median_mm": 0.0454,
+        "mean_mm": 0.0495,
+        "p95_mm": 0.0956,
+        "p99_mm": 0.1295,
+        "max_mm": 1.1194,
+        "within_tol_pct": 99.999
+      }
+    },
+    "stl_export": {
+      "file": "04_Eksport_Geometrii/H_III_92_geometria.stl",
+      "format": "Binary STL",
+      "triangles": 15491642,
+      "unit": "m"
+    }
+  },
+  "scale": {
+    "unit": "m (1 jednostka = 1 metr)",
+    "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (32.85 px/mm -> -defineDistance + -update w RealityScan).",
+    "dimensions_model_mm": {
+      "height_Z": 233.92,
+      "width_X": 107.08,
+      "depth_Y": 106.02
+    }
+  },
+  "interpolated_or_filled_areas": [
+    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (birefnet-general, wypełnianie otworów), zachowane prześwity i pełny otwarty spód podstawy (Z = 0 mm) bez śladów stołu.",
+    "Pełna rekonstrukcja i korekta HighPoly w Blenderze (15,491,642 trójk.): wypoziomowany i wyrównany rant podstawy bez uskoków, jednolita czysta chorągiewka (-X) skopiowana na 4 narożniki kostki oraz wymodelowana od zera górna chorągiewka z toczoną iglicą (grubość 0,75 mm) na podstawie fotografii referencyjnej.",
+    "Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
+  ]
+}

@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_86 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód))
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_86_chmura_punktow.xyz                      |    459,341,877 | 016582ed84c4dcd3e154cc21496aaea4058b7610e77ce6c0b05a4d8468ccf1e5
+02_Model_Archiwalny_HighPoly\H_III_86_highpoly.obj                 |    808,368,816 | c43a1e194416c0ca2afa6fd5a45922be51ed7076649c768274dc705a66ad5d65
+02_Model_Archiwalny_HighPoly\H_III_86_highpoly.mtl                 |            409 | 155005734d7034d0ae52b13ecae288e2dfaf81c879de4a20bfefb6c4a6830248
+02_Model_Archiwalny_HighPoly\H_III_86_highpoly_u1_v1_diffuse.png   |     66,065,508 | 6abccde3fa2e861e206c77b33a6f9a78ad660d99a6b467ce1bc2b6ae4b516509
+03_Model_Uzytkowy_LowPoly\H_III_86_lowpoly.glb                     |     16,528,668 | e1e10884ad3529a62251c7f4fd98f5efc2acc5cf8cf11c49b533a4964b6dd12d
+03_Model_Uzytkowy_LowPoly\textures\H_III_86_lowpoly_diffuse.jpg    |      3,103,296 | b4c10ca3269e885bfa699ab690ce118186005587ed7ed61830febf7505134309
+04_Eksport_Geometrii\H_III_86_geometria.stl                        |    366,524,884 | 03de03d7936f81982087f5aee43e244bbfd64a84678c8ee4f945b45d9db02789
+06_Projekt_Roboczy\H_III_86.rsproj                                 |        228,670 | eb39c6b7ffe06d8ac8212797aa347bb0ea4d8413143deaf42257f268ec3e29ac
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

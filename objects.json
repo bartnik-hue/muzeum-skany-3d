@@ -2,7 +2,7 @@
   "collectionTitle": "Cyfrowe Archiwum Muzealne 3D",
   "institution": "Digitalizacja 3D obiektów zabytkowych",
   "archiveBaseUrl": "",
-  "cacheVersion": "20261130-1119",
+  "cacheVersion": "20261130-1135",
   "objects": [
     {
       "id": "MPŁW_E_1212",
@@ -4087,7 +4087,7 @@
           "max": "2,8767 mm",
           "within1mm": "99,992% ≤ 1,0 mm (limit ≥ 95%)"
         },
-        "filledAreas": "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania. Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm), załatano dwa ubytki na dzwonkach oraz zastąpiono uszkodzony dzwonek pełnym zamiennikiem. Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
+        "filledAreas": "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania. Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm) oraz załatano drobne ubytki powierzchni. Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
       },
       "qa": {
         "status": "ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE",

@@ -124,7 +124,7 @@
   },
   "interpolated_or_filled_areas": [
     "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania.",
-    "Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm), załatano dwa ubytki na dzwonkach oraz zastąpiono uszkodzony dzwonek pełnym zamiennikiem.",
+    "Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm) oraz załatano drobne ubytki powierzchni.",
     "Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
   ]
 }

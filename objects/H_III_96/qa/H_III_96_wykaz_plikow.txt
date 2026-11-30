@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_96 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — Dual-Layer antyblikowy + otwarty spód))
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_96_chmura_punktow.xyz                      |    470,733,642 | 7fd1fb9c981aa8cf433499d9b86796044f0012699119d14700ae0f8a5af28fbd
+02_Model_Archiwalny_HighPoly\H_III_96_highpoly.obj                 |  1,717,907,833 | 99ee176e1d0b2a10add539f1c00df13ce509628208e80c9f3c1b883e31e2f9eb
+02_Model_Archiwalny_HighPoly\H_III_96_highpoly.mtl                 |            409 | efa2ad44b0f09bca2fa4d79a64b39fb3f817480868bbd6c80c415ea012075ab8
+02_Model_Archiwalny_HighPoly\H_III_96_highpoly_u1_v1_diffuse.png   |     73,093,316 | 999b563e0eb84601376a7f8bdf9fab3c3e631cf808d30f31bc448573e7a2b276
+03_Model_Uzytkowy_LowPoly\H_III_96_lowpoly.glb                     |     15,573,500 | 39ccd9356f2eea28cfcd810c5990d2b935b786f510438ccd0f2549c2e320049d
+03_Model_Uzytkowy_LowPoly\textures\H_III_96_lowpoly_diffuse.jpg    |      3,148,016 | b7653e3769b990d7323e7a54531140a88fe454d3ce4909b5250102cc85c1a668
+04_Eksport_Geometrii\H_III_96_geometria.stl                        |    769,756,084 | eb7bfbcf3cf6b8bd7576da566eff5ae170741e0aa9814ee4b577452d999fa617
+06_Projekt_Roboczy\H_III_96.rsproj                                 |        228,293 | c31e3ec9ba99f3a72c076bf93b89af6717f8ac3bea4116e45256c30e43ad069f
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

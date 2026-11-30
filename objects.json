@@ -2,7 +2,7 @@
   "collectionTitle": "Cyfrowe Archiwum Muzealne 3D",
   "institution": "Digitalizacja 3D obiektów zabytkowych",
   "archiveBaseUrl": "",
-  "cacheVersion": "20261129-2107",
+  "cacheVersion": "20261130-0907",
   "objects": [
     {
       "id": "MPŁW_E_1212",
@@ -4279,6 +4279,132 @@
         {
           "title": "Widok kontrolny modelu GLB — spód",
           "url": "objects/H_III_92/qa/assets/glb_overview_bottom.png",
+          "caption": "Kontrola otwartego spodu podstawy (Z = 0 mm) i wyrównanego rantu bez śladów stołu."
+        }
+      ]
+    },
+    {
+      "id": "H_III_96",
+      "slug": "H_III_96",
+      "title": "Srebrna wieżyczka ażurowa (H_III_96)",
+      "author": "Złotnictwo / zbiory muzealne",
+      "category": "Srebrna wieżyczka ażurowa / złotnictwo",
+      "material": "Srebro antyczne (metal ażurowy, PBR Metallic/Roughness/Normal)",
+      "glbUrl": "objects/H_III_96/H_III_96_lowpoly.glb",
+      "pointCloudUrl": "objects/H_III_96/H_III_96_chmura_punktow_web.ply",
+      "highPolyUrl": "objects/H_III_96/highpoly/H_III_96_highpoly.zip",
+      "highPolyPointCloudUrl": "objects/H_III_96/highpoly/H_III_96_chmura_punktow_highpoly.xyz",
+      "textureUrl": "objects/H_III_96/textures/H_III_96_lowpoly_diffuse.jpg",
+      "metadataUrl": "objects/H_III_96/H_III_96_metadane.json",
+      "qaReportUrl": "objects/H_III_96/qa/H_III_96_raport_QA_i_metadane.html",
+      "manifestUrl": "objects/H_III_96/qa/H_III_96_wykaz_plikow.txt",
+      "dimensionsMm": {
+        "height": 269.29,
+        "width": 65.55,
+        "depth": 62.8,
+        "label": "269,29 × 65,55 × 62,80 mm"
+      },
+      "specs": {
+        "digitization": "Fotogrametria (Canon EOS R5 C + EF 100mm Macro) • 509 zdjęć (499 dopasowanych) • RealityScan 2.2 Dual-Layer + RemBG + Blender 5.2",
+        "scaleMethod": "Jednostka: metr (m), skala 1:1 • Przymiar L-ruler (_D1A2399.jpg, 26,61 px/mm) + wzorzec ColorChecker",
+        "pointCloud": {
+          "format": "XYZRGB (archiwum) / PLY RGB (web)",
+          "pointsFull": "12 000 000 pkt RGB",
+          "pointsWeb": "394 855 pkt RGB",
+          "webFileSize": "5,65 MB",
+          "fullFileSize": "448,9 MB (.xyz, archiwum lokalne)",
+          "webSpacing": "mediana 0,1661 mm • P95 0,2755 mm",
+          "fullSpacing": "3 strefy kontrolne: Góra obiektu med. 0,0241 mm (P95 0,0500 mm) • Część środkowa med. 0,0241 mm (P95 0,0500 mm) • Dolna partia / podstawa med. 0,0240 mm (P95 0,0500 mm)",
+          "specLimit": "limit dla 10–100 cm: mediana ≤ 0,50 mm, P95 ≤ 1,00 mm"
+        },
+        "highPoly": {
+          "triangles": "15 395 120 trójkątów",
+          "vertices": "7 699 727 wierzchołków",
+          "fileSize": "1638,3 MB (.obj + .mtl PBR, archiwum lokalne)",
+          "texture": "8192 × 8192 px PNG + 4K PBR (BaseColor / Roughness / Metallic / Normal)"
+        },
+        "lowPolyGlb": {
+          "triangles": "279 999 trójkątów",
+          "vertices": "140 455 wierzchołków",
+          "fileSize": "14,85 MB (.glb, PBR ORM + Normal)",
+          "texture": "4K BaseColor + 2K PBR (ORM + Normal, srebro metaliczne)"
+        },
+        "stl": {
+          "triangles": "15 395 120 trójkątów",
+          "fileSize": "734,1 MB (.stl, archiwum lokalne)"
+        },
+        "deviation": {
+          "median": "0,0449 mm",
+          "p95": "0,1052 mm",
+          "max": "2,6936 mm",
+          "within1mm": "99,967% ≤ 1,0 mm (limit ≥ 95%)"
+        },
+        "filledAreas": "Kategoria 2 (obiekt srebrny ażurowy): rekonstrukcja Dual-Layer antyblikowa (_geometry + _texture + ażurowe maski birefnet-general bez wypełniania otworów), zachowane pełne prześwity dzwonnicy, dzwoneczki, grot strzały (269,3 mm) i otwarty spód podstawy (Z = 0 mm) bez śladów stołu. Pełna rekonstrukcja i korekta HighPoly w Blenderze (15,395,120 trójk.): wypoziomowany rant podstawy (Z = 0 mm, 0,000° przechyłu) z 3 nóżkami i puncami 84 oraz domknięty 5 mm odcinek cienkiego pręcika pod grotem strzały. Jednolity materiał PBR srebra antycznego (metal_silver: BaseColor + Metallic/Roughness/Normal) spójny ze wszystkimi srebrnymi wieżyczkami: 4K w pakiecie HighPoly/.blend oraz 2K ORM + Normal osadzone w GLB."
+      },
+      "qa": {
+        "status": "ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE",
+        "sections": [
+          {
+            "title": "1. Kontrola wymiarów",
+            "status": "PASS",
+            "detail": "Wysokość całkowita (Z): 269,29 mm; szerokość × głębokość: 65,55 × 62,80 mm. Przymiar L-ruler (_D1A2399.jpg, 26,61 px/mm) + wzorzec ColorChecker."
+          },
+          {
+            "title": "2. Kontrola chmury punktów (3 obszary)",
+            "status": "PASS",
+            "detail": "XYZ (12 000 000 pkt): Góra obiektu med. 0,0241 mm (P95 0,0500 mm) • Część środkowa med. 0,0241 mm (P95 0,0500 mm) • Dolna partia / podstawa med. 0,0240 mm (P95 0,0500 mm). Web PLY (394 855 pkt, 5,65 MB): globalnie med. 0,1661 mm (P95 0,2755 mm). Limit: ≤ 0,50 / 1,00 mm."
+          },
+          {
+            "title": "3. Kontrola geometrii (Low Poly vs High Poly)",
+            "status": "PASS",
+            "detail": "Mediana odchyłki: 0,0449 mm • P95: 0,1052 mm • P99: 0,1667 mm • Maks.: 2,6936 mm. Powierzchnia w tolerancji ≤ 1,0 mm: 99,967% (limit ≥ 95%)."
+          },
+          {
+            "title": "4. Kontrola tekstur (GLB 4K PBR vs zdjęcia źródłowe)",
+            "status": "PASS",
+            "detail": "Zestawienie porównawcze 3 obszarów finalnej tekstury 4096×4096 JPG z fotografią źródłową Canon EOS R5 C (_D1A2401.jpg) oraz jednolity materiał PBR srebra antycznego (ORM + Normal)."
+          },
+          {
+            "title": "5. Kontrola końcowa i weryfikacja pakietu",
+            "status": "PASS",
+            "detail": "Komplet 7 grup plików: XYZRGB (12 000 000 pkt, 448,9 MB), Web PLY (394 855 pkt, 5,65 MB), OBJ HighPoly + PNG 8K + MTL PBR, GLB (14,85 MB ≤ 50 MB, 279 999 trójk.), STL (734,1 MB), projekt .rsproj oraz raport QA z sumami SHA-256."
+          }
+        ]
+      },
+      "qaImages": [
+        {
+          "title": "Wymiarowanie i kalibracja skali",
+          "url": "objects/H_III_96/qa/assets/qa_dimensions_scale.png",
+          "caption": "Rys. 1. Weryfikacja wymiarów rzeczywistych (269,29 × 65,55 × 62,80 mm) i zdjęć kalibracyjnych."
+        },
+        {
+          "title": "Analiza gęstości chmury punktów",
+          "url": "objects/H_III_96/qa/assets/qa_pointcloud_regions.png",
+          "caption": "Rys. 2. Trzy rozłączne obszary pomiarowe chmury 12 000 000 pkt (limit ≤ 0,50 / 1,00 mm)."
+        },
+        {
+          "title": "Mapa odchyłek LowPoly vs HighPoly",
+          "url": "objects/H_III_96/qa/assets/qa_deviation_map.png",
+          "caption": "Rys. 3. Odchyłka geometryczna Low Poly (279 999 trójk.) vs High Poly (15 395 120 trójk.): mediana 0,0449 mm, 99,967% ≤ 1,0 mm."
+        },
+        {
+          "title": "Porównanie tekstur ze zdjęciami źródłowymi",
+          "url": "objects/H_III_96/qa/assets/qa_texture_comparison.png",
+          "caption": "Rys. 4. Zestawienie trzech wycinków fotografii źródłowej (_D1A2401.jpg) z renderami finalnego modelu GLB (14,85 MB, 4096×4096 JPG)."
+        },
+        {
+          "title": "Widok kontrolny modelu GLB — przód",
+          "url": "objects/H_III_96/qa/assets/glb_overview_front.png",
+          "caption": "Kontrola bryły, materiału srebra PBR i tekstury 4K finalnego modelu GLB (14,85 MB, 279 999 trójk.) od strony frontowej."
+        },
+        {
+          "title": "Widok kontrolny modelu GLB — tył",
+          "url": "objects/H_III_96/qa/assets/glb_overview_back.png",
+          "caption": "Kontrola kompletności geometrii, ażurowych prześwitów dzwonnicy i pełnego grotu strzały od strony tylnej."
+        },
+        {
+          "title": "Widok kontrolny modelu GLB — spód",
+          "url": "objects/H_III_96/qa/assets/glb_overview_bottom.png",
           "caption": "Kontrola otwartego spodu podstawy (Z = 0 mm) i wyrównanego rantu bez śladów stołu."
         }
       ]

@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁW_E_1489",
   "object_name": "Obiekt muzealny MPŁW_E_1489 (Rzeźba drewniana (kategoria 1A — zwarta))",
-  "digitization_date": "2026:11:27 13:35:58",
+  "digitization_date": "2026:11:30 20:30:06",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,53 +29,53 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2752,
-      "global_p95_mm": 0.4836
+      "global_median_mm": 0.2751,
+      "global_p95_mm": 0.4835
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          0.00039274105802178383,
-          -0.0395432785153389,
+          0.00039274620939977467,
+          -0.03954325243830681,
           0.3495844900608063
         ],
         "radius_mm": 25.0,
-        "count": 196522,
-        "median_mm": 0.05,
-        "p95_mm": 0.1045
+        "count": 196775,
+        "median_mm": 0.0501,
+        "p95_mm": 0.1043
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.05411066114902496,
-          -0.029148248955607414,
-          0.2647799551486969
+          -0.05412159115076065,
+          -0.02919122390449047,
+          0.2648313343524933
         ],
         "radius_mm": 25.0,
-        "count": 190876,
-        "median_mm": 0.05,
-        "p95_mm": 0.1044
+        "count": 190300,
+        "median_mm": 0.0503,
+        "p95_mm": 0.1042
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          0.01170495804399252,
-          -0.03520728647708893,
-          0.04574621841311455
+          0.011704964563250542,
+          -0.03520728275179863,
+          0.045746222138404846
         ],
         "radius_mm": 25.0,
-        "count": 212390,
-        "median_mm": 0.0503,
-        "p95_mm": 0.1047
+        "count": 212975,
+        "median_mm": 0.0502,
+        "p95_mm": 0.1043
       }
     ]
   },
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/MPLW_E_1489_highpoly.obj",
-      "triangles": 9184970,
-      "vertices": 4592482,
+      "triangles": 9173277,
+      "vertices": 4586639,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁW_E_1489_lowpoly.glb",
-      "file_size_mb": 9.36,
-      "triangles": 240000,
-      "vertices": 119997,
+      "file_size_mb": 9.76,
+      "triangles": 239999,
+      "vertices": 120000,
       "textures": [
         {
           "count": 1,
@@ -99,9 +99,9 @@
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
         "median_mm": 0.0663,
-        "mean_mm": 0.0665,
-        "p95_mm": 0.1089,
-        "p99_mm": 0.1291,
+        "mean_mm": 0.0664,
+        "p95_mm": 0.1088,
+        "p99_mm": 0.1292,
         "max_mm": 0.7184,
         "within_tol_pct": 100.0
       }
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Wyrównano płaszczyznę spodu podstawy (Z = 0.80 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A4955.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

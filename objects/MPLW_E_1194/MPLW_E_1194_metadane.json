@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁW_E_1194",
   "object_name": "Obiekt muzealny MPŁW_E_1194 (01_Rzezby_Drewniane)",
-  "digitization_date": "2026:11:27 13:27:30",
+  "digitization_date": "2026:11:30 17:38:59",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.256,
-      "global_p95_mm": 0.4404
+      "global_median_mm": 0.2561,
+      "global_p95_mm": 0.4424
     },
     "spacing_3_regions_mm": [
       {
@@ -41,8 +41,8 @@
           0.26716676354408264
         ],
         "radius_mm": 25.0,
-        "count": 232335,
-        "median_mm": 0.0458,
+        "count": 232578,
+        "median_mm": 0.0459,
         "p95_mm": 0.0955
       },
       {
@@ -53,9 +53,9 @@
           0.13866615295410156
         ],
         "radius_mm": 25.0,
-        "count": 206800,
-        "median_mm": 0.0457,
-        "p95_mm": 0.0951
+        "count": 206819,
+        "median_mm": 0.0459,
+        "p95_mm": 0.0956
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,9 +65,9 @@
           0.07300296425819397
         ],
         "radius_mm": 25.0,
-        "count": 229896,
-        "median_mm": 0.0461,
-        "p95_mm": 0.0957
+        "count": 230510,
+        "median_mm": 0.0459,
+        "p95_mm": 0.0955
       }
     ]
   },
@@ -86,7 +86,7 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁW_E_1194_lowpoly.glb",
-      "file_size_mb": 9.88,
+      "file_size_mb": 10.27,
       "triangles": 240000,
       "vertices": 120003,
       "textures": [
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę ze skrawków stołu obrotowego (5 419 trójk.) z wyrównaniem płaszczyzny spodu (Z = 3.00 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A1964.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

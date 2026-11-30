@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁW_E_1272",
   "object_name": "Obiekt muzealny MPŁW_E_1272 (01_Rzezby_Drewniane)",
-  "digitization_date": "2026:11:27 13:35:12",
+  "digitization_date": "2026:11:30 17:43:50",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.3684,
-      "global_p95_mm": 0.6852
+      "global_median_mm": 0.3697,
+      "global_p95_mm": 0.6846
     },
     "spacing_3_regions_mm": [
       {
@@ -41,9 +41,9 @@
           0.3372619152069092
         ],
         "radius_mm": 25.0,
-        "count": 103985,
-        "median_mm": 0.0708,
-        "p95_mm": 0.1483
+        "count": 104061,
+        "median_mm": 0.0709,
+        "p95_mm": 0.1479
       },
       {
         "name": "Obszar 2: Część środkowa",
@@ -53,9 +53,9 @@
           0.22967451810836792
         ],
         "radius_mm": 25.0,
-        "count": 100283,
-        "median_mm": 0.071,
-        "p95_mm": 0.148
+        "count": 99986,
+        "median_mm": 0.0718,
+        "p95_mm": 0.1477
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,9 +65,9 @@
           0.04561029374599457
         ],
         "radius_mm": 25.0,
-        "count": 92103,
-        "median_mm": 0.0714,
-        "p95_mm": 0.1482
+        "count": 92507,
+        "median_mm": 0.0711,
+        "p95_mm": 0.1486
       }
     ]
   },
@@ -86,7 +86,7 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁW_E_1272_lowpoly.glb",
-      "file_size_mb": 10.04,
+      "file_size_mb": 10.4,
       "triangles": 259999,
       "vertices": 129996,
       "textures": [
@@ -101,7 +101,7 @@
         "median_mm": 0.0909,
         "mean_mm": 0.091,
         "p95_mm": 0.1504,
-        "p99_mm": 0.1729,
+        "p99_mm": 0.173,
         "max_mm": 0.9545,
         "within_tol_pct": 100.0
       }
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę ze skrawków stołu obrotowego (127 trójk.) z wyrównaniem płaszczyzny spodu (Z = 3.70 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A4086.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

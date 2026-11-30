@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁW_E_1482",
   "object_name": "Obiekt muzealny MPŁW_E_1482 (Rzeźba drewniana (kategoria 1A — zwarta))",
-  "digitization_date": "2026:11:27 13:34:09",
+  "digitization_date": "2026:11:30 17:46:17",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2295,
-      "global_p95_mm": 0.389
+      "global_median_mm": 0.23,
+      "global_p95_mm": 0.3905
     },
     "spacing_3_regions_mm": [
       {
@@ -41,8 +41,8 @@
           0.24358704686164856
         ],
         "radius_mm": 25.0,
-        "count": 264884,
-        "median_mm": 0.0402,
+        "count": 265817,
+        "median_mm": 0.0404,
         "p95_mm": 0.0839
       },
       {
@@ -53,9 +53,9 @@
           0.16348059475421906
         ],
         "radius_mm": 25.0,
-        "count": 233658,
-        "median_mm": 0.0403,
-        "p95_mm": 0.0837
+        "count": 234572,
+        "median_mm": 0.0402,
+        "p95_mm": 0.0835
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,9 +65,9 @@
           0.028333362191915512
         ],
         "radius_mm": 25.0,
-        "count": 290697,
-        "median_mm": 0.0403,
-        "p95_mm": 0.0839
+        "count": 290872,
+        "median_mm": 0.0402,
+        "p95_mm": 0.0835
       }
     ]
   },
@@ -86,7 +86,7 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁW_E_1482_lowpoly.glb",
-      "file_size_mb": 8.16,
+      "file_size_mb": 8.5,
       "triangles": 209999,
       "vertices": 104998,
       "textures": [
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę ze skrawków stołu obrotowego (139 trójk.) z wyrównaniem płaszczyzny spodu (Z = 1.20 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A6604.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

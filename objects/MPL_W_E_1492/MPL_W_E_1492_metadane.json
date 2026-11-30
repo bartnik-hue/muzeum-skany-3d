@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁ_W_E_1492",
   "object_name": "Obiekt muzealny MPŁ_W_E_1492 (Rzeźba drewniana (kategoria 1A — zwarta))",
-  "digitization_date": "2026:11:27 13:42:39",
+  "digitization_date": "2026:11:30 17:52:46",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2144,
-      "global_p95_mm": 0.361
+      "global_median_mm": 0.2136,
+      "global_p95_mm": 0.3597
     },
     "spacing_3_regions_mm": [
       {
@@ -41,9 +41,9 @@
           0.22463464736938477
         ],
         "radius_mm": 25.0,
-        "count": 369441,
+        "count": 368760,
         "median_mm": 0.037,
-        "p95_mm": 0.077
+        "p95_mm": 0.0771
       },
       {
         "name": "Obszar 2: Część środkowa",
@@ -53,9 +53,9 @@
           0.11964181065559387
         ],
         "radius_mm": 25.0,
-        "count": 400615,
+        "count": 401481,
         "median_mm": 0.037,
-        "p95_mm": 0.0772
+        "p95_mm": 0.077
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,9 +65,9 @@
           0.05683081969618797
         ],
         "radius_mm": 25.0,
-        "count": 389638,
+        "count": 389201,
         "median_mm": 0.0371,
-        "p95_mm": 0.0771
+        "p95_mm": 0.0775
       }
     ]
   },
@@ -86,7 +86,7 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁ_W_E_1492_lowpoly.glb",
-      "file_size_mb": 8.59,
+      "file_size_mb": 8.98,
       "triangles": 219999,
       "vertices": 110000,
       "textures": [
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Wyrównano płaszczyznę spodu podstawy (Z = 3.50 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A8365.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

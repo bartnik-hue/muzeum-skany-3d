@@ -2,11 +2,11 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: MPŁ_W_E_1484 (Rzeźba drewniana (kategoria
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\MPŁ_W_E_1484_chmura_punktow.xyz                  |    468,583,176 | 250014200d841527eab601b95f8b071a49265e5cba521b88edfe465db822d927
+01_Chmura_Punktow\MPŁ_W_E_1484_chmura_punktow.xyz                  |    468,688,105 | 456058c95e64c5931a6d2d0ee6ed43837e728dc268ba4f7e1fca779f3922fdf9
 02_Model_Archiwalny_HighPoly\MPL_W_E_1484_highpoly.obj             |    837,822,830 | 16b5198e55bb561b5dd78610043f66965b76e2dcc02e42b0aa2ede417328872a
-02_Model_Archiwalny_HighPoly\MPL_W_E_1484_highpoly.mtl             |            217 | 1bd9a593ad9a6d0a20d96fa880261d6e01070a0d47f7bd6b5839e33ecbd7258e
+02_Model_Archiwalny_HighPoly\MPL_W_E_1484_highpoly.mtl             |            370 | 156834f65200747b03f0f5f2d04384613628ecc1e8a473c025f313686315586e
 02_Model_Archiwalny_HighPoly\MPL_W_E_1484_highpoly_u1_v1_diffuse.png |     55,361,305 | a68c297a5e60794e08dc255be7030fdea123b4393895becbcc638164b1608c07
-03_Model_Uzytkowy_LowPoly\MPŁ_W_E_1484_lowpoly.glb                 |      8,697,944 | 7d6350b3e59a6118306b6ff8c3f0a9d6356f4361d487fc3307f38a2a8c6aac77
+03_Model_Uzytkowy_LowPoly\MPŁ_W_E_1484_lowpoly.glb                 |      9,144,156 | 0274e8c5bc687b2961416ef6c41240b83f332c75b2630fff0bc4748b207a33bc
 03_Model_Uzytkowy_LowPoly\textures\MPL_W_E_1484_lowpoly_diffuse.jpg |      2,149,253 | f35a77e542dd8b3fec0f5aa6ee70b8af521affb26554dc8eb333c8fe0af12469
 04_Eksport_Geometrii\MPŁ_W_E_1484_geometria.stl                    |    363,236,284 | 4bb8602964143b3a57c1f20d309fa948433638f17e4df9989cb387d682582a8b
 ----------------------------------------------------------------------------------------------------

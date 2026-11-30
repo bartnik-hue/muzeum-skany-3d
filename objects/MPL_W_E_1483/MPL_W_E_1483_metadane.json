@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁ_W_E_1483",
   "object_name": "Obiekt muzealny MPŁ_W_E_1483 (Rzeźba drewniana z elementami cienkimi / prześwitami (kategoria 1B — pełna podstawa, bez masek RemBG))",
-  "digitization_date": "2026:11:27 13:39:30",
+  "digitization_date": "2026:11:30 17:50:46",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2399,
-      "global_p95_mm": 0.4123
+      "global_median_mm": 0.2411,
+      "global_p95_mm": 0.4119
     },
     "spacing_3_regions_mm": [
       {
@@ -41,7 +41,7 @@
           0.2105254828929901
         ],
         "radius_mm": 25.0,
-        "count": 273196,
+        "count": 273773,
         "median_mm": 0.0426,
         "p95_mm": 0.0888
       },
@@ -53,9 +53,9 @@
           0.11978708207607269
         ],
         "radius_mm": 25.0,
-        "count": 247893,
-        "median_mm": 0.0428,
-        "p95_mm": 0.089
+        "count": 249225,
+        "median_mm": 0.0427,
+        "p95_mm": 0.0887
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,8 +65,8 @@
           0.057040613144636154
         ],
         "radius_mm": 25.0,
-        "count": 299677,
-        "median_mm": 0.0428,
+        "count": 300070,
+        "median_mm": 0.0427,
         "p95_mm": 0.0889
       }
     ]
@@ -86,7 +86,7 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/MPŁ_W_E_1483_lowpoly.glb",
-      "file_size_mb": 9.63,
+      "file_size_mb": 9.95,
       "triangles": 250000,
       "vertices": 124998,
       "textures": [
@@ -100,7 +100,7 @@
         "tol_mm": 1.0,
         "median_mm": 0.056,
         "mean_mm": 0.0559,
-        "p95_mm": 0.0906,
+        "p95_mm": 0.0907,
         "p99_mm": 0.1091,
         "max_mm": 0.4101,
         "within_tol_pct": 100.0
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę ze skrawków stołu obrotowego (3 048 trójk.) z wyrównaniem płaszczyzny spodu (Z = 3.50 mm) na wersji edycyjnej HighPoly ≤ 5M.",
-    "Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną fakturą słojów drewna dobraną kolorystycznie do krawędzi podstawy."
+    "Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A7493.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe)."
   ]
 }

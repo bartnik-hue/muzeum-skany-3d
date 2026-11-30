@@ -26,27 +26,27 @@
 <table>
   <tr><th>Numer inwentarzowy</th><td>MPŁ_W_E_862 (Rzeźba drewniana (kategoria 1A — zwarta))</td></tr>
   <tr><th>Metoda i sprzęt</th><td>Fotogrametria (Canon EOS R5 C + EF100mm Macro); 407 / 412 dopasowanych kadrów</td></tr>
-  <tr><th>Chmura punktów</th><td><strong>12 000 000</strong> pkt XYZRGB (448,5 MB) · Web PLY: <strong>550 000</strong> pkt (7,87 MB, med. 0,1779 mm)</td></tr>
+  <tr><th>Chmura punktów</th><td><strong>12 000 000</strong> pkt XYZRGB (448,2 MB) · Web PLY: <strong>464 032</strong> pkt (6,64 MB, med. 0,1958 mm)</td></tr>
   <tr><th>Model archiwalny High Poly</th><td><strong>4 274 390</strong> trójkątów / <strong>2 137 195</strong> wierzchołków (OBJ 0,97 GB + PNG 8192×8192)</td></tr>
-  <tr><th>Model użytkowy Low Poly</th><td><strong>300 000</strong> trójkątów / <strong>150 000</strong> wierzchołków (GLB: <strong>25,85 MB</strong> ≤ 50 MB + JPG 4096×4096)</td></tr>
+  <tr><th>Model użytkowy Low Poly</th><td><strong>210 000</strong> trójkątów / <strong>105 000</strong> wierzchołków (GLB: <strong>18,06 MB</strong> ≤ 50 MB + JPG 4096×4096)</td></tr>
   <tr><th>Eksport geometrii STL</th><td><strong>8 939 577</strong> trójkątów (426,3 MB), jednostka: metr (m)</td></tr>
   <tr><th>Skalowanie i wymiary</th><td><strong>227,45 × 90,76 × 61,30 mm</strong> (kalibracja: _D1A8371.jpg, 32,85 px/mm)</td></tr>
-  <tr><th>Uwagi o powierzchni</th><td>Usunięto pozostałości białego blatu obrotowego poniżej Z = 1,55 mm na bazie zmodyfikowanego modelu MPL_W_E_862_highpoly_mod.obj.; Domknięto spód podstawy płaską ścianką (Z = 0) z proceduralną teksturą słojów drewna dobraną kolorystycznie do boków podstawki.</td></tr>
+  <tr><th>Uwagi o powierzchni</th><td>Wyrównano płaszczyznę spodu podstawy (Z = 1.00 mm) na wersji edycyjnej HighPoly ≤ 5M.; Domknięto spód podstawy płaską ścianką (Z = 0) z nałożoną rzeczywistą teksturą spodu z fotografii źródłowej (_D1A8780.jpg) (rektyfikacja perspektywiczna i dopasowanie konturowe).</td></tr>
 </table>
 <h2>2. Kontrola wymiarów i skali</h2>
 <div class="fig"><img src="assets/qa_dimensions_scale.png" alt="Skala"><div class="cap">Rys. 1. Zdjęcia kalibracyjne i weryfikacja wymiarów (227,45 × 90,76 × 61,30 mm).</div></div>
 <h2>3. Kontrola chmury punktów (3 rozłączne obszary)</h2>
 <table>
   <tr><th>Obszar</th><th>Punkty (XYZ / PLY)</th><th>Mediana XYZ (PLY)</th><th>P95 XYZ (PLY)</th><th>Ocena</th></tr>
-  <tr><td>Obszar 1: Góra obiektu</td><td>555 235 / 26 156</td><td><strong>0,0305 mm</strong> (0,1759 mm)</td><td><strong>0,0634 mm</strong> (0,2907 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 2: Część środkowa</td><td>713 584 / 32 518</td><td><strong>0,0305 mm</strong> (0,1792 mm)</td><td><strong>0,0633 mm</strong> (0,2984 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 3: Dolna partia / podstawa</td><td>587 444 / 26 416</td><td><strong>0,0305 mm</strong> (0,1793 mm)</td><td><strong>0,0633 mm</strong> (0,3006 mm)</td><td class='ok'>PASS</td></tr>
+  <tr><td>Obszar 1: Góra obiektu</td><td>555 472 / 22 070</td><td><strong>0,0305 mm</strong> (0,1922 mm)</td><td><strong>0,0633 mm</strong> (0,3180 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 2: Część środkowa</td><td>711 880 / 27 396</td><td><strong>0,0304 mm</strong> (0,1946 mm)</td><td><strong>0,0632 mm</strong> (0,3257 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 3: Dolna partia / podstawa</td><td>583 662 / 22 271</td><td><strong>0,0305 mm</strong> (0,1982 mm)</td><td><strong>0,0635 mm</strong> (0,3264 mm)</td><td class='ok'>PASS</td></tr>
 </table>
 <div class="fig"><img src="assets/qa_pointcloud_regions.png" alt="Strefy chmury"><div class="cap">Rys. 2. Lokalizacja trzech rozłącznych obszarów pomiarowych chmury punktów.</div></div>
 <h2>4. Kontrola geometrii (Low Poly vs High Poly)</h2>
 <table>
   <tr><th>Mediana</th><th>Średnia</th><th>P95</th><th>P99</th><th>Maksimum</th><th>Powierzchnia ≤ 1,0 mm</th></tr>
-  <tr><td><strong>0,0441 mm</strong></td><td>0,0478 mm</td><td><strong>0,0926 mm</strong></td><td>0,1302 mm</td><td>0,7122 mm</td><td class="ok">100,000% (PASS)</td></tr>
+  <tr><td><strong>0,0466 mm</strong></td><td>0,0501 mm</td><td><strong>0,0948 mm</strong></td><td>0,1331 mm</td><td>0,6653 mm</td><td class="ok">100,000% (PASS)</td></tr>
 </table>
-<div class="fig"><img src="assets/qa_deviation_map.png" alt="Mapa odchyłek"><div class="cap">Rys. 3. Rozkład odchyłek Low Poly (300 000 trójk.) względem High Poly (4 274 390 trójk.).</div></div>
+<div class="fig"><img src="assets/qa_deviation_map.png" alt="Mapa odchyłek"><div class="cap">Rys. 3. Rozkład odchyłek Low Poly (210 000 trójk.) względem High Poly (4 274 390 trójk.).</div></div>
 <h2>5. Kontrola tekstur</h2>
 <div class="fig"><img src="assets/qa_texture_comparison.png" alt="Tekstury"><div class="cap">Rys. 4. Zestawienie trzech wycinków fotografii źródłowych z renderami finalnego modelu GLB.</div></div>
 <h2>6. Widoki kontrolne GLB</h2>

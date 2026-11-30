@@ -1,7 +1,7 @@
 {
   "inventory_number": "MPŁW_E_1489",
   "object_name": "Obiekt muzealny MPŁW_E_1489 (Rzeźba drewniana (kategoria 1A — zwarta))",
-  "digitization_date": "2026:11:30 20:30:06",
+  "digitization_date": "2026:11:30 21:14:39",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2751,
-      "global_p95_mm": 0.4835
+      "global_median_mm": 0.2758,
+      "global_p95_mm": 0.4837
     },
     "spacing_3_regions_mm": [
       {
@@ -41,9 +41,9 @@
           0.3495844900608063
         ],
         "radius_mm": 25.0,
-        "count": 196775,
-        "median_mm": 0.0501,
-        "p95_mm": 0.1043
+        "count": 196287,
+        "median_mm": 0.0504,
+        "p95_mm": 0.1044
       },
       {
         "name": "Obszar 2: Część środkowa",
@@ -53,9 +53,9 @@
           0.2648313343524933
         ],
         "radius_mm": 25.0,
-        "count": 190300,
-        "median_mm": 0.0503,
-        "p95_mm": 0.1042
+        "count": 189987,
+        "median_mm": 0.0502,
+        "p95_mm": 0.1043
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
@@ -65,9 +65,9 @@
           0.045746222138404846
         ],
         "radius_mm": 25.0,
-        "count": 212975,
-        "median_mm": 0.0502,
-        "p95_mm": 0.1043
+        "count": 212924,
+        "median_mm": 0.0503,
+        "p95_mm": 0.1045
       }
     ]
   },

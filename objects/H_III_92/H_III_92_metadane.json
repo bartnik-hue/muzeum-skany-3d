@@ -124,7 +124,7 @@
   },
   "interpolated_or_filled_areas": [
     "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (birefnet-general, wypełnianie otworów), zachowane prześwity i pełny otwarty spód podstawy (Z = 0 mm) bez śladów stołu.",
-    "Pełna rekonstrukcja i korekta HighPoly w Blenderze (15,491,642 trójk.): wypoziomowany i wyrównany rant podstawy bez uskoków, jednolita czysta chorągiewka (-X) skopiowana na 4 narożniki kostki oraz wymodelowana od zera górna chorągiewka z toczoną iglicą (grubość 0,75 mm) na podstawie fotografii referencyjnej.",
+    "Korekta HighPoly w Blenderze (15,491,642 trójk.): wypoziomowany i wyrównany rant podstawy bez uskoków oraz oczyszczone detale geometryczne.",
     "Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
   ]
 }

@@ -2,7 +2,7 @@
   "collectionTitle": "Cyfrowe Archiwum Muzealne 3D",
   "institution": "Digitalizacja 3D obiektów zabytkowych",
   "archiveBaseUrl": "",
-  "cacheVersion": "20261130-0936",
+  "cacheVersion": "20261130-1119",
   "objects": [
     {
       "id": "MPŁW_E_1212",
@@ -4213,7 +4213,7 @@
           "max": "1,1194 mm",
           "within1mm": "99,999% ≤ 1,0 mm (limit ≥ 95%)"
         },
-        "filledAreas": "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (birefnet-general, wypełnianie otworów), zachowane prześwity i pełny otwarty spód podstawy (Z = 0 mm) bez śladów stołu. Pełna rekonstrukcja i korekta HighPoly w Blenderze (15,491,642 trójk.): wypoziomowany i wyrównany rant podstawy bez uskoków, jednolita czysta chorągiewka (-X) skopiowana na 4 narożniki kostki oraz wymodelowana od zera górna chorągiewka z toczoną iglicą (grubość 0,75 mm) na podstawie fotografii referencyjnej. Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
+        "filledAreas": "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (birefnet-general, wypełnianie otworów), zachowane prześwity i pełny otwarty spód podstawy (Z = 0 mm) bez śladów stołu. Korekta HighPoly w Blenderze (15,491,642 trójk.): wypoziomowany i wyrównany rant podstawy bez uskoków oraz oczyszczone detale geometryczne. Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
       },
       "qa": {
         "status": "ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE",
@@ -4274,7 +4274,7 @@
         {
           "title": "Widok kontrolny modelu GLB — tył",
           "url": "objects/H_III_92/qa/assets/glb_overview_back.png",
-          "caption": "Kontrola kompletności geometrii, ażurowych prześwitów i nowej górnej chorągiewki od strony tylnej."
+          "caption": "Kontrola kompletności geometrii, ażurowych prześwitów i zwieńczenia od strony tylnej."
         },
         {
           "title": "Widok kontrolny modelu GLB — spód",

@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_130 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — maska tylko zewnętrznego tła 8K + otwarty spód))
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_130_chmura_punktow.xyz                     |    441,643,338 | e4f110dc5d9ce54a1353c36e4af040d11cfe2e1faf9ff2dca2a4de20776a0c3f
+02_Model_Archiwalny_HighPoly\H_III_130_highpoly.obj                |  1,450,966,652 | 9853ebed990efa458026c778b28e5104abe41a9af8423b2d9284aca1f15ec2f2
+02_Model_Archiwalny_HighPoly\H_III_130_highpoly.mtl                |            414 | 2e66e574a6a6652640f3fc008f8e9f67472ba84e1912e0a984df3254703ae3c2
+02_Model_Archiwalny_HighPoly\H_III_130_highpoly_u1_v1_diffuse.png  |     72,461,524 | 4a80a401c6e484230d47603b9f64908d080e54c8c7cbcb9fc94b3c2b82786112
+03_Model_Uzytkowy_LowPoly\H_III_130_lowpoly.glb                    |     18,880,080 | 1ad5731807dfad1f5f83c60bde98ddc4821fc4bc62d28fef937a966c98f68bba
+03_Model_Uzytkowy_LowPoly\textures\H_III_130_lowpoly_diffuse.jpg   |      3,601,056 | 681ba876f53307af5bee7ffc067e8578df0366f1a246895de6dc608528c8b7e9
+04_Eksport_Geometrii\H_III_130_geometria.stl                       |    651,168,384 | 2e9ff6b81d716fb0ade33a519d76bb64b710fdf2bb272a7d2328fc985b8b811f
+06_Projekt_Roboczy\H_III_130.rsproj                                |        245,233 | 7c8fe1e690d79cead539e93dc31d03b1160b61f62f51dc9b9f9631410625d291
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

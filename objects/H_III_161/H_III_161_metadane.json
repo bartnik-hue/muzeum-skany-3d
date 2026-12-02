@@ -1,0 +1,130 @@
+{
+  "inventory_number": "H_III_161",
+  "object_name": "Obiekt muzealny H_III_161 (Judaika / tkanina zabytkowa)",
+  "digitization_date": "2026:12:02 15:53:33",
+  "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
+  "method_and_equipment": {
+    "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
+    "camera_make": "Canon",
+    "camera_model": "Canon EOS R5 C",
+    "lens": "EF100mm f/2.8L Macro IS USM",
+    "image_resolution_px": [
+      8192,
+      5464
+    ],
+    "calibration_targets": "Przymiar L-kształtny (referencyjna (mediana stanowiska studyjnego)) + ColorChecker Passport"
+  },
+  "software": {
+    "photogrammetry": "RealityScan 2.2.0.119430",
+    "postprocessing_qa": "Blender 5.2 / Python 3.14 / RemBG 2.0.88"
+  },
+  "photos": {
+    "total_in_set": 469,
+    "registered": 444
+  },
+  "point_cloud": {
+    "file": "01_Chmura_Punktow/H_III_161_chmura_punktow.xyz",
+    "format": "XYZRGB (ASCII, X Y Z R G B)",
+    "points_count": 12000000,
+    "web_points_count": 550000,
+    "unit": "m",
+    "web_spacing_mm": {
+      "global_median_mm": 0.4032,
+      "global_p95_mm": 0.7594
+    },
+    "spacing_3_regions_mm": [
+      {
+        "name": "Obszar 1: Góra obiektu",
+        "center_m": [
+          -0.011519991792738438,
+          -0.06888184696435928,
+          0.41829913854599
+        ],
+        "radius_mm": 25.0,
+        "count": 86177,
+        "median_mm": 0.0791,
+        "p95_mm": 0.1641
+      },
+      {
+        "name": "Obszar 2: Część środkowa",
+        "center_m": [
+          -0.020649313926696777,
+          -0.07121339440345764,
+          0.2554970383644104
+        ],
+        "radius_mm": 25.0,
+        "count": 69362,
+        "median_mm": 0.0792,
+        "p95_mm": 0.1649
+      },
+      {
+        "name": "Obszar 3: Dolna partia / podstawa",
+        "center_m": [
+          -0.008159542456269264,
+          -0.06597467511892319,
+          0.107598215341568
+        ],
+        "radius_mm": 25.0,
+        "count": 69403,
+        "median_mm": 0.0794,
+        "p95_mm": 0.1644
+      }
+    ]
+  },
+  "models": {
+    "high_poly": {
+      "file": "02_Model_Archiwalny_HighPoly/H_III_161_highpoly.obj",
+      "triangles": 19442304,
+      "vertices": 9721044,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "8192x8192",
+          "format": "PNG"
+        }
+      ]
+    },
+    "low_poly": {
+      "file": "03_Model_Uzytkowy_LowPoly/H_III_161_lowpoly.glb",
+      "file_size_mb": 20.72,
+      "triangles": 260000,
+      "vertices": 129892,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "4096x4096",
+          "format": "JPG (Q=92)"
+        }
+      ],
+      "deviation_vs_highpoly_mm": {
+        "tol_mm": 1.0,
+        "median_mm": 0.118,
+        "mean_mm": 0.1378,
+        "p95_mm": 0.2962,
+        "p99_mm": 0.4098,
+        "max_mm": 26.7885,
+        "within_tol_pct": 99.936
+      }
+    },
+    "stl_export": {
+      "file": "04_Eksport_Geometrii/H_III_161_geometria.stl",
+      "format": "Binary STL",
+      "triangles": 19442304,
+      "unit": "m"
+    }
+  },
+  "scale": {
+    "unit": "m (1 jednostka = 1 metr)",
+    "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (0.00 px/mm -> -defineDistance + -update w RealityScan).",
+    "dimensions_model_mm": {
+      "height_Z": 464.84,
+      "width_X": 244.0,
+      "depth_Y": 244.0
+    }
+  },
+  "interpolated_or_filled_areas": [
+    "Brak aktywnej kalibracji liniałem — użyto przybliżonej skali stanowiska (mediana stanowiska studyjnego, promień 0.558 m).",
+    "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (circle_base).",
+    "Materiał PBR aksamitu z metalicznym złotym haftem (velvet_gold: matowy aksamit i cokół + selektywnie metaliczne hafty i frędzle, 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+  ]
+}

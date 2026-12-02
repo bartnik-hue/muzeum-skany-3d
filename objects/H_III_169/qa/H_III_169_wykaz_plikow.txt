@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_169 (Judaika / złotnictwo)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_169_chmura_punktow.xyz                     |    464,346,775 | 504e5f922b2866d9ac2606477280e9c69dbcdc2da617bedfa288243a8e320aa1
+02_Model_Archiwalny_HighPoly\H_III_169_highpoly.obj                |  1,214,377,776 | 4aac58fb480e927c9d0acbd54db5082195449ef1e71506919445422695fdb23c
+02_Model_Archiwalny_HighPoly\H_III_169_highpoly.mtl                |            414 | 79cd045af5cb473a9db022bfc9d272f9f6cf1e81bc31b193c589e012277fa46a
+02_Model_Archiwalny_HighPoly\H_III_169_highpoly_u1_v1_diffuse.png  |     52,290,486 | 8d502cde625ea0eae4086f73b4bbbf3ce683a2b5f7cfdaee13324a854fcf1934
+03_Model_Uzytkowy_LowPoly\H_III_169_lowpoly.glb                    |     12,682,136 | a48e737b61745e9f14d551e2e9ab6eff6e45ab9c536d9d03c9dd5320a2604f15
+03_Model_Uzytkowy_LowPoly\textures\H_III_169_lowpoly_diffuse.jpg   |      2,256,752 | 2e92db12509f5486c827bafa29bd31ef2876859bdc258425b7b770f702cf38ac
+04_Eksport_Geometrii\H_III_169_geometria.stl                       |    524,449,584 | e5d47cee4aa3d4bf69cd0a899a557b07ab8dbe5d13bd6afce4a7084c97e51e40
+06_Projekt_Roboczy\H_III_169.rsproj                                |         81,305 | 29d4154999e394c95493ef67c21aae0d2160a5557a380eca4d2a01f822893a85
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

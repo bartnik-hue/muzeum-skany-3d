@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_161 (Judaika / tkanina zabytkowa)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_161_chmura_punktow.xyz                     |    450,453,872 | 07bb8aec01a15ab49a329fe0e30ebdeeeba657365533b02bf481a71d89dbc0a8
+02_Model_Archiwalny_HighPoly\H_III_161_highpoly.obj                |  2,431,557,687 | 00e749c9beedf2a8626450e9b87e255fe3516489bc058d5a394a03f3e1631b33
+02_Model_Archiwalny_HighPoly\H_III_161_highpoly.mtl                |            406 | 29c43566d1f185b2919a237ae842f41b487bc04e89f1f9b7dfd3a5886311fb12
+02_Model_Archiwalny_HighPoly\H_III_161_highpoly_u1_v1_diffuse.png  |     83,354,443 | 728809d98aa24da948694f549d0774ea50499f9694fa108bbbccde5ee76d7c96
+03_Model_Uzytkowy_LowPoly\H_III_161_lowpoly.glb                    |     21,729,120 | f1e61cc0c524e360ec0d4debc608b66c9ece9f3df21a43935d094b3f2c6a31ac
+03_Model_Uzytkowy_LowPoly\textures\H_III_161_lowpoly_diffuse.jpg   |      3,698,664 | 9bc1565ab52258e0a1490240d8a43208d318d58932c46de9917c29df9896ec63
+04_Eksport_Geometrii\H_III_161_geometria.stl                       |    972,115,284 | f97a459f267737e84b6733119d1709d5c5fcff0395b6f4ebf69e6f5ebc26f0fb
+06_Projekt_Roboczy\H_III_161.rsproj                                |        187,821 | 26baa368403af0678a01d0d0af8b2ef8885489cd784e45f6747265ef0ab63f18
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

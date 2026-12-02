@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_156 (Judaika / złotnictwo)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_156_chmura_punktow.xyz                     |    454,046,599 | 759868d976b4bdec526e1bf1eaf5a5f986655c410e861b58b1fc29ee8ae09f12
+02_Model_Archiwalny_HighPoly\H_III_156_highpoly.obj                |  2,033,872,249 | c17bc88ff07cfedaeb44e2c0cf088d3f4f85344f272cc5cb2f3002ef55aaead7
+02_Model_Archiwalny_HighPoly\H_III_156_highpoly.mtl                |            414 | a65f6c27a07416c0b23c01e09eaddb84633179a9c634d34454c8b2791df7bf7d
+02_Model_Archiwalny_HighPoly\H_III_156_highpoly_u1_v1_diffuse.png  |     59,829,129 | 583d612e54b4842c0fe3ed8dd10c70d4f71416a7321febd5e06f9c51444f6a74
+03_Model_Uzytkowy_LowPoly\H_III_156_lowpoly.glb                    |     22,646,100 | 91e089c527b731abd97a84d11eaf5eed3bef6bd244fc285dfa4d4534b48aa184
+03_Model_Uzytkowy_LowPoly\textures\H_III_156_lowpoly_diffuse.jpg   |      2,302,350 | d16ddefcf1a1e2d093db42df7f7dfb77146b9985c22797a1a132d4206d283529
+04_Eksport_Geometrii\H_III_156_geometria.stl                       |    777,380,034 | d5df5de0b32f66ee8d2a946ad1943dd040f3ebc699a633eedac444820d40db25
+06_Projekt_Roboczy\H_III_156.rsproj                                |        160,299 | 220e802baa7f52d1a62dc8e64f20006351e12b5223f9a32744c54d0975891736
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

@@ -2,13 +2,13 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_160 (Judaika / tkanina zabytkowa)
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_160_chmura_punktow.xyz                     |    453,576,672 | 3a2b9b6c20a4c79c4330af731dbb2be0fec1921aaeef8662283ad46d850b668d
-02_Model_Archiwalny_HighPoly\H_III_160_highpoly.obj                |  2,231,938,230 | 7feabe546217a6b66ff99ead34abb37184b657018d019b09df40f1e420048c77
+01_Chmura_Punktow\H_III_160_chmura_punktow.xyz                     |    453,557,848 | 3eb9aea72edb28389c665d19acd86dc2805e321c003ec7b804e3f2e428c81563
+02_Model_Archiwalny_HighPoly\H_III_160_highpoly.obj                |  2,225,527,554 | e834c455c271d708fee06acd971440a164e479dd000d10a4d1945fcb5d660be0
 02_Model_Archiwalny_HighPoly\H_III_160_highpoly.mtl                |            406 | 20b1322e55f782947dac82eaa6a0d3ce3d05dac618111a001ed0deacc5e997e6
 02_Model_Archiwalny_HighPoly\H_III_160_highpoly_u1_v1_diffuse.png  |     94,722,696 | 193ffd1fd012f167feadd0a48851a86a3b2674f18be4944196ed7904c6224bec
-03_Model_Uzytkowy_LowPoly\H_III_160_lowpoly.glb                    |     24,364,308 | 251a9ed34a52dc2f900fba40ad8777f9d7e6e9a0755cc916b20a2690f0e469ce
+03_Model_Uzytkowy_LowPoly\H_III_160_lowpoly.glb                    |     24,264,840 | 85409208563baa90e53a5d541afb5e8f24039ba4f9fb7c9f6e938bc2ce919ae3
 03_Model_Uzytkowy_LowPoly\textures\H_III_160_lowpoly_diffuse.jpg   |      4,209,836 | e767312ef069c19977c3fd3ab0153d365b44b921015a813ff5335625b0d06bc1
-04_Eksport_Geometrii\H_III_160_geometria.stl                       |    887,693,584 | 4df0f9f9adb59cbdff7b61bc0df0ff7b9698efb928c0d03c25855a3ceb02dbe8
+04_Eksport_Geometrii\H_III_160_geometria.stl                       |    885,871,534 | 9e8ab9bb2737f3c660b62aca762e652bcbc1c01d5ec31877d20609b3de7614e1
 06_Projekt_Roboczy\H_III_160.rsproj                                |        124,565 | 7f9be851992bc0e1097fea6233fda1316fb383331c63403403e640ce54c4cb71
 ----------------------------------------------------------------------------------------------------
 Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

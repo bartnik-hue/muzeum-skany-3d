@@ -2,13 +2,13 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_87 (Judaika / złotnictwo)
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_87_chmura_punktow.xyz                      |    461,021,318 | c4b1815e0ddbbd7ace12bc52942c9fa6ea6d68455e281913033332c01aeb6cb1
-02_Model_Archiwalny_HighPoly\H_III_87_highpoly.obj                 |    880,535,683 | 45b231e48fc3257b5ca4b8b876f92b1fcf4a4d87ef97bffc26765784804f6d02
+01_Chmura_Punktow\H_III_87_chmura_punktow.xyz                      |    464,235,952 | a465605645953a36030544ae76730bde2a78a57c831328c903542367427b0c6e
+02_Model_Archiwalny_HighPoly\H_III_87_highpoly.obj                 |    897,814,680 | d7dbfc78f6324d0e48c8363f5674f075a893a13fda60cb43628da0b67e2e5f59
 02_Model_Archiwalny_HighPoly\H_III_87_highpoly.mtl                 |            409 | 35f23598460aca1bb467957479084fa05dfc4076e305c10cfc07b13846425538
 02_Model_Archiwalny_HighPoly\H_III_87_highpoly_u1_v1_diffuse.png   |     56,554,175 | 95682c4ab1c6e6d3fba7bf9fbdb2d52e14b94ac1d4cbf0890f370a5f5154d56e
-03_Model_Uzytkowy_LowPoly\H_III_87_lowpoly.glb                     |     20,761,780 | 4a5c4ccd270769c4db78681b731a4903599365255d9bbde16deae0bce4f5cbcc
+03_Model_Uzytkowy_LowPoly\H_III_87_lowpoly.glb                     |     20,785,612 | 535215ea211c5fc5b5b4a9b2a04fb3efeba54c33085268f95aa32fbc6061a17d
 03_Model_Uzytkowy_LowPoly\textures\H_III_87_lowpoly_diffuse.jpg    |      2,189,784 | 99599c5ee93c393b7fd142a5220e03c566803377747db4e56ed934ff33edeb99
-04_Eksport_Geometrii\H_III_87_geometria.stl                        |    362,634,584 | 84ab05558aaa7eba645620ae170227097df9b90a13622830ae67f3a8e664d2cf
+04_Eksport_Geometrii\H_III_87_geometria.stl                        |    354,032,884 | ba1ba282b2515563b2d983e9c8c50fea3376e47716f7a8daff3b0af717f6018f
 06_Projekt_Roboczy\H_III_87.rsproj                                 |        181,245 | 3e28d82e224aa4e71d792f61ed7dc3d8d5b34715d1ec5f3d8635e5a2c60ca0d4
 ----------------------------------------------------------------------------------------------------
 Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

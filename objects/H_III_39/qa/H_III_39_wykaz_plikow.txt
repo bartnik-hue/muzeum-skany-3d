@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_39 (Srebrna wieżyczka ażurowa / złotnictwo)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_39_chmura_punktow.xyz                      |    456,688,082 | 0a8b5d5f11cb35afe1e7c5ad465c078c21c9ee72ebea624041d21c3df75771da
+02_Model_Archiwalny_HighPoly\H_III_39_highpoly.obj                 |  1,206,322,644 | 7aa02bf11e8acd2b20eb234cd0aac41deda08a584ec5c9dbe482d194380c09d0
+02_Model_Archiwalny_HighPoly\H_III_39_highpoly.mtl                 |            409 | b8470dcbd72dbe1272650a9b03076fdafb2e9bf20d346a7183c45ce9cbb988da
+02_Model_Archiwalny_HighPoly\H_III_39_highpoly_u1_v1_diffuse.png   |     62,444,136 | 3a6e8ddc7068bbcaf4786dc1a259012fd04e90d5cb1241d2de82d654873f6e5f
+03_Model_Uzytkowy_LowPoly\H_III_39_lowpoly.glb                     |     24,144,228 | 46396a83cf05b4be70865fbfa506989a45c8ecd871d990f136f0b449b20fe837
+03_Model_Uzytkowy_LowPoly\textures\H_III_39_lowpoly_diffuse.jpg    |      2,488,949 | 6d60a603089e3d09c3eb619a7ad7f6a7d5bfdf56fe561be35fe6ab2fdb055e08
+04_Eksport_Geometrii\H_III_39_geometria.stl                        |    467,571,384 | b5f03063c344d632b31aecb80251cb2327a52ed915f941739e56c34c33b07e7f
+06_Projekt_Roboczy\H_III_39.rsproj                                 |        179,817 | 28803cb7e4ea4c987605ea11e02cba94509301bac3ae18a69a6b8ebf6e9804c1
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

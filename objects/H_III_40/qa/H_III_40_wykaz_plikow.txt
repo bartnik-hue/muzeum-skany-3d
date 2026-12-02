@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_40 (Judaika / złotnictwo)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_40_chmura_punktow.xyz                      |    465,658,183 | b228fcef0b2a5705497f3ff2835db29e8bbf180b00cc25e670742fdf49db4b34
+02_Model_Archiwalny_HighPoly\H_III_40_highpoly.obj                 |    496,072,282 | fa19282b4f0f134fa941585c13c045599e6fa58eb170fd4432f8660ae81bcb8e
+02_Model_Archiwalny_HighPoly\H_III_40_highpoly.mtl                 |            409 | ebb338473bb8d03d83833fa992dd8bb6083b3e34471632a78322e65ca4c1ac45
+02_Model_Archiwalny_HighPoly\H_III_40_highpoly_u1_v1_diffuse.png   |     50,374,924 | b70002823ed45656ab63d755d073502d30818496852dbeb83b91b2fa6060011b
+03_Model_Uzytkowy_LowPoly\H_III_40_lowpoly.glb                     |     11,626,592 | 63037f0727236aa38eb095bde5e964b2b61ec89f2cfe7480ccb2fe29db15ab0c
+03_Model_Uzytkowy_LowPoly\textures\H_III_40_lowpoly_diffuse.jpg    |      1,968,245 | 7a3a3e3cf24c55fe78613aab98e01938ae12773e8928f34459a6b69019e76146
+04_Eksport_Geometrii\H_III_40_geometria.stl                        |    216,679,484 | 0bd34808c85e45db4e9920510a28fe795fd17baddcda0f14de781dbb875004d3
+06_Projekt_Roboczy\H_III_40.rsproj                                 |        109,424 | 14936a582bcb3082b298ed342a1957750508a7556cc6948eaed5f8268b32e967
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

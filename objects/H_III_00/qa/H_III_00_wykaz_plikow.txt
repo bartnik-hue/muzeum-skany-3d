@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_00 (Judaika / mosiądz)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_00_chmura_punktow.xyz                      |    454,808,215 | d4f370efadfa2ebac7d956d9ab45c2d93695be161826a42728991c66e1684606
+02_Model_Archiwalny_HighPoly\H_III_00_highpoly.obj                 |    695,787,367 | a8de3ebd283e941a0ac1e6e7c8ff665d2f429d570f596f86f6ffbd92293408f2
+02_Model_Archiwalny_HighPoly\H_III_00_highpoly.mtl                 |            408 | 2b353731c091f882c72fd42c56b53d98bc3e81656676ce3c98c1026637d60e05
+02_Model_Archiwalny_HighPoly\H_III_00_highpoly_u1_v1_diffuse.png   |     57,245,037 | 21f8c304f5785a64de82c4f89923519ecbb9c63bc1df92c5fa95fc7f876b54f7
+03_Model_Uzytkowy_LowPoly\H_III_00_lowpoly.glb                     |     23,696,716 | 42c3b5bd229238f2f5d77cd24828d193452cdbc9a8d70ceb27f6d1b51724d867
+03_Model_Uzytkowy_LowPoly\textures\H_III_00_lowpoly_diffuse.jpg    |      2,188,424 | 7993260251e928e5bf5744db681b80d38b362e1f057f43554c2f655421d571a3
+04_Eksport_Geometrii\H_III_00_geometria.stl                        |    257,999,484 | 30034d85614c63ac8b1a95653db1be6796a1df4335221ff8dafa8c23f0f09286
+06_Projekt_Roboczy\H_III_00.rsproj                                 |        125,844 | 46dd9d0ebaae82bb87926a402125102eedf763f2f600bfcc63d5b312ab1e6ceb
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

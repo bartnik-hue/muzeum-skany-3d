@@ -1,0 +1,14 @@
+WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_60 (Srebrna wieżyczka ażurowa / złotnictwo)
+====================================================================================================
+Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
+----------------------------------------------------------------------------------------------------
+01_Chmura_Punktow\H_III_60_chmura_punktow.xyz                      |    449,219,236 | 1492c28b3b73c6297937e3f3179ae30ab90e0c7f5a8b75bf1b154a7146b531aa
+02_Model_Archiwalny_HighPoly\H_III_60_highpoly.obj                 |  1,863,939,394 | 55dfb21a1ae0eaad4919f562e85eb0b82d73a9ac8c312189b3b2be39613aaa3a
+02_Model_Archiwalny_HighPoly\H_III_60_highpoly.mtl                 |            409 | 75355cbbb3a793bdec75b8796ea1978c09c32dae8bb65fc9bbbb05ae2d59d53c
+02_Model_Archiwalny_HighPoly\H_III_60_highpoly_u1_v1_diffuse.png   |     59,044,348 | 9ec039e5bfd99882459288b013a6871f771430ad5195d767c948d9dae866fd24
+03_Model_Uzytkowy_LowPoly\H_III_60_lowpoly.glb                     |     24,011,208 | 704204b923dce53d77d36aae602e9ba034de3e6795444ca45184a7e66b33be2e
+03_Model_Uzytkowy_LowPoly\textures\H_III_60_lowpoly_diffuse.jpg    |      2,593,218 | 7e3e02723f91f46dd428d6115001049d52412e380487c86a8388e1e1e7d8bb63
+04_Eksport_Geometrii\H_III_60_geometria.stl                        |    743,495,384 | 6b4f2370108b36fa9470630ae6c45a163d31d5927461e29befed66ca3fe76475
+06_Projekt_Roboczy\H_III_60.rsproj                                 |        150,809 | 1f8a7de1165154dff2ce50b9b594778bd56d2095f9054e220ebc2f5aa526e63c
+----------------------------------------------------------------------------------------------------
+Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

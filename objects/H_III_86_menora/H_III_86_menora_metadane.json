@@ -1,0 +1,129 @@
+{
+  "inventory_number": "H_III_86",
+  "object_name": "Obiekt muzealny H_III_86 (Judaika / złotnictwo)",
+  "digitization_date": "2026:12:02 15:16:31",
+  "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
+  "method_and_equipment": {
+    "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
+    "camera_make": "Canon",
+    "camera_model": "Canon EOS R5 C",
+    "lens": "EF100mm f/2.8L Macro IS USM",
+    "image_resolution_px": [
+      8192,
+      5464
+    ],
+    "calibration_targets": "Przymiar L-kształtny (_D1A4074.jpg) + ColorChecker Passport"
+  },
+  "software": {
+    "photogrammetry": "RealityScan 2.2.0.119430",
+    "postprocessing_qa": "Blender 5.2 / Python 3.14 / RemBG 2.0.88"
+  },
+  "photos": {
+    "total_in_set": 278,
+    "registered": 272
+  },
+  "point_cloud": {
+    "file": "01_Chmura_Punktow/H_III_86_chmura_punktow.xyz",
+    "format": "XYZRGB (ASCII, X Y Z R G B)",
+    "points_count": 12000000,
+    "web_points_count": 550000,
+    "unit": "m",
+    "web_spacing_mm": {
+      "global_median_mm": 0.2181,
+      "global_p95_mm": 0.3681
+    },
+    "spacing_3_regions_mm": [
+      {
+        "name": "Obszar 1: Góra obiektu",
+        "center_m": [
+          0.0020965728908777237,
+          -0.016237720847129822,
+          0.33773908019065857
+        ],
+        "radius_mm": 25.0,
+        "count": 129525,
+        "median_mm": 0.0382,
+        "p95_mm": 0.0795
+      },
+      {
+        "name": "Obszar 2: Część środkowa",
+        "center_m": [
+          -0.002469141036272049,
+          -0.011859791353344917,
+          0.17306490242481232
+        ],
+        "radius_mm": 25.0,
+        "count": 359856,
+        "median_mm": 0.0381,
+        "p95_mm": 0.0793
+      },
+      {
+        "name": "Obszar 3: Dolna partia / podstawa",
+        "center_m": [
+          -0.00017620465951040387,
+          -0.025596965104341507,
+          0.038009606301784515
+        ],
+        "radius_mm": 25.0,
+        "count": 346123,
+        "median_mm": 0.0381,
+        "p95_mm": 0.0792
+      }
+    ]
+  },
+  "models": {
+    "high_poly": {
+      "file": "02_Model_Archiwalny_HighPoly/H_III_86_highpoly.obj",
+      "triangles": 4720250,
+      "vertices": 2361376,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "8192x8192",
+          "format": "PNG"
+        }
+      ]
+    },
+    "low_poly": {
+      "file": "03_Model_Uzytkowy_LowPoly/H_III_86_lowpoly.glb",
+      "file_size_mb": 22.59,
+      "triangles": 250000,
+      "vertices": 125837,
+      "textures": [
+        {
+          "count": 1,
+          "resolution": "4096x4096",
+          "format": "JPG (Q=92)"
+        }
+      ],
+      "deviation_vs_highpoly_mm": {
+        "tol_mm": 1.0,
+        "median_mm": 0.0691,
+        "mean_mm": 0.0714,
+        "p95_mm": 0.125,
+        "p99_mm": 0.1524,
+        "max_mm": 1.2181,
+        "within_tol_pct": 99.994
+      }
+    },
+    "stl_export": {
+      "file": "04_Eksport_Geometrii/H_III_86_geometria.stl",
+      "format": "Binary STL",
+      "triangles": 4720250,
+      "unit": "m"
+    }
+  },
+  "scale": {
+    "unit": "m (1 jednostka = 1 metr)",
+    "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (15.45 px/mm -> -defineDistance + -update w RealityScan).",
+    "dimensions_model_mm": {
+      "height_Z": 379.42,
+      "width_X": 228.25,
+      "depth_Y": 133.09
+    }
+  },
+  "interpolated_or_filled_areas": [
+    "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (feet).",
+    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+  ]
+}

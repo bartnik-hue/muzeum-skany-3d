@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_160",
   "object_name": "Obiekt muzealny H_III_160 (Judaika / tkanina zabytkowa)",
-  "digitization_date": "2026:12:02 15:39:09",
+  "digitization_date": "2026:12:02 17:12:38",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -29,8 +29,8 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.4375,
-      "global_p95_mm": 0.8346
+      "global_median_mm": 0.4374,
+      "global_p95_mm": 0.825
     },
     "spacing_3_regions_mm": [
       {
@@ -41,9 +41,9 @@
           0.32811471819877625
         ],
         "radius_mm": 25.0,
-        "count": 78900,
-        "median_mm": 0.086,
-        "p95_mm": 0.1794
+        "count": 78775,
+        "median_mm": 0.0865,
+        "p95_mm": 0.1799
       },
       {
         "name": "Obszar 2: Część środkowa",
@@ -53,8 +53,8 @@
           0.21475394070148468
         ],
         "radius_mm": 25.0,
-        "count": 59449,
-        "median_mm": 0.0866,
+        "count": 59348,
+        "median_mm": 0.0867,
         "p95_mm": 0.18
       },
       {
@@ -65,9 +65,9 @@
           0.10581332445144653
         ],
         "radius_mm": 25.0,
-        "count": 59239,
-        "median_mm": 0.0864,
-        "p95_mm": 0.181
+        "count": 59161,
+        "median_mm": 0.0866,
+        "p95_mm": 0.1797
       }
     ]
   },
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_160_lowpoly.glb",
-      "file_size_mb": 22.89,
-      "triangles": 259999,
-      "vertices": 129909,
+      "file_size_mb": 23.24,
+      "triangles": 260000,
+      "vertices": 133199,
       "textures": [
         {
           "count": 1,
@@ -98,12 +98,12 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.1348,
-        "mean_mm": 0.1463,
-        "p95_mm": 0.2762,
-        "p99_mm": 0.3655,
+        "median_mm": 0.1339,
+        "mean_mm": 0.1455,
+        "p95_mm": 0.2741,
+        "p99_mm": 0.3627,
         "max_mm": 7.5715,
-        "within_tol_pct": 99.932
+        "within_tol_pct": 99.913
       }
     },
     "stl_export": {

@@ -1,15 +1,26 @@
 <!DOCTYPE html>
-<html lang="pl" data-motion>
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f4efe6" />
   <meta name="description" content="Cyfrowe Archiwum Muzealne 3D — przeglądarka modeli fotogrametrycznych GLB, chmur punktów RGB oraz dokumentacji kontroli jakości (QA)." />
   <title>Cyfrowe Archiwum Muzealne 3D — Modele, Chmury Punktów i Raport QA</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('muzeum3d-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#12110f' : '#f4efe6');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <script type="importmap">
     {
       "imports": {
@@ -23,27 +34,80 @@
   <a class="skip-link" href="#mainWorkspace">Przejdź do podglądu 3D</a>
 
   <div class="app-shell">
-    <!-- Top Institutional Header -->
+    <!-- Institutional Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1.25" />
-            <path d="M10 2.5V17.5M2.5 10H17.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45" />
-            <polygon points="10,5.2 14.2,10 10,14.8 5.8,10" stroke="currentColor" stroke-width="1.25" fill="none" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1 id="collectionTitle">Cyfrowe Archiwum Muzealne 3D</h1>
-          <p class="subtitle">Dokumentacja fotogrametryczna, chmury punktów RGB i raporty QA</p>
-        </div>
+        <h1 id="collectionTitle">Cyfrowe Archiwum Muzealne 3D</h1>
       </div>
 
       <div class="topbar-controls">
-        <label class="select-wrap" for="objectSelect">
-          <span class="select-label">Obiekt katalogowy</span>
-          <select id="objectSelect" aria-label="Wybierz obiekt muzealny"></select>
-        </label>
+        <button
+          id="openCatalogBtn"
+          class="btn btn-secondary btn-catalog"
+          type="button"
+          title="Otwórz indeks katalogu z miniaturami i wyszukiwarką"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="9" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="9" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>Katalog</span>
+          <span id="catalogCounter" class="mono catalog-counter">1 / 64</span>
+        </button>
+
+        <div class="object-nav" role="group" aria-label="Wybór obiektu katalogowego">
+          <button
+            id="prevObjectBtn"
+            class="btn btn-secondary btn-icon"
+            type="button"
+            aria-label="Poprzedni obiekt"
+            title="Poprzedni obiekt"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </button>
+
+          <label class="sr-only" for="objectSelect">Wybierz obiekt katalogowy</label>
+          <span class="select-shell">
+            <select id="objectSelect" aria-label="Wybierz obiekt muzealny"></select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </span>
+
+          <button
+            id="nextObjectBtn"
+            class="btn btn-secondary btn-icon"
+            type="button"
+            aria-label="Następny obiekt"
+            title="Następny obiekt"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="themeToggleBtn"
+          class="btn btn-secondary btn-theme"
+          type="button"
+          aria-pressed="false"
+          title="Przełącz motyw: Jasna sala / Ciemne muzeum"
+        >
+          <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <svg class="theme-icon-light" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span id="themeToggleLabel">Ciemne muzeum</span>
+        </button>
+
         <button
           id="toggleSidebarBtn"
           class="btn btn-secondary"
@@ -52,71 +116,87 @@
           aria-controls="sidebar"
           title="Pokaż lub ukryj kartę katalogową i raport QA"
         >
-          Karta i raport QA
+          Karta i QA
         </button>
       </div>
     </header>
 
     <!-- Main Workspace -->
     <main id="mainWorkspace" class="workspace">
-      <!-- 3D Exhibition Stage -->
-      <section class="viewport-wrap" aria-label="Podgląd 3D obiektu">
-        <canvas id="viewerCanvas"></canvas>
-
-        <!-- Subtle architectural framing ticks -->
-        <div class="stage-frame" aria-hidden="true">
-          <span class="stage-corner stage-corner--tl"></span>
-          <span class="stage-corner stage-corner--tr"></span>
-          <span class="stage-corner stage-corner--bl"></span>
-          <span class="stage-corner stage-corner--br"></span>
+      <!-- Left / Primary Exhibition Stage Column -->
+      <div class="stage-column">
+        <div id="offlineBanner" class="offline-banner hidden" role="status" aria-live="polite">
+          Brak połączenia z siecią — wczytanie nowych modeli lub chmur punktów może się nie powieść.
         </div>
 
-        <!-- Display Mode Switcher: Mesh GLB vs RGB Point Cloud -->
-        <div class="mode-switcher" role="group" aria-label="Tryb reprezentacji obiektu">
-          <button id="modeMeshBtn" class="mode-btn active" data-mode="mesh" type="button" aria-pressed="true">
-            Model 3D (GLB)
-          </button>
-          <button id="modeCloudBtn" class="mode-btn" data-mode="pointcloud" type="button" aria-pressed="false">
-            Chmura punktów (RGB)
-          </button>
+        <!-- Opaque Top Stage Strip -->
+        <div class="stage-strip">
+          <div class="stage-metryczka">
+            <span id="stageObjId" class="mono stage-id">—</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span id="stageObjDims" class="mono stage-dims">—</span>
+            <span class="strip-sep stage-scale-sep" aria-hidden="true">·</span>
+            <span id="scaleLegend" class="mono stage-scale">Skala 1:1 · Siatka 10 mm</span>
+          </div>
+
+          <div class="mode-switcher" role="group" aria-label="Tryb reprezentacji obiektu">
+            <button id="modeMeshBtn" class="mode-btn active" data-mode="mesh" type="button" aria-pressed="true">
+              Model 3D (GLB)
+            </button>
+            <button id="modeCloudBtn" class="mode-btn" data-mode="pointcloud" type="button" aria-pressed="false">
+              Chmura punktów (RGB)
+            </button>
+          </div>
         </div>
 
-        <!-- Loading Overlay -->
-        <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
-          <div class="loader-card">
-            <div class="spinner" aria-hidden="true"></div>
-            <h2 id="loadingTitle">Ładowanie modelu 3D…</h2>
-            <div class="progress-track">
-              <div id="loadingBar" class="progress-bar" style="width: 0%"></div>
+        <!-- 3D Exhibition Stage (Unobstructed) -->
+        <section class="viewport-wrap" aria-label="Podgląd 3D obiektu">
+          <canvas
+            id="viewerCanvas"
+            tabindex="0"
+            role="application"
+            aria-label="Interaktywna scena 3D — strzałki obracają obiekt, plus i minus przybliżają, R resetuje widok"
+          ></canvas>
+
+          <!-- Loading & Error Recovery Overlay -->
+          <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
+            <div id="loaderCard" class="loader-card">
+              <div id="loadingSpinner" class="spinner" aria-hidden="true"></div>
+              <h2 id="loadingTitle">Ładowanie modelu 3D…</h2>
+              <div id="loadingProgressTrack" class="progress-track">
+                <div id="loadingBar" class="progress-bar" style="width: 0%"></div>
+              </div>
+              <p id="loadingText" class="mono">Przygotowanie sceny…</p>
+              <div id="loadingActions" class="loading-actions hidden">
+                <button id="retryLoadBtn" class="btn btn-primary" type="button">Spróbuj ponownie</button>
+                <button id="fallbackMeshBtn" class="btn btn-secondary hidden" type="button">Wróć do modelu 3D</button>
+              </div>
             </div>
-            <p id="loadingText" class="mono">Przygotowanie sceny…</p>
           </div>
+        </section>
+
+        <!-- Docked 3D Ruler Strip -->
+        <div id="rulerHud" class="ruler-strip hidden" role="status" aria-live="polite">
+          <span class="ruler-title">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 11.5L11.5 2L14 4.5L4.5 14L2 11.5Z" stroke="currentColor" stroke-width="1.5" />
+              <path d="M6 7.5L7.5 9M8.5 5L10 6.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            Pomiar (mm)
+          </span>
+          <span id="rulerStatus" class="ruler-status">Kliknij pierwszy punkt na powierzchni obiektu.</span>
+          <span id="rulerResult" class="mono ruler-value hidden"></span>
+          <button id="clearRulerBtn" class="btn-link" type="button">Wyczyść</button>
         </div>
 
-        <!-- Ruler Hint / Result HUD -->
-        <div id="rulerHud" class="ruler-hud hidden" role="status">
-          <div class="ruler-hud-header">
-            <span class="ruler-title">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2 11.5L11.5 2L14 4.5L4.5 14L2 11.5Z" stroke="currentColor" stroke-width="1.3"/>
-                <path d="M6 7.5L7.5 9M8.5 5L10 6.5" stroke="currentColor" stroke-width="1.2"/>
-              </svg>
-              Pomiar odległości (mm)
-            </span>
-            <button id="clearRulerBtn" class="btn-link" type="button">Wyczyść</button>
-          </div>
-          <p id="rulerStatus">Kliknij pierwszy punkt na powierzchni obiektu.</p>
-          <p id="rulerResult" class="mono ruler-value hidden"></p>
-        </div>
-
-        <!-- Floating Camera & Inspection Console -->
+        <!-- Docked Camera & Inspection Console (Below Canvas) -->
         <div class="viewport-toolbar" role="toolbar" aria-label="Narzędzia widoku 3D">
           <div class="tool-group" aria-label="Rzuty kamery">
             <button class="tool-btn" data-view="front" type="button" title="Widok od frontu">Przód</button>
             <button class="tool-btn" data-view="back" type="button" title="Widok od tyłu">Tył</button>
             <button class="tool-btn" data-view="side" type="button" title="Widok z boku">Bok</button>
             <button class="tool-btn" data-view="top" type="button" title="Widok z góry">Góra</button>
-            <button class="tool-btn" data-view="reset" type="button" title="Widok domyślny">Reset</button>
+            <button class="tool-btn" data-view="reset" type="button" title="Widok domyślny (klawisz R)">Reset</button>
           </div>
 
           <div class="tool-divider" aria-hidden="true"></div>
@@ -144,34 +224,29 @@
               <input id="exposureInput" type="range" min="0.5" max="2.0" step="0.05" value="1.05" />
             </label>
           </div>
-        </div>
 
-        <!-- Quiet museum navigation legend -->
-        <div class="viewport-hint">
-          <span>LPM: obrót</span>
-          <span class="hint-sep" aria-hidden="true">·</span>
-          <span>PPM: przesunięcie</span>
-          <span class="hint-sep" aria-hidden="true">·</span>
-          <span>Rolka: zbliżenie</span>
-          <span class="hint-sep" aria-hidden="true">·</span>
-          <span id="scaleLegend" class="mono">Siatka: 1 kratka = 10 mm</span>
+          <span class="toolbar-hint" aria-hidden="true">LPM: obrót · PPM: przesuń · Rolka: zoom</span>
         </div>
-      </section>
+      </div>
 
       <!-- Curatorial & Technical Dossier Sidebar -->
       <aside id="sidebar" class="sidebar" aria-label="Karta katalogowa i raport kontroli jakości obiektu">
-        <div class="dossier-eyebrow">Karta katalogowa obiektu</div>
-
         <header class="object-header">
           <div class="object-id-row">
             <span id="objIdBadge" class="badge mono">—</span>
             <span id="objCategory" class="category-tag">—</span>
+            <span id="objQaBadge" class="qa-mini-badge hidden">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+              <span id="objQaBadgeText">QA PASS</span>
+            </span>
           </div>
           <h2 id="objTitle">Wczytywanie…</h2>
           <p id="objAuthor" class="obj-author">—</p>
         </header>
 
-        <!-- Key Architectural Metric Table (hairline-ruled 2x2) -->
+        <!-- Hairline-Ruled Key Metrics Ledger -->
         <div class="kpi-grid" aria-label="Podstawowe parametry obiektu">
           <div class="kpi-card">
             <span class="kpi-label">Wymiary rzeczywiste</span>
@@ -191,7 +266,7 @@
           </div>
         </div>
 
-        <!-- Sidebar Tabs: Specyfikacja vs Kontrola jakości (QA) -->
+        <!-- Architectural Underline Tabs -->
         <div class="tabs" role="tablist" aria-label="Sekcje karty katalogowej">
           <button
             id="tabBtnSpecs"
@@ -200,6 +275,7 @@
             role="tab"
             aria-selected="true"
             aria-controls="tabSpecs"
+            tabindex="0"
             type="button"
           >
             Specyfikacja i pliki
@@ -211,23 +287,19 @@
             role="tab"
             aria-selected="false"
             aria-controls="tabQa"
+            tabindex="-1"
             type="button"
           >
             Kontrola jakości (QA)
           </button>
         </div>
 
-        <!-- Tab 1: Specifications & Downloads -->
+        <!-- Tab 1: Downloads & Specifications -->
         <div id="tabSpecs" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnSpecs">
-          <section class="specs-section" aria-label="Specyfikacja digitalizacji">
-            <h3 class="section-heading">Specyfikacja digitalizacji</h3>
-            <dl id="specsList" class="specs-list"></dl>
-          </section>
-
           <section class="downloads-box" aria-label="Dokumentacja do pobrania">
-            <h3>Dokumentacja i pliki źródłowe</h3>
+            <h3 class="section-heading">Pliki i dokumentacja do pobrania</h3>
             <div class="download-actions">
-              <a id="dlGlb" class="btn btn-primary btn-dl" href="#" download>
+              <a id="dlGlb" class="btn btn-dl-featured btn-dl" href="#" download>
                 <span class="btn-dl-title">Model 3D (GLB)</span>
                 <span id="dlGlbMeta" class="btn-dl-meta mono">LowPoly</span>
               </a>
@@ -249,8 +321,13 @@
             </div>
             <div id="highPolyNotice" class="archive-notice hidden" role="status" aria-live="polite"></div>
             <p id="archiveNote" class="archive-note">
-              Pełne pliki archiwalne HighPoly (&gt;100 MB) pominięte w repozytorium GitHub są gotowe do podpięcia po przeniesieniu strony na serwer docelowy.
+              Pełne pakiety źródłowe HighPoly (OBJ, STL, XYZ) przechowywane są w lokalnym archiwum produkcyjnym.
             </p>
+          </section>
+
+          <section class="specs-section" aria-label="Specyfikacja digitalizacji">
+            <h3 class="section-heading">Specyfikacja digitalizacji</h3>
+            <dl id="specsList" class="specs-list"></dl>
           </section>
         </div>
 
@@ -258,7 +335,12 @@
         <div id="tabQa" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnQa">
           <div class="qa-status-banner">
             <span class="qa-status-label">Status odbiorczy QA</span>
-            <strong id="qaStatusText" class="qa-status-value">—</strong>
+            <strong class="qa-status-value">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+              </svg>
+              <span id="qaStatusText">—</span>
+            </strong>
           </div>
 
           <section class="qa-checks-section" aria-label="5 sekcji kontroli jakości">
@@ -269,7 +351,7 @@
           <section class="qa-gallery-section" aria-label="Wizualizacje kontrolne QA">
             <div class="qa-gallery-head">
               <h3 class="section-heading">Dokumentacja wizualna QA</h3>
-              <p class="qa-intro">Kliknij ilustrację, aby otworzyć powiększenie z pełnym opisem pomiarowym.</p>
+              <p class="qa-intro">Wybierz ilustrację, aby otworzyć powiększenie z pełnym opisem pomiarowym.</p>
             </div>
             <div id="qaGallery" class="qa-gallery"></div>
           </section>
@@ -284,10 +366,45 @@
     </main>
   </div>
 
-  <!-- Lightbox Modal for QA Visuals -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-backdrop"></div>
-    <div class="lightbox-dialog">
+  <!-- Native Dialog: Visual Catalog Drawer -->
+  <dialog id="catalogDrawer" class="catalog-drawer" aria-labelledby="catalogDrawerTitle">
+    <div class="drawer-shell">
+      <div class="drawer-head">
+        <div class="drawer-title-group">
+          <h2 id="catalogDrawerTitle">Indeks obiektów</h2>
+          <span id="catalogCountLabel" class="mono drawer-count">64 / 64</span>
+        </div>
+        <button id="catalogCloseBtn" class="btn btn-secondary" type="button" aria-label="Zamknij katalog">
+          Zamknij
+        </button>
+      </div>
+
+      <div class="drawer-controls">
+        <div class="search-field">
+          <label class="sr-only" for="catalogSearch">Szukaj obiektu po sygnaturze, nazwie lub materiale</label>
+          <input
+            id="catalogSearch"
+            type="search"
+            placeholder="Szukaj po sygnaturze, nazwie, autorze lub materiale…"
+            autocomplete="off"
+          />
+        </div>
+        <div id="catalogCategoryFilters" class="category-filters" role="group" aria-label="Filtruj według kategorii"></div>
+      </div>
+
+      <div class="drawer-body">
+        <div id="catalogGrid" class="catalog-grid"></div>
+        <div id="catalogEmpty" class="catalog-empty hidden">
+          <p>Brak obiektów spełniających wybrane kryteria wyszukiwania.</p>
+          <button id="catalogResetBtn" class="btn btn-secondary" type="button">Pokaż wszystkie obiekty</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Lightbox for QA Visuals -->
+  <dialog id="lightbox" class="lightbox-dialog" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
       <div class="lightbox-head">
         <h3 id="lightboxTitle">Podgląd dokumentacji QA</h3>
         <button id="lightboxCloseBtn" class="btn btn-secondary" type="button" aria-label="Zamknij podgląd">Zamknij</button>
@@ -297,8 +414,8 @@
       </div>
       <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
-  </div>
+  </dialog>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

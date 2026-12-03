@@ -2,13 +2,13 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_160 (Judaika / tkanina zabytkowa)
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_160_chmura_punktow.xyz                     |    453,557,848 | 3eb9aea72edb28389c665d19acd86dc2805e321c003ec7b804e3f2e428c81563
-02_Model_Archiwalny_HighPoly\H_III_160_highpoly.obj                |  2,225,527,554 | e834c455c271d708fee06acd971440a164e479dd000d10a4d1945fcb5d660be0
+01_Chmura_Punktow\H_III_160_chmura_punktow.xyz                     |    453,652,078 | 9f5752a906b134fed811bbb72450679f01f6ce46551c12091ea060e1902e4574
+02_Model_Archiwalny_HighPoly\H_III_160_highpoly.obj                |  2,141,704,071 | 502889ba6e3bf89d679b2c0b3b399143f10973f2f818c43c0bc631252122660b
 02_Model_Archiwalny_HighPoly\H_III_160_highpoly.mtl                |            406 | 20b1322e55f782947dac82eaa6a0d3ce3d05dac618111a001ed0deacc5e997e6
-02_Model_Archiwalny_HighPoly\H_III_160_highpoly_u1_v1_diffuse.png  |     94,722,696 | 193ffd1fd012f167feadd0a48851a86a3b2674f18be4944196ed7904c6224bec
-03_Model_Uzytkowy_LowPoly\H_III_160_lowpoly.glb                    |     24,264,840 | 85409208563baa90e53a5d541afb5e8f24039ba4f9fb7c9f6e938bc2ce919ae3
-03_Model_Uzytkowy_LowPoly\textures\H_III_160_lowpoly_diffuse.jpg   |      4,209,836 | e767312ef069c19977c3fd3ab0153d365b44b921015a813ff5335625b0d06bc1
-04_Eksport_Geometrii\H_III_160_geometria.stl                       |    885,871,534 | 9e8ab9bb2737f3c660b62aca762e652bcbc1c01d5ec31877d20609b3de7614e1
-06_Projekt_Roboczy\H_III_160.rsproj                                |        124,565 | 7f9be851992bc0e1097fea6233fda1316fb383331c63403403e640ce54c4cb71
+02_Model_Archiwalny_HighPoly\H_III_160_highpoly_u1_v1_diffuse.png  |     98,732,450 | 3b3af1ec87477b428ff9dca5e8c0497c12bc5f5883ec93734028f4c8709265c9
+03_Model_Uzytkowy_LowPoly\H_III_160_lowpoly.glb                    |     25,854,956 | 003a3b05874f237d6d666324e74ee5b7b7b4a86833277b1bfe73a3dbda57bc9f
+03_Model_Uzytkowy_LowPoly\textures\H_III_160_lowpoly_diffuse.jpg   |      4,619,106 | 618d299a56b2114c3b78f8e587b19e78d254eed36470c9095829643d8ee2a1b0
+04_Eksport_Geometrii\H_III_160_geometria.stl                       |    901,285,984 | 292f4e146a226a294412d0ba7fca4fffbaaac37fd1cc8df9257cf555fc88ad43
+06_Projekt_Roboczy\H_III_160.rsproj                                |        166,302 | 7459eed9c8db14f1d6f671d5668c1285e563bee4cbe627b907ec6cd5caef73ca
 ----------------------------------------------------------------------------------------------------
 Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

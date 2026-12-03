@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_160",
   "object_name": "Obiekt muzealny H_III_160 (Judaika / tkanina zabytkowa)",
-  "digitization_date": "2026:12:02 17:59:59",
+  "digitization_date": "2026:12:03 09:26:51",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS)",
@@ -12,15 +12,15 @@
       8192,
       5464
     ],
-    "calibration_targets": "Przymiar L-kształtny (referencyjna (mediana stanowiska studyjnego)) + ColorChecker Passport"
+    "calibration_targets": "Przymiar L-kształtny (referencyjna (7-DOF dopasowanie 466 kamer do bazowego skalowania H_III_160)) + ColorChecker Passport"
   },
   "software": {
     "photogrammetry": "RealityScan 2.2.0.119430",
     "postprocessing_qa": "Blender 5.2 / Python 3.14"
   },
   "photos": {
-    "total_in_set": 685,
-    "registered": 602
+    "total_in_set": 519,
+    "registered": 519
   },
   "point_cloud": {
     "file": "01_Chmura_Punktow/H_III_160_chmura_punktow.xyz",
@@ -29,53 +29,53 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.4364,
-      "global_p95_mm": 0.827
+      "global_median_mm": 0.4458,
+      "global_p95_mm": 0.8509
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          -0.04053208976984024,
-          -0.07268928736448288,
-          0.32811471819877625
+          0.016103316098451614,
+          -0.05456769838929176,
+          0.3253887891769409
         ],
         "radius_mm": 25.0,
-        "count": 79080,
-        "median_mm": 0.0862,
-        "p95_mm": 0.1792
+        "count": 77130,
+        "median_mm": 0.0885,
+        "p95_mm": 0.1841
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.009709217585623264,
-          -0.06191930174827576,
-          0.21475394070148468
+          0.0022067800164222717,
+          -0.045816417783498764,
+          0.21384815871715546
         ],
         "radius_mm": 25.0,
-        "count": 59830,
-        "median_mm": 0.0859,
-        "p95_mm": 0.179
+        "count": 56132,
+        "median_mm": 0.0886,
+        "p95_mm": 0.1849
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          -0.003557570744305849,
-          -0.049115367233753204,
-          0.10581332445144653
+          -0.0012345743598416448,
+          -0.03197089582681656,
+          0.09720037132501602
         ],
         "radius_mm": 25.0,
-        "count": 59036,
-        "median_mm": 0.0867,
-        "p95_mm": 0.1801
+        "count": 55470,
+        "median_mm": 0.0889,
+        "p95_mm": 0.1856
       }
     ]
   },
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/H_III_160_highpoly.obj",
-      "triangles": 17717429,
-      "vertices": 8865763,
+      "triangles": 18025718,
+      "vertices": 9012769,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_160_lowpoly.glb",
-      "file_size_mb": 23.14,
-      "triangles": 259999,
-      "vertices": 136048,
+      "file_size_mb": 24.66,
+      "triangles": 260000,
+      "vertices": 135289,
       "textures": [
         {
           "count": 1,
@@ -98,18 +98,18 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.1313,
-        "mean_mm": 0.142,
-        "p95_mm": 0.2718,
-        "p99_mm": 0.3555,
-        "max_mm": 9.5802,
-        "within_tol_pct": 99.938
+        "median_mm": 0.1352,
+        "mean_mm": 0.1482,
+        "p95_mm": 0.2744,
+        "p99_mm": 0.3809,
+        "max_mm": 11.3738,
+        "within_tol_pct": 99.872
       }
     },
     "stl_export": {
       "file": "04_Eksport_Geometrii/H_III_160_geometria.stl",
       "format": "Binary STL",
-      "triangles": 17753870,
+      "triangles": 18025718,
       "unit": "m"
     }
   },
@@ -117,13 +117,15 @@
     "unit": "m (1 jednostka = 1 metr)",
     "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (0.00 px/mm -> -defineDistance + -update w RealityScan).",
     "dimensions_model_mm": {
-      "height_Z": 409.46,
+      "height_Z": 409.1,
       "width_X": 320.0,
       "depth_Y": 320.0
     }
   },
   "interpolated_or_filled_areas": [
-    "Brak aktywnej kalibracji liniałem — użyto przybliżonej skali stanowiska (mediana stanowiska studyjnego, promień 0.558 m).",
+    "Przebudowano na sztywnej serii 519 zdjęć (_D1A8108.._D1A8626, Poza B z pełnymi wstążkami na plecach); 166 zdjęć o innej pozie wstążek zarchiwizowano w wymiary i inne/odrzucone_inna_poza_wstazek.",
+    "Cienkie (ok. 0.3 mm) odcinki skrętów wiszących atłasowych wstążek na plecach domknięto lokalnie w Blenderze 5.2 na bazie wielowidokowej fotogrametrii z 519 kamer, a następnie ponownie oteksturowano w 8K w RealityScan 2.2 z oryginalnych zdjęć źródłowych.",
+    "Skala metryczna: 7-DOF dopasowanie 466 kamer do bazowego skalowania H_III_160.",
     "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (circle_base_flat_top).",
     "Materiał PBR aksamitu z metalicznym złotym haftem (velvet_gold: matowy aksamit i cokół + selektywnie metaliczne hafty i frędzle, 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]

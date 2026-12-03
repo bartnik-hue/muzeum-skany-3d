@@ -5,15 +5,33 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+const THEME_STORAGE_KEY = 'muzeum3d-theme';
+
 const canvas = document.getElementById('viewerCanvas');
 const loadingOverlay = document.getElementById('loadingOverlay');
+const loaderCard = document.getElementById('loaderCard');
+const loadingSpinner = document.getElementById('loadingSpinner');
+const loadingProgressTrack = document.getElementById('loadingProgressTrack');
 const loadingTitle = document.getElementById('loadingTitle');
 const loadingBar = document.getElementById('loadingBar');
 const loadingText = document.getElementById('loadingText');
+const loadingActions = document.getElementById('loadingActions');
+const retryLoadBtn = document.getElementById('retryLoadBtn');
+const fallbackMeshBtn = document.getElementById('fallbackMeshBtn');
+const offlineBanner = document.getElementById('offlineBanner');
 
 const objectSelect = document.getElementById('objectSelect');
+const prevObjectBtn = document.getElementById('prevObjectBtn');
+const nextObjectBtn = document.getElementById('nextObjectBtn');
+const openCatalogBtn = document.getElementById('openCatalogBtn');
+const catalogCounter = document.getElementById('catalogCounter');
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const themeToggleLabel = document.getElementById('themeToggleLabel');
 const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
 const sidebar = document.getElementById('sidebar');
+
+const stageObjId = document.getElementById('stageObjId');
+const stageObjDims = document.getElementById('stageObjDims');
 
 const modeMeshBtn = document.getElementById('modeMeshBtn');
 const modeCloudBtn = document.getElementById('modeCloudBtn');
@@ -40,7 +58,19 @@ const lightboxTitle = document.getElementById('lightboxTitle');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
 
-// --- Three.js Scene Setup (Light-Beige Museum Gallery Stage) ---
+const catalogDrawer = document.getElementById('catalogDrawer');
+const catalogCloseBtn = document.getElementById('catalogCloseBtn');
+const catalogSearch = document.getElementById('catalogSearch');
+const catalogCategoryFilters = document.getElementById('catalogCategoryFilters');
+const catalogGrid = document.getElementById('catalogGrid');
+const catalogEmpty = document.getElementById('catalogEmpty');
+const catalogResetBtn = document.getElementById('catalogResetBtn');
+const catalogCountLabel = document.getElementById('catalogCountLabel');
+
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+// --- Three.js Scene Setup ---
 const renderer = new THREE.WebGLRenderer({
   canvas,
   antialias: true,
@@ -58,7 +88,6 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envRoom = new RoomEnvironment();
-// Add subtle studio negative-fill panels so curved antique silver gets crisp dark/bright reflection bands
 const negFillMat = new THREE.MeshBasicMaterial({ color: 0x161412, side: THREE.DoubleSide });
 const negFillLeft = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 5.5), negFillMat);
 negFillLeft.position.set(-4.2, 1.8, 1.2);
@@ -76,13 +105,13 @@ scene.environmentIntensity = 1.0;
 
 const camera = new THREE.PerspectiveCamera(40, 1, 0.005, 25);
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
+controls.enableDamping = !reducedMotionQuery.matches;
 controls.dampingFactor = 0.06;
 controls.minDistance = 0.05;
 controls.maxDistance = 4.0;
 controls.autoRotateSpeed = 1.4;
 
-// Museum Gallery Lighting (calibrated for warm limestone/beige stage)
+// Museum Gallery Lighting (tuned dynamically by applyTheme)
 const hemiLight = new THREE.HemisphereLight(0xfcf9f2, 0xd8cec0, 0.85);
 scene.add(hemiLight);
 
@@ -103,6 +132,11 @@ const rimLight = new THREE.DirectionalLight(0xe4ecf4, 0.45);
 rimLight.position.set(-0.6, 0.45, -0.7);
 scene.add(rimLight);
 
+// Subtle warm plinth fill active only in Dark Museum spotlight mode
+const plinthFillLight = new THREE.DirectionalLight(0xffdca8, 0);
+plinthFillLight.position.set(0.35, -0.35, 0.75);
+scene.add(plinthFillLight);
+
 function updateKeyLightPosition(deg) {
   const rad = THREE.MathUtils.degToRad(deg);
   const radius = 0.9;
@@ -111,39 +145,60 @@ function updateKeyLightPosition(deg) {
 updateKeyLightPosition(parseFloat(lightAngleInput.value));
 
 // Scale Reference Grid (0.50 m x 0.50 m, 50 divisions => 10 mm per square)
-const gridHelper = new THREE.GridHelper(0.5, 50, 0x8b6b4a, 0xcfc4b2);
-gridHelper.material.transparent = true;
-gridHelper.material.opacity = 0.55;
-gridHelper.position.y = -0.0003;
-scene.add(gridHelper);
+let gridVisible = true;
+let gridHelper = null;
 
-// Soft warm shadow catcher plane
+function rebuildScaleGrid(isDark) {
+  if (gridHelper) {
+    scene.remove(gridHelper);
+    gridHelper.geometry?.dispose();
+    gridHelper.material?.dispose();
+  }
+  const centerLineColor = isDark ? 0xa37b52 : 0x8b6b4a;
+  const gridColor = isDark ? 0x3b3329 : 0xcfc4b2;
+  gridHelper = new THREE.GridHelper(0.5, 50, centerLineColor, gridColor);
+  gridHelper.material.transparent = true;
+  gridHelper.material.opacity = isDark ? 0.38 : 0.52;
+  gridHelper.position.y = -0.0003;
+  gridHelper.visible = gridVisible;
+  scene.add(gridHelper);
+}
+
+// Soft shadow catcher plane
 const shadowPlane = new THREE.Mesh(
   new THREE.CircleGeometry(0.45, 64),
-  new THREE.ShadowMaterial({ opacity: 0.22, color: 0x261f17 })
+  new THREE.ShadowMaterial({ opacity: 0.22, color: 0x16120e })
 );
 shadowPlane.rotation.x = -Math.PI / 2;
 shadowPlane.position.y = -0.0005;
 shadowPlane.receiveShadow = true;
 scene.add(shadowPlane);
 
-// Dedicated stage container for active 3D object (mesh + point cloud)
 const modelStageGroup = new THREE.Group();
 scene.add(modelStageGroup);
 
 // State
 let catalogData = null;
 let currentObject = null;
+let currentIndex = 0;
 let displayMode = 'mesh'; // 'mesh' | 'pointcloud'
+let activeTab = 'specs'; // 'specs' | 'qa'
 let cachedMeshGroup = null;
 let cachedPointCloudGroup = null;
 let pendingMeshPromise = null;
 let pendingPointCloudPromise = null;
 let loadGeneration = 0;
-let sharedAlignmentOffset = null; // keeps GLB and point cloud locked to the exact same origin
+let sharedAlignmentOffset = null;
 let modelCenter = new THREE.Vector3(0, 0.12, 0);
 let modelRadius = 0.16;
 let isWireframe = false;
+let lastErrorContext = 'init'; // 'init' | 'mesh' | 'pointcloud'
+
+let activeCategoryFilter = 'all';
+let catalogSearchTerm = '';
+let lastLightboxTrigger = null;
+let lastCatalogTrigger = null;
+let currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 
 // Ruler state
 let isRulerActive = false;
@@ -160,6 +215,54 @@ const gltfLoader = new GLTFLoader();
 gltfLoader.setDRACOLoader(dracoLoader);
 const plyLoader = new PLYLoader();
 
+// --- On-Demand Render Loop ---
+let renderRafId = 0;
+let renderRequested = false;
+const prevCamPos = new THREE.Vector3();
+const prevCamQuat = new THREE.Quaternion();
+const prevTarget = new THREE.Vector3();
+
+function renderFrame() {
+  renderRafId = 0;
+  const hadExtraRequest = renderRequested;
+  renderRequested = false;
+
+  prevCamPos.copy(camera.position);
+  prevCamQuat.copy(camera.quaternion);
+  prevTarget.copy(controls.target);
+
+  controls.update();
+  renderer.render(scene, camera);
+
+  const moved =
+    prevCamPos.distanceToSquared(camera.position) > 1e-10 ||
+    prevTarget.distanceToSquared(controls.target) > 1e-10 ||
+    1 - Math.abs(prevCamQuat.dot(camera.quaternion)) > 1e-9;
+
+  if (hadExtraRequest || controls.autoRotate || (controls.enableDamping && moved)) {
+    renderRafId = requestAnimationFrame(renderFrame);
+  }
+}
+
+function requestRender() {
+  renderRequested = true;
+  if (!renderRafId) {
+    renderRafId = requestAnimationFrame(renderFrame);
+  }
+}
+
+controls.addEventListener('change', requestRender);
+
+reducedMotionQuery.addEventListener('change', (e) => {
+  controls.enableDamping = !e.matches;
+  if (e.matches && controls.autoRotate) {
+    controls.autoRotate = false;
+    autoRotateBtn.classList.remove('active');
+    autoRotateBtn.setAttribute('aria-pressed', 'false');
+  }
+  requestRender();
+});
+
 function resizeRenderer() {
   const rect = canvas.parentElement.getBoundingClientRect();
   const width = Math.max(1, Math.floor(rect.width));
@@ -167,18 +270,97 @@ function resizeRenderer() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  requestRender();
 }
 window.addEventListener('resize', resizeRenderer);
-resizeRenderer();
-
-function animate() {
-  requestAnimationFrame(animate);
-  controls.update();
-  renderer.render(scene, camera);
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(resizeRenderer).observe(canvas.parentElement);
 }
-animate();
 
-// --- Camera Presets ---
+// --- Theme & Atmospheric Dark Museum Lighting ---
+function getRulerHexColor() {
+  return currentTheme === 'dark' ? 0xe88d5d : 0x9e3b24;
+}
+
+function applyTheme(theme, persist = false) {
+  const isDark = theme === 'dark';
+  currentTheme = isDark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = currentTheme;
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', isDark ? '#12110f' : '#f4efe6');
+  }
+
+  const themeLabel = isDark ? 'Jasna sala' : 'Ciemne muzeum';
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.setAttribute('aria-label', `Przełącz motyw: ${themeLabel}`);
+  }
+  if (themeToggleLabel) {
+    themeToggleLabel.textContent = themeLabel;
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  if (isDark) {
+    hemiLight.color.setHex(0xf2e4cc);
+    hemiLight.groundColor.setHex(0x161310);
+    hemiLight.intensity = 0.36;
+    keyLight.color.setHex(0xfff0d4);
+    keyLight.intensity = 2.45;
+    rimLight.color.setHex(0xc4d6ea);
+    rimLight.intensity = 0.82;
+    plinthFillLight.intensity = 0.38;
+    scene.environmentIntensity = 0.82;
+    shadowPlane.material.opacity = 0.58;
+  } else {
+    hemiLight.color.setHex(0xfcf9f2);
+    hemiLight.groundColor.setHex(0xd8cec0);
+    hemiLight.intensity = 0.85;
+    keyLight.color.setHex(0xfffaf0);
+    keyLight.intensity = 1.75;
+    rimLight.color.setHex(0xe4ecf4);
+    rimLight.intensity = 0.45;
+    plinthFillLight.intensity = 0;
+    scene.environmentIntensity = 1.0;
+    shadowPlane.material.opacity = 0.22;
+  }
+
+  rebuildScaleGrid(isDark);
+
+  const rulerColor = getRulerHexColor();
+  rulerGroup.children.forEach((child) => {
+    if (child.material?.color) {
+      child.material.color.setHex(rulerColor);
+    }
+  });
+
+  requestRender();
+}
+
+applyTheme(currentTheme, false);
+
+themeToggleBtn.addEventListener('click', () => {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+});
+
+colorSchemeQuery.addEventListener('change', (e) => {
+  try {
+    if (localStorage.getItem(THEME_STORAGE_KEY)) return;
+  } catch {
+    // ignore
+  }
+  applyTheme(e.matches ? 'dark' : 'light', false);
+});
+
+// --- Camera Presets & Keyboard Canvas Navigation ---
 function setCameraView(viewName) {
   const dist = Math.max(0.35, modelRadius * 2.75);
   const target = modelCenter.clone();
@@ -203,23 +385,83 @@ function setCameraView(viewName) {
       break;
   }
   controls.update();
+  requestRender();
 }
 
 document.querySelectorAll('[data-view]').forEach((btn) => {
   btn.addEventListener('click', () => setCameraView(btn.dataset.view));
 });
 
+canvas.addEventListener('keydown', (e) => {
+  const offset = camera.position.clone().sub(controls.target);
+  const spherical = new THREE.Spherical().setFromVector3(offset);
+  const stepAngle = 0.12;
+  let handled = false;
+
+  switch (e.key) {
+    case 'ArrowLeft':
+      spherical.theta += stepAngle;
+      handled = true;
+      break;
+    case 'ArrowRight':
+      spherical.theta -= stepAngle;
+      handled = true;
+      break;
+    case 'ArrowUp':
+      spherical.phi = Math.max(0.12, spherical.phi - stepAngle);
+      handled = true;
+      break;
+    case 'ArrowDown':
+      spherical.phi = Math.min(Math.PI - 0.12, spherical.phi + stepAngle);
+      handled = true;
+      break;
+    case '+':
+    case '=':
+      spherical.radius = Math.max(controls.minDistance, spherical.radius * 0.88);
+      handled = true;
+      break;
+    case '-':
+    case '_':
+      spherical.radius = Math.min(controls.maxDistance, spherical.radius * 1.12);
+      handled = true;
+      break;
+    case 'r':
+    case 'R':
+      e.preventDefault();
+      setCameraView('reset');
+      return;
+    default:
+      break;
+  }
+
+  if (handled) {
+    e.preventDefault();
+    offset.setFromSpherical(spherical);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+    requestRender();
+  }
+});
+
 // --- UI Controls ---
 toggleSidebarBtn.addEventListener('click', () => {
+  const isStacked = window.matchMedia('(max-width: 860px)').matches;
+  if (isStacked) {
+    sidebar.classList.remove('collapsed');
+    toggleSidebarBtn.setAttribute('aria-expanded', 'true');
+    sidebar.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
   const isCollapsed = sidebar.classList.toggle('collapsed');
   toggleSidebarBtn.setAttribute('aria-expanded', String(!isCollapsed));
-  setTimeout(resizeRenderer, 20);
+  requestAnimationFrame(resizeRenderer);
 });
 
 autoRotateBtn.addEventListener('click', () => {
   controls.autoRotate = !controls.autoRotate;
   autoRotateBtn.classList.toggle('active', controls.autoRotate);
   autoRotateBtn.setAttribute('aria-pressed', String(controls.autoRotate));
+  requestRender();
 });
 
 wireframeBtn.addEventListener('click', () => {
@@ -237,17 +479,20 @@ wireframeBtn.addEventListener('click', () => {
       }
     });
   }
+  requestRender();
 });
 
 gridBtn.addEventListener('click', () => {
-  const visible = !gridHelper.visible;
-  gridHelper.visible = visible;
-  gridBtn.classList.toggle('active', visible);
-  gridBtn.setAttribute('aria-pressed', String(visible));
+  gridVisible = !gridVisible;
+  if (gridHelper) gridHelper.visible = gridVisible;
+  gridBtn.classList.toggle('active', gridVisible);
+  gridBtn.setAttribute('aria-pressed', String(gridVisible));
+  requestRender();
 });
 
 lightAngleInput.addEventListener('input', (e) => {
   updateKeyLightPosition(parseFloat(e.target.value));
+  requestRender();
 });
 
 pointSizeInput.addEventListener('input', (e) => {
@@ -259,47 +504,296 @@ pointSizeInput.addEventListener('input', (e) => {
       }
     });
   }
+  requestRender();
 });
 
 exposureInput.addEventListener('input', (e) => {
   renderer.toneMappingExposure = parseFloat(e.target.value);
+  requestRender();
 });
 
-// --- Sidebar Tabs ---
-document.querySelectorAll('.tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    const tab = btn.dataset.tab;
-    document.getElementById('tabSpecs').classList.toggle('active', tab === 'specs');
-    document.getElementById('tabQa').classList.toggle('active', tab === 'qa');
+// --- URL State Synchronization & History ---
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const rawObj = params.get('obiekt') || params.get('object') || '';
+  const rawMode = params.get('tryb') || params.get('mode') || '';
+  const rawTab = params.get('karta') || params.get('tab') || '';
+
+  return {
+    objKey: rawObj.trim(),
+    mode: rawMode === 'chmura' || rawMode === 'pointcloud' ? 'pointcloud' : 'mesh',
+    tab: rawTab === 'qa' ? 'qa' : 'specs'
+  };
+}
+
+function syncUrlState(mode = 'replace') {
+  if (!currentObject) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('obiekt', currentObject.slug);
+  if (displayMode === 'pointcloud') {
+    url.searchParams.set('tryb', 'chmura');
+  } else {
+    url.searchParams.delete('tryb');
+  }
+  if (activeTab === 'qa') {
+    url.searchParams.set('karta', 'qa');
+  } else {
+    url.searchParams.delete('karta');
+  }
+
+  const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+  const state = { slug: currentObject.slug, mode: displayMode, tab: activeTab };
+  if (mode === 'push') {
+    history.pushState(state, '', nextUrl);
+  } else {
+    history.replaceState(state, '', nextUrl);
+  }
+}
+
+function findObjectByKey(key) {
+  if (!catalogData?.objects?.length || !key) return null;
+  const lower = key.toLowerCase();
+  return (
+    catalogData.objects.find(
+      (o) => o.slug?.toLowerCase() === lower || o.id?.toLowerCase() === lower
+    ) || null
+  );
+}
+
+// --- Sidebar Tabs (WAI-ARIA Keyboard Support) ---
+const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+function activateTab(tab, { focusButton = false, updateUrl = true } = {}) {
+  activeTab = tab === 'qa' ? 'qa' : 'specs';
+  tabButtons.forEach((b) => {
+    const active = b.dataset.tab === activeTab;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+    b.tabIndex = active ? 0 : -1;
+    if (active && focusButton) {
+      b.focus();
+    }
+  });
+  document.getElementById('tabSpecs').classList.toggle('active', activeTab === 'specs');
+  document.getElementById('tabQa').classList.toggle('active', activeTab === 'qa');
+  if (updateUrl) {
+    syncUrlState('replace');
+  }
+}
+
+tabButtons.forEach((btn, idx) => {
+  btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+  btn.addEventListener('keydown', (e) => {
+    let targetIdx = null;
+    if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabButtons.length;
+    else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === 'Home') targetIdx = 0;
+    else if (e.key === 'End') targetIdx = tabButtons.length - 1;
+
+    if (targetIdx !== null) {
+      e.preventDefault();
+      activateTab(tabButtons[targetIdx].dataset.tab, { focusButton: true });
+    }
   });
 });
 
-// --- Lightbox ---
-function openLightbox(title, url, caption) {
+// --- Native Lightbox Dialog ---
+function openLightbox(title, url, caption, triggerEl = null) {
+  lastLightboxTrigger = triggerEl || document.activeElement;
   lightboxTitle.textContent = title;
   lightboxImg.src = url;
   lightboxImg.alt = title;
   lightboxCaption.textContent = caption || '';
-  lightbox.classList.remove('hidden');
+  if (typeof lightbox.showModal === 'function') {
+    lightbox.showModal();
+  } else {
+    lightbox.setAttribute('open', '');
+  }
   lightboxCloseBtn.focus();
 }
 
 function closeLightbox() {
-  lightbox.classList.add('hidden');
-  lightboxImg.src = '';
+  if (typeof lightbox.close === 'function' && lightbox.open) {
+    lightbox.close();
+  } else {
+    lightbox.removeAttribute('open');
+    lightboxImg.src = '';
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+      lastLightboxTrigger.focus();
+    }
+  }
 }
 
 lightboxCloseBtn.addEventListener('click', closeLightbox);
-lightbox.querySelector('.lightbox-backdrop').addEventListener('click', closeLightbox);
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
     closeLightbox();
   }
+});
+lightbox.addEventListener('close', () => {
+  lightboxImg.src = '';
+  const target = lastLightboxTrigger;
+  lastLightboxTrigger = null;
+  if (target && typeof target.focus === 'function') {
+    target.focus();
+  }
+});
+
+// --- Visual Catalog Drawer ---
+function getObjectThumbnailUrl(obj) {
+  const imgs = obj.qaImages || [];
+  const front = imgs.find((i) => i.url && i.url.endsWith('glb_overview_front.png'));
+  return (front || imgs[0])?.url || '';
+}
+
+function renderCatalogCategoryFilters() {
+  if (!catalogData?.objects) return;
+  const counts = new Map();
+  for (const obj of catalogData.objects) {
+    const cat = obj.category || 'Inne';
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  }
+
+  catalogCategoryFilters.innerHTML = '';
+  const entries = [['all', 'Wszystkie', catalogData.objects.length]];
+  for (const [cat, count] of counts.entries()) {
+    entries.push([cat, cat, count]);
+  }
+
+  for (const [key, label, count] of entries) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `cat-chip${activeCategoryFilter === key ? ' active' : ''}`;
+    btn.setAttribute('aria-pressed', String(activeCategoryFilter === key));
+    btn.textContent = `${label} (${count})`;
+    btn.addEventListener('click', () => {
+      activeCategoryFilter = key;
+      renderCatalogCategoryFilters();
+      renderCatalogGrid();
+    });
+    catalogCategoryFilters.appendChild(btn);
+  }
+}
+
+function renderCatalogGrid() {
+  if (!catalogData?.objects) return;
+  const q = catalogSearchTerm.trim().toLowerCase();
+
+  const matches = catalogData.objects.filter((obj) => {
+    if (activeCategoryFilter !== 'all' && obj.category !== activeCategoryFilter) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = `${obj.id} ${obj.slug} ${obj.title} ${obj.author} ${obj.category} ${obj.material}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  catalogCountLabel.textContent =
+    matches.length === catalogData.objects.length
+      ? `${matches.length} / ${catalogData.objects.length}`
+      : `${matches.length} z ${catalogData.objects.length}`;
+
+  catalogGrid.innerHTML = '';
+  catalogEmpty.classList.toggle('hidden', matches.length > 0);
+
+  for (const obj of matches) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    const isActive = currentObject && currentObject.slug === obj.slug;
+    card.className = `catalog-card${isActive ? ' active' : ''}`;
+
+    const thumbUrl = getObjectThumbnailUrl(obj);
+    if (thumbUrl) {
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'catalog-thumb-wrap';
+      const img = document.createElement('img');
+      img.src = thumbUrl;
+      img.alt = '';
+      img.loading = 'lazy';
+      thumbWrap.appendChild(img);
+      card.appendChild(thumbWrap);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'catalog-card-body';
+
+    const meta = document.createElement('div');
+    meta.className = 'catalog-card-meta';
+    const idEl = document.createElement('span');
+    idEl.className = 'catalog-card-id mono';
+    idEl.textContent = obj.id;
+    const dimsEl = document.createElement('span');
+    dimsEl.className = 'catalog-card-dims mono';
+    dimsEl.textContent = bindUnits(obj.dimensionsMm?.label || '');
+    meta.append(idEl, dimsEl);
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'catalog-card-title';
+    titleEl.textContent = obj.title;
+
+    const catEl = document.createElement('div');
+    catEl.className = 'catalog-card-cat';
+    catEl.textContent = `${obj.category} • ${obj.material}`;
+
+    body.append(meta, titleEl, catEl);
+    card.appendChild(body);
+
+    card.addEventListener('click', () => {
+      closeCatalogDrawer(false);
+      selectObjectBySlug(obj.slug, { pushHistory: true });
+    });
+
+    catalogGrid.appendChild(card);
+  }
+}
+
+function openCatalogDrawer() {
+  lastCatalogTrigger = document.activeElement;
+  renderCatalogCategoryFilters();
+  renderCatalogGrid();
+  if (typeof catalogDrawer.showModal === 'function') {
+    catalogDrawer.showModal();
+  } else {
+    catalogDrawer.setAttribute('open', '');
+  }
+  catalogSearch.focus();
+}
+
+function closeCatalogDrawer(restoreFocus = true) {
+  if (typeof catalogDrawer.close === 'function' && catalogDrawer.open) {
+    if (!restoreFocus) lastCatalogTrigger = null;
+    catalogDrawer.close();
+  } else {
+    catalogDrawer.removeAttribute('open');
+    if (restoreFocus && lastCatalogTrigger?.focus) lastCatalogTrigger.focus();
+  }
+}
+
+openCatalogBtn.addEventListener('click', openCatalogDrawer);
+catalogCloseBtn.addEventListener('click', () => closeCatalogDrawer(true));
+catalogDrawer.addEventListener('click', (e) => {
+  if (e.target === catalogDrawer) {
+    closeCatalogDrawer(true);
+  }
+});
+catalogDrawer.addEventListener('close', () => {
+  const target = lastCatalogTrigger;
+  lastCatalogTrigger = null;
+  if (target && typeof target.focus === 'function') {
+    target.focus();
+  }
+});
+catalogSearch.addEventListener('input', (e) => {
+  catalogSearchTerm = e.target.value;
+  renderCatalogGrid();
+});
+catalogResetBtn.addEventListener('click', () => {
+  catalogSearchTerm = '';
+  catalogSearch.value = '';
+  activeCategoryFilter = 'all';
+  renderCatalogCategoryFilters();
+  renderCatalogGrid();
+  catalogSearch.focus();
 });
 
 // --- Ruler Logic ---
@@ -313,6 +807,7 @@ function clearRuler() {
   rulerStatus.textContent = 'Kliknij pierwszy punkt na powierzchni obiektu.';
   rulerResult.classList.add('hidden');
   rulerResult.textContent = '';
+  requestRender();
 }
 
 clearRulerBtn.addEventListener('click', clearRuler);
@@ -326,6 +821,7 @@ rulerBtn.addEventListener('click', () => {
   if (!isRulerActive) {
     clearRuler();
   }
+  resizeRenderer();
 });
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -354,10 +850,11 @@ canvas.addEventListener('pointerup', (e) => {
 
   const pt = hits[0].point.clone();
   rulerPoints.push(pt);
+  const rulerColor = getRulerHexColor();
 
   const marker = new THREE.Mesh(
     new THREE.SphereGeometry(0.0028, 16, 16),
-    new THREE.MeshBasicMaterial({ color: 0x9e3b24 })
+    new THREE.MeshBasicMaterial({ color: rulerColor })
   );
   marker.position.copy(pt);
   rulerGroup.add(marker);
@@ -367,7 +864,7 @@ canvas.addEventListener('pointerup', (e) => {
   } else if (rulerPoints.length === 2) {
     const [a, b] = rulerPoints;
     const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x9e3b24, depthTest: false });
+    const lineMat = new THREE.LineBasicMaterial({ color: rulerColor, depthTest: false });
     const line = new THREE.Line(lineGeo, lineMat);
     line.renderOrder = 999;
     rulerGroup.add(line);
@@ -380,12 +877,18 @@ canvas.addEventListener('pointerup', (e) => {
     rulerResult.textContent = `${distMm.toFixed(2)} mm (ΔX ${dX.toFixed(1)}, ΔY ${dY.toFixed(1)}, ΔZ ${dZ.toFixed(1)})`;
     rulerResult.classList.remove('hidden');
   }
+  requestRender();
 });
 
+// --- Archive URLs & Downloads ---
 function resolveArchiveUrl(relPath) {
   const base = (catalogData?.archiveBaseUrl || '').replace(/\/+$/, '');
   if (!base) return relPath;
   return `${base}/${String(relPath || '').replace(/^\/+/, '')}`;
+}
+
+function bindUnits(text) {
+  return String(text || '').replace(/ (?=(?:mm|MB|GB|GiB)\b)/g, '\u00A0');
 }
 
 function shortenSizeLabel(raw, fallback) {
@@ -400,9 +903,9 @@ function showHighPolyNotice(label, url) {
   if (!notice) return;
   notice.innerHTML = '';
   const strong = document.createElement('strong');
-  strong.textContent = `${label} — plik archiwalny (> 100 MB): `;
+  strong.textContent = `${label} (> 100 MB): `;
   const span = document.createElement('span');
-  span.textContent = 'paczki HighPoly nie są hostowane w darmowym repozytorium GitHub Pages i zostaną podpięte automatycznie po wdrożeniu na docelowy serwer plików (ścieżka: ';
+  span.textContent = 'plik pełnej rozdzielczości nie jest hostowany w tym publicznym repozytorium i znajduje się w lokalnym archiwum produkcyjnym (ścieżka: ';
   const code = document.createElement('code');
   code.textContent = url;
   const end = document.createTextNode(').');
@@ -427,24 +930,47 @@ async function handleHighPolyDownload(e, label, url) {
       return;
     }
   } catch {
-    // Fallback to notice when file is not hosted on current static origin
+    // Fallback to archival notice when file is not served from current static origin
   }
   showHighPolyNotice(label, url);
 }
 
-// --- Sidebar Population ---
-function populateSidebar(obj) {
+// --- Sidebar & Stage Header Population ---
+function populateSidebar(obj, idx, total) {
+  const titleBase = catalogData?.collectionTitle || 'Cyfrowe Archiwum Muzealne 3D';
+  document.title = `${obj.id} — ${obj.title} | ${titleBase}`;
+
+  if (catalogCounter && total > 0) {
+    catalogCounter.textContent = `${idx + 1} / ${total}`;
+  }
+  if (stageObjId) {
+    stageObjId.textContent = obj.id;
+  }
+  if (stageObjDims) {
+    stageObjDims.textContent = obj.dimensionsMm?.label || '—';
+  }
+
   document.getElementById('objIdBadge').textContent = obj.id;
   document.getElementById('objCategory').textContent = obj.category;
   document.getElementById('objTitle').textContent = obj.title;
   document.getElementById('objAuthor').textContent = `${obj.author} • ${obj.material}`;
 
-  document.getElementById('kpiDims').textContent = obj.dimensionsMm.label;
-  document.getElementById('kpiGlb').textContent = `${obj.specs.lowPolyGlb.triangles} • ${obj.specs.lowPolyGlb.fileSize}`;
+  const qaMiniBadge = document.getElementById('objQaBadge');
+  const qaMiniText = document.getElementById('objQaBadgeText');
+  if (qaMiniBadge && qaMiniText) {
+    const allPass = (obj.qa?.sections || []).every((s) => String(s.status).toUpperCase().includes('PASS'));
+    qaMiniText.textContent = allPass ? 'QA PASS' : (obj.qa?.status || 'QA');
+    qaMiniBadge.classList.toggle('hidden', !obj.qa);
+  }
+
+  document.getElementById('kpiDims').textContent = bindUnits(obj.dimensionsMm.label);
+  document.getElementById('kpiGlb').textContent = bindUnits(`${obj.specs.lowPolyGlb.triangles}\n${obj.specs.lowPolyGlb.fileSize}`);
   document.getElementById('kpiCloudFull').textContent = obj.specs.pointCloud.pointsFull;
-  document.getElementById('kpiDeviation').textContent = obj.specs.deviation
-    ? `${obj.specs.deviation.median} (${obj.specs.deviation.within1mm})`
-    : `${obj.specs.pointCloud.pointsWeb} • ${obj.specs.pointCloud.webFileSize}`;
+  document.getElementById('kpiDeviation').textContent = bindUnits(
+    obj.specs.deviation
+      ? `${obj.specs.deviation.median}\n(${obj.specs.deviation.within1mm})`
+      : `${obj.specs.pointCloud.pointsWeb}\n${obj.specs.pointCloud.webFileSize}`
+  );
 
   const specRows = [
     ['Digitalizacja i oprogramowanie', obj.specs.digitization],
@@ -522,13 +1048,13 @@ function populateSidebar(obj) {
     const xyzSz = shortenSizeLabel(obj.specs?.pointCloud?.fullFileSize, 'XYZ');
     archiveNote.innerHTML = '';
     archiveNote.append(
-      document.createTextNode('Pełne pliki archiwalne >100 MB ('),
-      Object.assign(document.createElement('code'), { textContent: `OBJ HighPoly ${hpSz}` }),
+      document.createTextNode('Pełne pakiety źródłowe HighPoly ('),
+      Object.assign(document.createElement('code'), { textContent: `OBJ ${hpSz}` }),
       document.createTextNode(', '),
       Object.assign(document.createElement('code'), { textContent: `STL ${stlSz}` }),
       document.createTextNode(', '),
       Object.assign(document.createElement('code'), { textContent: `XYZ ${xyzSz}` }),
-      document.createTextNode(') nie są wrzucane na GitHub Pages — po przeniesieniu na docelowy serwer plików przyciski HighPoly pobierają pełne archiwa automatycznie.')
+      document.createTextNode(') przekraczają limit podglądu sieciowego i przechowywane są w lokalnym archiwum produkcyjnym.')
     );
   }
 
@@ -548,7 +1074,8 @@ function populateSidebar(obj) {
     titleEl.textContent = sec.title;
     const badgeEl = document.createElement('span');
     badgeEl.className = 'qa-pass-badge';
-    badgeEl.textContent = sec.status;
+    const isPass = String(sec.status).toUpperCase().includes('PASS');
+    badgeEl.textContent = isPass ? `✓ ${sec.status}` : sec.status;
     head.append(titleEl, badgeEl);
 
     const detailEl = document.createElement('p');
@@ -570,7 +1097,7 @@ function populateSidebar(obj) {
     imgWrap.className = 'qa-card-img-wrap';
     const img = document.createElement('img');
     img.src = item.url;
-    img.alt = item.title;
+    img.alt = '';
     img.loading = 'lazy';
     imgWrap.appendChild(img);
 
@@ -585,7 +1112,7 @@ function populateSidebar(obj) {
     body.append(titleEl, capEl);
 
     card.append(imgWrap, body);
-    card.addEventListener('click', () => openLightbox(item.title, item.url, item.caption));
+    card.addEventListener('click', () => openLightbox(item.title, item.url, item.caption, card));
     qaGallery.appendChild(card);
   }
 }
@@ -617,14 +1144,55 @@ function clearSceneModels() {
   pendingMeshPromise = null;
   pendingPointCloudPromise = null;
   sharedAlignmentOffset = null;
+  requestRender();
 }
 
+// --- Loading & Error States ---
 function showLoading(title, subtitle) {
+  loaderCard.classList.remove('is-error');
+  loadingSpinner.classList.remove('hidden');
+  loadingProgressTrack.classList.remove('hidden');
+  loadingActions.classList.add('hidden');
+  fallbackMeshBtn.classList.add('hidden');
   loadingTitle.textContent = title;
   loadingBar.style.width = '0%';
   loadingText.textContent = subtitle;
   loadingOverlay.classList.remove('hidden');
 }
+
+function showError(title, message, { canRetry = true, canFallbackMesh = false, context = 'mesh' } = {}) {
+  lastErrorContext = context;
+  loaderCard.classList.add('is-error');
+  loadingSpinner.classList.add('hidden');
+  loadingProgressTrack.classList.add('hidden');
+  loadingTitle.textContent = title;
+  loadingText.textContent = message;
+  loadingActions.classList.toggle('hidden', !canRetry && !canFallbackMesh);
+  retryLoadBtn.classList.toggle('hidden', !canRetry);
+  fallbackMeshBtn.classList.toggle('hidden', !canFallbackMesh);
+  loadingOverlay.classList.remove('hidden');
+}
+
+function hideOverlay() {
+  loadingOverlay.classList.add('hidden');
+  loaderCard.classList.remove('is-error');
+}
+
+retryLoadBtn.addEventListener('click', () => {
+  if (lastErrorContext === 'init') {
+    init();
+  } else if (lastErrorContext === 'pointcloud' && currentObject) {
+    setDisplayMode('pointcloud', { forceReload: true });
+  } else if (currentObject) {
+    loadObject(currentObject, { pushHistory: false, targetMode: displayMode });
+  }
+});
+
+fallbackMeshBtn.addEventListener('click', () => {
+  if (currentObject) {
+    setDisplayMode('mesh', { forceReload: !cachedMeshGroup });
+  }
+});
 
 function handleProgress(xhr, gen) {
   if (gen !== loadGeneration) return;
@@ -679,7 +1247,6 @@ async function ensureMeshLoaded(obj, gen) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((m) => {
             m.wireframe = isWireframe;
-            // Preserve embedded PBR maps & factors (metalness, roughness, normalMap, aoMap)
             const isMetalMat = isMetalObj || (m.metalness !== undefined && m.metalness > 0.5);
             if (m.envMapIntensity !== undefined) {
               m.envMapIntensity = isMetalMat ? 1.25 : 0.48;
@@ -715,6 +1282,7 @@ async function ensureMeshLoaded(obj, gen) {
     const sphere = finalBox.getBoundingSphere(new THREE.Sphere());
     modelRadius = Math.max(0.08, sphere.radius);
 
+    requestRender();
     return cachedMeshGroup;
   })();
 
@@ -773,6 +1341,12 @@ async function ensurePointCloudLoaded(obj, gen) {
     modelStageGroup.add(wrapper);
     cachedPointCloudGroup = wrapper;
 
+    const finalBox = new THREE.Box3().setFromObject(wrapper);
+    modelCenter = finalBox.getCenter(new THREE.Vector3());
+    const sphere = finalBox.getBoundingSphere(new THREE.Sphere());
+    modelRadius = Math.max(0.08, sphere.radius);
+
+    requestRender();
     return cachedPointCloudGroup;
   })();
 
@@ -800,13 +1374,21 @@ function updateModeUI() {
 
   if (cachedMeshGroup) cachedMeshGroup.visible = isMesh;
   if (cachedPointCloudGroup) cachedPointCloudGroup.visible = !isMesh;
+  requestRender();
 }
 
-async function setDisplayMode(mode) {
-  if (!currentObject || displayMode === mode) return;
+async function setDisplayMode(mode, { forceReload = false, updateUrl = true } = {}) {
+  if (!currentObject) return;
+  if (!forceReload && displayMode === mode && (mode === 'mesh' ? cachedMeshGroup : cachedPointCloudGroup)) {
+    updateModeUI();
+    return;
+  }
   const gen = loadGeneration;
   displayMode = mode;
   updateModeUI();
+  if (updateUrl) {
+    syncUrlState('replace');
+  }
 
   try {
     if (mode === 'mesh') {
@@ -817,43 +1399,110 @@ async function setDisplayMode(mode) {
     if (gen !== loadGeneration) return;
     updateModeUI();
     if (displayMode === mode) {
-      loadingOverlay.classList.add('hidden');
+      hideOverlay();
     }
   } catch (err) {
     if (gen !== loadGeneration) return;
     console.error('Błąd ładowania reprezentacji 3D:', err);
-    loadingTitle.textContent = 'Nie udało się załadować danych 3D';
-    loadingText.textContent = err?.message || 'Sprawdź połączenie lub serwer HTTP.';
+    showError(
+      'Nie udało się wczytać reprezentacji 3D',
+      err?.message || 'Sprawdź połączenie z siecią lub uruchom aplikację przez serwer HTTP.',
+      {
+        canRetry: true,
+        canFallbackMesh: mode === 'pointcloud' && Boolean(cachedMeshGroup),
+        context: mode
+      }
+    );
   }
 }
 
 modeMeshBtn.addEventListener('click', () => setDisplayMode('mesh'));
 modeCloudBtn.addEventListener('click', () => setDisplayMode('pointcloud'));
 
-async function loadObject(obj) {
+async function loadObject(obj, { pushHistory = true, targetMode = 'mesh', updateUrl = true } = {}) {
   const gen = ++loadGeneration;
   currentObject = obj;
-  populateSidebar(obj);
+  currentIndex = Math.max(0, catalogData.objects.findIndex((o) => o.slug === obj.slug));
+
+  if (objectSelect && objectSelect.value !== String(currentIndex)) {
+    objectSelect.value = String(currentIndex);
+  }
+
+  populateSidebar(obj, currentIndex, catalogData.objects.length);
   clearRuler();
   clearSceneModels();
-  displayMode = 'mesh';
+  displayMode = targetMode === 'pointcloud' ? 'pointcloud' : 'mesh';
   updateModeUI();
 
+  if (updateUrl) {
+    syncUrlState(pushHistory ? 'push' : 'replace');
+  }
+
   try {
-    const loaded = await ensureMeshLoaded(obj, gen);
+    const loaded =
+      displayMode === 'pointcloud'
+        ? await ensurePointCloudLoaded(obj, gen)
+        : await ensureMeshLoaded(obj, gen);
     if (gen !== loadGeneration || !loaded) return;
     updateModeUI();
     setCameraView('reset');
-    loadingOverlay.classList.add('hidden');
+    hideOverlay();
   } catch (err) {
     if (gen !== loadGeneration) return;
-    console.error('Błąd ładowania modelu GLB:', err);
-    loadingTitle.textContent = 'Nie udało się załadować modelu';
-    loadingText.textContent = err?.message || 'Sprawdź połączenie lub uruchom aplikację przez serwer HTTP.';
+    console.error('Błąd ładowania danych 3D:', err);
+    showError(
+      'Nie udało się wczytać obiektu 3D',
+      err?.message || 'Sprawdź połączenie z siecią lub uruchom aplikację przez serwer HTTP.',
+      { canRetry: true, canFallbackMesh: false, context: displayMode }
+    );
   }
 }
 
+function selectObjectBySlug(slug, options = {}) {
+  const obj = findObjectByKey(slug);
+  if (!obj) return;
+  if (currentObject && currentObject.slug === obj.slug && !options.force) return;
+  loadObject(obj, options);
+}
+
+function stepObject(delta) {
+  if (!catalogData?.objects?.length) return;
+  const total = catalogData.objects.length;
+  const nextIdx = (currentIndex + delta + total) % total;
+  loadObject(catalogData.objects[nextIdx], { pushHistory: true, targetMode: displayMode });
+}
+
+prevObjectBtn.addEventListener('click', () => stepObject(-1));
+nextObjectBtn.addEventListener('click', () => stepObject(1));
+
+window.addEventListener('popstate', () => {
+  if (!catalogData?.objects?.length) return;
+  const { objKey, mode, tab } = readUrlState();
+  const targetObj = findObjectByKey(objKey) || catalogData.objects[0];
+  activateTab(tab, { focusButton: false, updateUrl: false });
+
+  if (currentObject && targetObj.slug === currentObject.slug) {
+    if (displayMode !== mode) {
+      setDisplayMode(mode, { updateUrl: false });
+    }
+  } else {
+    loadObject(targetObj, { pushHistory: false, targetMode: mode, updateUrl: false });
+  }
+});
+
+// --- Online / Offline Detection ---
+function updateOfflineBanner() {
+  if (offlineBanner) {
+    offlineBanner.classList.toggle('hidden', navigator.onLine !== false);
+  }
+}
+window.addEventListener('online', updateOfflineBanner);
+window.addEventListener('offline', updateOfflineBanner);
+updateOfflineBanner();
+
+// --- Initialization ---
 async function init() {
+  showLoading('Wczytywanie katalogu…', 'Pobieranie listy obiektów muzealnych…');
   try {
     const res = await fetch(`objects.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -863,26 +1512,49 @@ async function init() {
       document.getElementById('collectionTitle').textContent = catalogData.collectionTitle;
     }
 
+    const objects = catalogData.objects || [];
     objectSelect.innerHTML = '';
-    catalogData.objects.forEach((obj, idx) => {
+    objects.forEach((obj, idx) => {
       const opt = document.createElement('option');
       opt.value = String(idx);
       opt.textContent = `${obj.id} — ${obj.title}`;
       objectSelect.appendChild(opt);
     });
 
-    objectSelect.addEventListener('change', (e) => {
+    objectSelect.onchange = (e) => {
       const idx = parseInt(e.target.value, 10) || 0;
-      loadObject(catalogData.objects[idx]);
-    });
+      if (objects[idx]) {
+        loadObject(objects[idx], { pushHistory: true, targetMode: displayMode });
+      }
+    };
 
-    if (catalogData.objects.length > 0) {
-      await loadObject(catalogData.objects[0]);
+    if (objects.length === 0) {
+      catalogCounter.textContent = '0 / 0';
+      showError(
+        'Katalog nie zawiera obiektów',
+        'Plik objects.json został wczytany, lecz lista eksponatów jest pusta.',
+        { canRetry: true, canFallbackMesh: false, context: 'init' }
+      );
+      return;
     }
+
+    const { objKey, mode, tab } = readUrlState();
+    const initialObj = findObjectByKey(objKey) || objects[0];
+    activateTab(tab, { focusButton: false, updateUrl: false });
+
+    resizeRenderer();
+    await loadObject(initialObj, {
+      pushHistory: false,
+      targetMode: mode,
+      updateUrl: Boolean(objKey || mode !== 'mesh' || tab !== 'specs')
+    });
   } catch (err) {
     console.error('Błąd ładowania objects.json:', err);
-    loadingTitle.textContent = 'Błąd konfiguracji katalogu';
-    loadingText.textContent = `Nie można wczytać objects.json (${err.message}).`;
+    showError(
+      'Błąd konfiguracji katalogu',
+      `Nie można wczytać objects.json (${err.message}).`,
+      { canRetry: true, canFallbackMesh: false, context: 'init' }
+    );
   }
 }
 

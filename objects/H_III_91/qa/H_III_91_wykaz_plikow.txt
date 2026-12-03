@@ -2,13 +2,13 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_91 (Judaika / złotnictwo)
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_91_chmura_punktow.xyz                      |    460,958,557 | 960ec2a25d5842679df277859337cac38d821de47540ccf66bccae2f99f7413e
-02_Model_Archiwalny_HighPoly\H_III_91_highpoly.obj                 |    654,316,520 | 49094a39011156cfe535f3e4879779586577ed5ea75dd8df93aab7b90e7a40ae
-02_Model_Archiwalny_HighPoly\H_III_91_highpoly.mtl                 |            412 | 0575cdfb087d77746000bf278adea31a7e23efa4a3c735f9c5f65d460db863c6
-02_Model_Archiwalny_HighPoly\H_III_91_highpoly_u1_v1_diffuse.png   |     67,768,231 | e64f0d9029a93f3caf60087df32f640ffb18ac20ecc5c462d9b63e37e4449df0
-03_Model_Uzytkowy_LowPoly\H_III_91_lowpoly.glb                     |     39,217,040 | 5ccd9be48ea189e571809dbe0cbc235ca67f1c405f5bc9e85ad77e2e8226457f
-03_Model_Uzytkowy_LowPoly\textures\H_III_91_lowpoly_diffuse.jpg    |      3,276,034 | c3e23d0c610c72f48e5b65e6da7eb701e7c36316a65bf136b8df0b4b43e07441
-04_Eksport_Geometrii\H_III_91_geometria.stl                        |    268,428,884 | fddf21efe9150c8e30066b187c7f0b45ae743e72b4c7405b678c5c95bf7c2fe5
-06_Projekt_Roboczy\H_III_91.rsproj                                 |         98,538 | 6220a54e813bf25d8e398d84ec88c2a478f5db6e3010dfecf060d124994087e1
+01_Chmura_Punktow\H_III_91_chmura_punktow.xyz                      |    459,359,425 | a08675862fd1b285136d77d6c294069fe493d3a67ea22a2c7269c190ff513a83
+02_Model_Archiwalny_HighPoly\H_III_91_highpoly.obj                 |  1,181,106,339 | 6195ffc681146b8d22720255ea3fb231059a7f7385e69c079f762cd703fa7fc3
+02_Model_Archiwalny_HighPoly\H_III_91_highpoly.mtl                 |            406 | b5f1a5b3663ec7dea65cda16024c983bcb3841723fda9091c9d741c8d8233dca
+02_Model_Archiwalny_HighPoly\H_III_91_highpoly_u1_v1_diffuse.png   |     50,036,999 | 64cf0997842d9c1e8de45646b405743b493aaa0d19bdeab293dbf6fc72a8fda8
+03_Model_Uzytkowy_LowPoly\H_III_91_lowpoly.glb                     |     37,659,272 | 03d90d637178103be898b7c4d97325b742c69b2c89f76a814bf5070c6b9a3039
+03_Model_Uzytkowy_LowPoly\textures\H_III_91_lowpoly_diffuse.jpg    |      3,014,905 | 8bf5e480c693f9545751b0d56cf4237c2a669be1a39c2287c9223a09106b5542
+04_Eksport_Geometrii\H_III_91_geometria.stl                        |    479,877,884 | e79f6e28ea584d802b612794a123819fb9b767fecdd5165f0b283f19ba9d9fe0
+06_Projekt_Roboczy\H_III_91.rsproj                                 |        257,318 | ef58353c4ce81293d06c7db41b9e36a7b4386aadb27259615e408a67a1a5c96b
 ----------------------------------------------------------------------------------------------------
 Dodatkowo w 05_Dokumentacja_QA/: raport QA + metadane JSON + wykresy kontrolne.

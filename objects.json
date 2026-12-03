@@ -2,7 +2,7 @@
   "collectionTitle": "Cyfrowe Archiwum Muzealne 3D",
   "institution": "Digitalizacja 3D obiektów zabytkowych",
   "archiveBaseUrl": "",
-  "cacheVersion": "20261203-1509",
+  "cacheVersion": "20261203-1821",
   "objects": [
     {
       "id": "MPŁW_E_1212",
@@ -6490,47 +6490,47 @@
       "qaReportUrl": "objects/H_III_91/qa/H_III_91_raport_QA_i_metadane.html",
       "manifestUrl": "objects/H_III_91/qa/H_III_91_wykaz_plikow.txt",
       "dimensionsMm": {
-        "height": 311.19,
-        "width": 293.38,
-        "depth": 124.75,
-        "label": "311,19 × 293,38 × 124,75 mm"
+        "height": 309.63,
+        "width": 294.4,
+        "depth": 124.1,
+        "label": "309,63 × 294,40 × 124,10 mm"
       },
       "specs": {
-        "digitization": "Fotogrametria (Canon EOS R5 C + EF 100mm Macro) • 205 zdjęć (205 dopasowanych) • RealityScan 2.2 + Blender 5.2 + RemBG",
+        "digitization": "Fotogrametria (Canon EOS R5 C + EF 100mm Macro) • 545 zdjęć (522 dopasowanych) • RealityScan 2.2 + Blender 5.2 + RemBG",
         "scaleMethod": "Jednostka: metr (m), skala 1:1 • Przymiar L-ruler (_D1A1709.jpg, 12,43 px/mm) + wzorzec ColorChecker",
         "pointCloud": {
           "format": "XYZRGB (archiwum) / PLY RGB (web)",
           "pointsFull": "12 000 000 pkt RGB",
           "pointsWeb": "550 000 pkt RGB",
           "webFileSize": "7,87 MB",
-          "fullFileSize": "439,6 MB (.xyz, archiwum lokalne)",
-          "webSpacing": "mediana 0,3020 mm • P95 0,5334 mm",
-          "fullSpacing": "3 strefy kontrolne: Góra obiektu med. 0,0562 mm (P95 0,1172 mm) • Część środkowa med. 0,0562 mm (P95 0,1172 mm) • Dolna partia / podstawa med. 0,0562 mm (P95 0,1169 mm)",
+          "fullFileSize": "438,1 MB (.xyz, archiwum lokalne)",
+          "webSpacing": "mediana 0,3214 mm • P95 0,5766 mm",
+          "fullSpacing": "3 strefy kontrolne: Góra obiektu med. 0,0609 mm (P95 0,1264 mm) • Część środkowa med. 0,0608 mm (P95 0,1260 mm) • Dolna partia / podstawa med. 0,0606 mm (P95 0,1262 mm)",
           "specLimit": "limit dla 10–100 cm: mediana ≤ 0,50 mm, P95 ≤ 1,00 mm"
         },
         "highPoly": {
-          "triangles": "5 368 576 trójkątów",
-          "vertices": "2 686 760 wierzchołków",
-          "fileSize": "624,0 MB (.obj + .mtl PBR, archiwum lokalne)",
+          "triangles": "9 597 478 trójkątów",
+          "vertices": "4 804 721 wierzchołków",
+          "fileSize": "1126,4 MB (.obj + .mtl PBR, archiwum lokalne)",
           "texture": "8192 × 8192 px PNG + 4K PBR (BaseColor / Roughness / Metallic / Normal)"
         },
         "lowPolyGlb": {
-          "triangles": "399 999 trójkątów",
-          "vertices": "202 216 wierzchołków",
-          "fileSize": "37,40 MB (.glb, PBR ORM + Normal)",
+          "triangles": "400 000 trójkątów",
+          "vertices": "204 786 wierzchołków",
+          "fileSize": "35,91 MB (.glb, PBR ORM + Normal)",
           "texture": "4K BaseColor + 2K PBR (ORM + Normal, metal patynowany)"
         },
         "stl": {
-          "triangles": "5 368 576 trójkątów",
-          "fileSize": "256,0 MB (.stl, archiwum lokalne)"
+          "triangles": "9 597 556 trójkątów",
+          "fileSize": "457,6 MB (.stl, archiwum lokalne)"
         },
         "deviation": {
-          "median": "0,0805 mm",
-          "p95": "0,1590 mm",
-          "max": "1,9868 mm",
-          "within1mm": "99,983% ≤ 1,0 mm (limit ≥ 95%)"
+          "median": "0,0723 mm",
+          "p95": "0,1374 mm",
+          "max": "1,7579 mm",
+          "within1mm": "99,988% ≤ 1,0 mm (limit ≥ 95%)"
         },
-        "filledAreas": "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (feet). Materiał PBR metalu patynowanego (metal_patinated: zachowana naturalna patyna i ciepły ton + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
+        "filledAreas": "Hybryda 545+205: rama/korona/lwy/palniki/spód z 522/545 zdjęć + nieporuszony pawi ogon z 205/205 zdjęć stojących, oczyszczone maski tła. Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (hybrid_545_frame_205_tail). Materiał PBR metalu patynowanego (metal_patinated: zachowana naturalna patyna i ciepły ton + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
       },
       "qa": {
         "status": "ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE",
@@ -6538,17 +6538,17 @@
           {
             "title": "1. Kontrola wymiarów",
             "status": "PASS",
-            "detail": "Wysokość całkowita (Z): 311,19 mm; szerokość × głębokość: 293,38 × 124,75 mm. Przymiar L-ruler (_D1A1709.jpg, 12,43 px/mm) + wzorzec ColorChecker."
+            "detail": "Wysokość całkowita (Z): 309,63 mm; szerokość × głębokość: 294,40 × 124,10 mm. Przymiar L-ruler (_D1A1709.jpg, 12,43 px/mm) + wzorzec ColorChecker."
           },
           {
             "title": "2. Kontrola chmury punktów (3 obszary)",
             "status": "PASS",
-            "detail": "XYZ (12 000 000 pkt): Góra obiektu med. 0,0562 mm (P95 0,1172 mm) • Część środkowa med. 0,0562 mm (P95 0,1172 mm) • Dolna partia / podstawa med. 0,0562 mm (P95 0,1169 mm). Web PLY (550 000 pkt, 7,87 MB): globalnie med. 0,3020 mm (P95 0,5334 mm). Limit: ≤ 0,50 / 1,00 mm."
+            "detail": "XYZ (12 000 000 pkt): Góra obiektu med. 0,0609 mm (P95 0,1264 mm) • Część środkowa med. 0,0608 mm (P95 0,1260 mm) • Dolna partia / podstawa med. 0,0606 mm (P95 0,1262 mm). Web PLY (550 000 pkt, 7,87 MB): globalnie med. 0,3214 mm (P95 0,5766 mm). Limit: ≤ 0,50 / 1,00 mm."
           },
           {
             "title": "3. Kontrola geometrii (Low Poly vs High Poly)",
             "status": "PASS",
-            "detail": "Mediana odchyłki: 0,0805 mm • P95: 0,1590 mm • P99: 0,2380 mm • Maks.: 1,9868 mm. Powierzchnia w tolerancji ≤ 1,0 mm: 99,983% (limit ≥ 95%)."
+            "detail": "Mediana odchyłki: 0,0723 mm • P95: 0,1374 mm • P99: 0,1949 mm • Maks.: 1,7579 mm. Powierzchnia w tolerancji ≤ 1,0 mm: 99,988% (limit ≥ 95%)."
           },
           {
             "title": "4. Kontrola tekstur (GLB 4K PBR vs zdjęcia źródłowe)",
@@ -6558,7 +6558,7 @@
           {
             "title": "5. Kontrola końcowa i weryfikacja pakietu",
             "status": "PASS",
-            "detail": "Komplet 7 grup plików: XYZRGB (12 000 000 pkt, 439,6 MB), Web PLY (550 000 pkt, 7,87 MB), OBJ HighPoly + PNG 8K + MTL PBR, GLB (37,40 MB ≤ 50 MB, 399 999 trójk.), STL (256,0 MB), projekt .rsproj oraz raport QA z sumami SHA-256."
+            "detail": "Komplet 7 grup plików: XYZRGB (12 000 000 pkt, 438,1 MB), Web PLY (550 000 pkt, 7,87 MB), OBJ HighPoly + PNG 8K + MTL PBR, GLB (35,91 MB ≤ 50 MB, 400 000 trójk.), STL (457,6 MB), projekt .rsproj oraz raport QA z sumami SHA-256."
           }
         ]
       },
@@ -6566,7 +6566,7 @@
         {
           "title": "Wymiarowanie i kalibracja skali",
           "url": "objects/H_III_91/qa/assets/qa_dimensions_scale.png",
-          "caption": "Rys. 1. Weryfikacja wymiarów rzeczywistych (311,19 × 293,38 × 124,75 mm) i zdjęć kalibracyjnych."
+          "caption": "Rys. 1. Weryfikacja wymiarów rzeczywistych (309,63 × 294,40 × 124,10 mm) i zdjęć kalibracyjnych."
         },
         {
           "title": "Analiza gęstości chmury punktów",
@@ -6576,17 +6576,17 @@
         {
           "title": "Mapa odchyłek LowPoly vs HighPoly",
           "url": "objects/H_III_91/qa/assets/qa_deviation_map.png",
-          "caption": "Rys. 3. Odchyłka geometryczna Low Poly (399 999 trójk.) vs High Poly (5 368 576 trójk.): mediana 0,0805 mm, 99,983% ≤ 1,0 mm."
+          "caption": "Rys. 3. Odchyłka geometryczna Low Poly (400 000 trójk.) vs High Poly (9 597 478 trójk.): mediana 0,0723 mm, 99,988% ≤ 1,0 mm."
         },
         {
           "title": "Porównanie tekstur ze zdjęciami źródłowymi",
           "url": "objects/H_III_91/qa/assets/qa_texture_comparison.png",
-          "caption": "Rys. 4. Zestawienie trzech wycinków fotografii źródłowej (_D1A1713.jpg) z renderami finalnego modelu GLB (37,40 MB, 4096×4096 JPG)."
+          "caption": "Rys. 4. Zestawienie trzech wycinków fotografii źródłowej (_D1A1713.jpg) z renderami finalnego modelu GLB (35,91 MB, 4096×4096 JPG)."
         },
         {
           "title": "Widok kontrolny modelu GLB — przód",
           "url": "objects/H_III_91/qa/assets/glb_overview_front.png",
-          "caption": "Kontrola bryły, orientacji i tekstury 4K finalnego modelu użytkowego GLB (37,40 MB, 399 999 trójk.) od strony frontowej."
+          "caption": "Kontrola bryły, orientacji i tekstury 4K finalnego modelu użytkowego GLB (35,91 MB, 400 000 trójk.) od strony frontowej."
         },
         {
           "title": "Widok kontrolny modelu GLB — tył",

@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_91",
   "object_name": "Obiekt muzealny H_III_91 (Judaika / złotnictwo)",
-  "digitization_date": "2026:12:03 14:49:30",
+  "digitization_date": "2026:12:03 18:21:57",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -19,8 +19,8 @@
     "postprocessing_qa": "Blender 5.2 / Python 3.14 / RemBG 2.0.88"
   },
   "photos": {
-    "total_in_set": 205,
-    "registered": 205
+    "total_in_set": 545,
+    "registered": 522
   },
   "point_cloud": {
     "file": "01_Chmura_Punktow/H_III_91_chmura_punktow.xyz",
@@ -29,53 +29,53 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.302,
-      "global_p95_mm": 0.5334
+      "global_median_mm": 0.3214,
+      "global_p95_mm": 0.5766
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          -0.0009768834570422769,
-          -0.03835366293787956,
-          0.2793767750263214
+          -9.174056685878895e-06,
+          -0.040703173726797104,
+          0.2781327962875366
         ],
         "radius_mm": 25.0,
-        "count": 249737,
-        "median_mm": 0.0562,
-        "p95_mm": 0.1172
+        "count": 221497,
+        "median_mm": 0.0609,
+        "p95_mm": 0.1264
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.08430812507867813,
-          -0.05440489202737808,
-          0.18039961159229279
+          -0.08663298189640045,
+          -0.05590977519750595,
+          0.17947529256343842
         ],
         "radius_mm": 25.0,
-        "count": 174245,
-        "median_mm": 0.0562,
-        "p95_mm": 0.1172
+        "count": 129018,
+        "median_mm": 0.0608,
+        "p95_mm": 0.126
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          -0.01691078394651413,
-          -0.04090627282857895,
-          0.062453147023916245
+          -0.01879298686981201,
+          -0.04148339852690697,
+          0.041524697095155716
         ],
         "radius_mm": 25.0,
-        "count": 166965,
-        "median_mm": 0.0562,
-        "p95_mm": 0.1169
+        "count": 249502,
+        "median_mm": 0.0606,
+        "p95_mm": 0.1262
       }
     ]
   },
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/H_III_91_highpoly.obj",
-      "triangles": 5368576,
-      "vertices": 2686760,
+      "triangles": 9597478,
+      "vertices": 4804721,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_91_lowpoly.glb",
-      "file_size_mb": 37.4,
-      "triangles": 399999,
-      "vertices": 202216,
+      "file_size_mb": 35.91,
+      "triangles": 400000,
+      "vertices": 204786,
       "textures": [
         {
           "count": 1,
@@ -98,18 +98,18 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0805,
-        "mean_mm": 0.085,
-        "p95_mm": 0.159,
-        "p99_mm": 0.238,
-        "max_mm": 1.9868,
-        "within_tol_pct": 99.983
+        "median_mm": 0.0723,
+        "mean_mm": 0.0755,
+        "p95_mm": 0.1374,
+        "p99_mm": 0.1949,
+        "max_mm": 1.7579,
+        "within_tol_pct": 99.988
       }
     },
     "stl_export": {
       "file": "04_Eksport_Geometrii/H_III_91_geometria.stl",
       "format": "Binary STL",
-      "triangles": 5368576,
+      "triangles": 9597556,
       "unit": "m"
     }
   },
@@ -117,13 +117,14 @@
     "unit": "m (1 jednostka = 1 metr)",
     "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (12.43 px/mm -> -defineDistance + -update w RealityScan).",
     "dimensions_model_mm": {
-      "height_Z": 311.19,
-      "width_X": 293.38,
-      "depth_Y": 124.75
+      "height_Z": 309.63,
+      "width_X": 294.4,
+      "depth_Y": 124.1
     }
   },
   "interpolated_or_filled_areas": [
-    "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (feet).",
+    "Hybryda 545+205: rama/korona/lwy/palniki/spód z 522/545 zdjęć + nieporuszony pawi ogon z 205/205 zdjęć stojących, oczyszczone maski tła.",
+    "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (hybrid_545_frame_205_tail).",
     "Materiał PBR metalu patynowanego (metal_patinated: zachowana naturalna patyna i ciepły ton + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]
 }

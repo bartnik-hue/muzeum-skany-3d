@@ -85,6 +85,27 @@
       ]
     },
     "low_poly": {
+      "file": "H_III_91_lowpoly.glb",
+      "file_size_mb": 13.46,
+      "triangles": 399998,
+      "vertices": 302521,
+      "compression": "Draco",
+      "textures": [
+        {
+          "count": 2,
+          "resolution": "2048x2048",
+          "channels": "BaseColor, Metallic/Roughness, Normal"
+        }
+      ],
+      "provenance": "Nowa rekonstrukcja RealityScan. Korpus z serii 205 ujęć, korona i podstawa z serii 545 ujęć."
+    },
+    "stl_export": {
+      "file": "04_Eksport_Geometrii/H_III_91_geometria.stl",
+      "format": "Binary STL",
+      "triangles": 9597556,
+      "unit": "m"
+    },
+    "previous_low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_91_lowpoly.glb",
       "file_size_mb": 35.91,
       "triangles": 400000,
@@ -105,12 +126,6 @@
         "max_mm": 1.7579,
         "within_tol_pct": 99.988
       }
-    },
-    "stl_export": {
-      "file": "04_Eksport_Geometrii/H_III_91_geometria.stl",
-      "format": "Binary STL",
-      "triangles": 9597556,
-      "unit": "m"
     }
   },
   "scale": {

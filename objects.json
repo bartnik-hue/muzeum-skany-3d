@@ -6515,88 +6515,72 @@
           "texture": "8192 × 8192 px PNG + 4K PBR (BaseColor / Roughness / Metallic / Normal)"
         },
         "lowPolyGlb": {
-          "triangles": "400 000 trójkątów",
-          "vertices": "204 786 wierzchołków",
-          "fileSize": "35,91 MB (.glb, PBR ORM + Normal)",
-          "texture": "4K BaseColor + 2K PBR (ORM + Normal, metal patynowany)"
+          "triangles": "399 998 trójkątów",
+          "vertices": "302 521 wierzchołków GLB",
+          "fileSize": "13,46 MB (.glb Draco)",
+          "texture": "2 zestawy PBR 2K (basecolor, metallic/roughness i normal)"
         },
         "stl": {
           "triangles": "9 597 556 trójkątów",
           "fileSize": "457,6 MB (.stl, archiwum lokalne)"
         },
-        "deviation": {
-          "median": "0,0723 mm",
-          "p95": "0,1374 mm",
-          "max": "1,7579 mm",
-          "within1mm": "99,988% ≤ 1,0 mm (limit ≥ 95%)"
-        },
-        "filledAreas": "Hybryda 545+205: rama/korona/lwy/palniki/spód z 522/545 zdjęć + nieporuszony pawi ogon z 205/205 zdjęć stojących, oczyszczone maski tła. Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (hybrid_545_frame_205_tail). Materiał PBR metalu patynowanego (metal_patinated: zachowana naturalna patyna i ciepły ton + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
+        "filledAreas": "Nowa rekonstrukcja RealityScan. Korpus z serii 205 ujęć, korona i podstawa z serii 545 ujęć."
       },
       "qa": {
-        "status": "ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE",
+        "status": "Nowa wersja GLB",
         "sections": [
           {
-            "title": "1. Kontrola wymiarów",
-            "status": "PASS",
-            "detail": "Wysokość całkowita (Z): 309,63 mm; szerokość × głębokość: 294,40 × 124,10 mm. Przymiar L-ruler (_D1A1709.jpg, 12,43 px/mm) + wzorzec ColorChecker."
+            "title": "Model webowy H_III_91",
+            "status": "INFO",
+            "detail": "Nowa rekonstrukcja RealityScan. Korpus z serii 205 ujęć, korona i podstawa z serii 545 ujęć."
           },
           {
-            "title": "2. Kontrola chmury punktów (3 obszary)",
-            "status": "PASS",
-            "detail": "XYZ (12 000 000 pkt): Góra obiektu med. 0,0609 mm (P95 0,1264 mm) • Część środkowa med. 0,0608 mm (P95 0,1260 mm) • Dolna partia / podstawa med. 0,0606 mm (P95 0,1262 mm). Web PLY (550 000 pkt, 7,87 MB): globalnie med. 0,3214 mm (P95 0,5766 mm). Limit: ≤ 0,50 / 1,00 mm."
-          },
-          {
-            "title": "3. Kontrola geometrii (Low Poly vs High Poly)",
-            "status": "PASS",
-            "detail": "Mediana odchyłki: 0,0723 mm • P95: 0,1374 mm • P99: 0,1949 mm • Maks.: 1,7579 mm. Powierzchnia w tolerancji ≤ 1,0 mm: 99,988% (limit ≥ 95%)."
-          },
-          {
-            "title": "4. Kontrola tekstur (GLB 4K PBR vs zdjęcia źródłowe)",
-            "status": "PASS",
-            "detail": "Zestawienie porównawcze 3 obszarów finalnej tekstury 4096×4096 JPG z fotografią źródłową Canon EOS R5 C (_D1A1713.jpg) oraz dedykowany materiał PBR (metal_patinated)."
-          },
-          {
-            "title": "5. Kontrola końcowa i weryfikacja pakietu",
-            "status": "PASS",
-            "detail": "Komplet 7 grup plików: XYZRGB (12 000 000 pkt, 438,1 MB), Web PLY (550 000 pkt, 7,87 MB), OBJ HighPoly + PNG 8K + MTL PBR, GLB (35,91 MB ≤ 50 MB, 400 000 trójk.), STL (457,6 MB), projekt .rsproj oraz raport QA z sumami SHA-256."
+            "title": "Dokumentacja archiwalna",
+            "status": "INFO",
+            "detail": "Raport, pomiary odchyłek i dotychczasowe ilustracje QA dotyczą poprzedniej wersji modelu."
           }
         ]
       },
       "qaImages": [
         {
+          "title": "Nowy model webowy H_III_91",
+          "url": "objects/H_III_91/qa/assets/glb_rekonstrukcja_front.png",
+          "caption": "Widok frontowy nowej siatki low-poly po odczytaniu skompresowanego pliku GLB."
+        },
+        {
           "title": "Wymiarowanie i kalibracja skali",
           "url": "objects/H_III_91/qa/assets/qa_dimensions_scale.png",
-          "caption": "Rys. 1. Weryfikacja wymiarów rzeczywistych (309,63 × 294,40 × 124,10 mm) i zdjęć kalibracyjnych."
+          "caption": "Poprzednia wersja. Rys. 1. Weryfikacja wymiarów rzeczywistych (309,63 × 294,40 × 124,10 mm) i zdjęć kalibracyjnych."
         },
         {
           "title": "Analiza gęstości chmury punktów",
           "url": "objects/H_III_91/qa/assets/qa_pointcloud_regions.png",
-          "caption": "Rys. 2. Trzy rozłączne obszary pomiarowe chmury 12 000 000 pkt (limit ≤ 0,50 / 1,00 mm)."
+          "caption": "Poprzednia wersja. Rys. 2. Trzy rozłączne obszary pomiarowe chmury 12 000 000 pkt (limit ≤ 0,50 / 1,00 mm)."
         },
         {
           "title": "Mapa odchyłek LowPoly vs HighPoly",
           "url": "objects/H_III_91/qa/assets/qa_deviation_map.png",
-          "caption": "Rys. 3. Odchyłka geometryczna Low Poly (400 000 trójk.) vs High Poly (9 597 478 trójk.): mediana 0,0723 mm, 99,988% ≤ 1,0 mm."
+          "caption": "Poprzednia wersja. Rys. 3. Odchyłka geometryczna Low Poly (400 000 trójk.) vs High Poly (9 597 478 trójk.): mediana 0,0723 mm, 99,988% ≤ 1,0 mm."
         },
         {
           "title": "Porównanie tekstur ze zdjęciami źródłowymi",
           "url": "objects/H_III_91/qa/assets/qa_texture_comparison.png",
-          "caption": "Rys. 4. Zestawienie trzech wycinków fotografii źródłowej (_D1A1713.jpg) z renderami finalnego modelu GLB (35,91 MB, 4096×4096 JPG)."
+          "caption": "Poprzednia wersja. Rys. 4. Zestawienie trzech wycinków fotografii źródłowej (_D1A1713.jpg) z renderami finalnego modelu GLB (35,91 MB, 4096×4096 JPG)."
         },
         {
           "title": "Widok kontrolny modelu GLB — przód",
           "url": "objects/H_III_91/qa/assets/glb_overview_front.png",
-          "caption": "Kontrola bryły, orientacji i tekstury 4K finalnego modelu użytkowego GLB (35,91 MB, 400 000 trójk.) od strony frontowej."
+          "caption": "Poprzednia wersja. Kontrola bryły, orientacji i tekstury 4K finalnego modelu użytkowego GLB (35,91 MB, 400 000 trójk.) od strony frontowej."
         },
         {
           "title": "Widok kontrolny modelu GLB — tył",
           "url": "objects/H_III_91/qa/assets/glb_overview_back.png",
-          "caption": "Kontrola kompletności geometrii, ażurowych prześwitów i ciągłości tekstury od strony tylnej."
+          "caption": "Poprzednia wersja. Kontrola kompletności geometrii, ażurowych prześwitów i ciągłości tekstury od strony tylnej."
         },
         {
           "title": "Widok kontrolny modelu GLB — spód",
           "url": "objects/H_III_91/qa/assets/glb_overview_bottom.png",
-          "caption": "Kontrola czystości podstawy / nóżek na poziomie Z = 0 mm bez pozostałości stołu."
+          "caption": "Poprzednia wersja. Kontrola czystości podstawy / nóżek na poziomie Z = 0 mm bez pozostałości stołu."
         }
       ]
     },

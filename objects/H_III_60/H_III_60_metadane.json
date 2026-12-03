@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_60",
   "object_name": "Obiekt muzealny H_III_60 (Srebrna wieżyczka ażurowa / złotnictwo)",
-  "digitization_date": "2026:12:02 15:12:52",
+  "digitization_date": "2026:12:03 15:05:42",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -26,56 +26,56 @@
     "file": "01_Chmura_Punktow/H_III_60_chmura_punktow.xyz",
     "format": "XYZRGB (ASCII, X Y Z R G B)",
     "points_count": 12000000,
-    "web_points_count": 334901,
+    "web_points_count": 333713,
     "unit": "m",
     "web_spacing_mm": {
       "global_median_mm": 0.1975,
-      "global_p95_mm": 0.3296
+      "global_p95_mm": 0.3297
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          0.007752196863293648,
-          -0.007733160629868507,
-          0.1812964528799057
+          0.007419226691126823,
+          -0.004713742062449455,
+          0.1801145374774933
         ],
         "radius_mm": 25.0,
-        "count": 1282942,
+        "count": 1288388,
         "median_mm": 0.0265,
-        "p95_mm": 0.055
+        "p95_mm": 0.0549
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.03398310765624046,
-          -0.03159916773438454,
-          0.1415882110595703
+          -0.03404055908322334,
+          -0.029305197298526764,
+          0.1409710794687271
         ],
         "radius_mm": 25.0,
-        "count": 166673,
-        "median_mm": 0.0266,
+        "count": 166936,
+        "median_mm": 0.0265,
         "p95_mm": 0.055
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          -0.01057563629001379,
-          -0.016088049858808517,
-          0.02450215257704258
+          -0.009902723133563995,
+          -0.014738894067704678,
+          0.024502236396074295
         ],
         "radius_mm": 25.0,
-        "count": 736612,
-        "median_mm": 0.0266,
-        "p95_mm": 0.055
+        "count": 765151,
+        "median_mm": 0.0264,
+        "p95_mm": 0.0549
       }
     ]
   },
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/H_III_60_highpoly.obj",
-      "triangles": 14869906,
-      "vertices": 7435969,
+      "triangles": 14819133,
+      "vertices": 7410996,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_60_lowpoly.glb",
-      "file_size_mb": 22.9,
-      "triangles": 279999,
-      "vertices": 140339,
+      "file_size_mb": 44.4,
+      "triangles": 453332,
+      "vertices": 227425,
       "textures": [
         {
           "count": 1,
@@ -98,18 +98,18 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0383,
-        "mean_mm": 0.0451,
-        "p95_mm": 0.0892,
-        "p99_mm": 0.1431,
-        "max_mm": 3.6529,
-        "within_tol_pct": 99.949
+        "median_mm": 0.0366,
+        "mean_mm": 0.0446,
+        "p95_mm": 0.0908,
+        "p99_mm": 0.1583,
+        "max_mm": 3.8964,
+        "within_tol_pct": 99.946
       }
     },
     "stl_export": {
       "file": "04_Eksport_Geometrii/H_III_60_geometria.stl",
       "format": "Binary STL",
-      "triangles": 14869906,
+      "triangles": 14819133,
       "unit": "m"
     }
   },
@@ -117,13 +117,13 @@
     "unit": "m (1 jednostka = 1 metr)",
     "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (31.12 px/mm -> -defineDistance + -update w RealityScan).",
     "dimensions_model_mm": {
-      "height_Z": 244.47,
-      "width_X": 82.4,
-      "depth_Y": 76.43
+      "height_Z": 243.32,
+      "width_X": 82.58,
+      "depth_Y": 76.22
     }
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (feet).",
-    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]
 }

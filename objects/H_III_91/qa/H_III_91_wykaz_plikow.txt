@@ -2,12 +2,12 @@ WYKAZ PLIKOW DOSTAWCZYCH — OBIEKT: H_III_91 (Judaika / złotnictwo)
 ====================================================================================================
 Sciezka wzgledna                                                   |    Rozmiar [B] | SHA-256
 ----------------------------------------------------------------------------------------------------
-01_Chmura_Punktow\H_III_91_chmura_punktow.xyz                      |    460,948,944 | cd89b073cdb6b14427f0a91a6cc0ec758a1550a6bc789001d7dd33095caa822e
+01_Chmura_Punktow\H_III_91_chmura_punktow.xyz                      |    460,958,557 | 960ec2a25d5842679df277859337cac38d821de47540ccf66bccae2f99f7413e
 02_Model_Archiwalny_HighPoly\H_III_91_highpoly.obj                 |    654,316,520 | 49094a39011156cfe535f3e4879779586577ed5ea75dd8df93aab7b90e7a40ae
-02_Model_Archiwalny_HighPoly\H_III_91_highpoly.mtl                 |            409 | 3b7ad6e963c64edcffe56eaa68b04c1a81f113b16cd2b6c0d374934a2dd38aa3
+02_Model_Archiwalny_HighPoly\H_III_91_highpoly.mtl                 |            412 | 0575cdfb087d77746000bf278adea31a7e23efa4a3c735f9c5f65d460db863c6
 02_Model_Archiwalny_HighPoly\H_III_91_highpoly_u1_v1_diffuse.png   |     67,768,231 | e64f0d9029a93f3caf60087df32f640ffb18ac20ecc5c462d9b63e37e4449df0
-03_Model_Uzytkowy_LowPoly\H_III_91_lowpoly.glb                     |     22,865,748 | 7a25d6186694968a34c70c64b50a2ed174e13b9d6392cf7ad5ec6db7953d41bf
-03_Model_Uzytkowy_LowPoly\textures\H_III_91_lowpoly_diffuse.jpg    |      2,668,511 | 131da1a7540b3288e7c35322621c1373251f93745757184ee568ac1f8a469603
+03_Model_Uzytkowy_LowPoly\H_III_91_lowpoly.glb                     |     39,217,040 | 5ccd9be48ea189e571809dbe0cbc235ca67f1c405f5bc9e85ad77e2e8226457f
+03_Model_Uzytkowy_LowPoly\textures\H_III_91_lowpoly_diffuse.jpg    |      3,276,034 | c3e23d0c610c72f48e5b65e6da7eb701e7c36316a65bf136b8df0b4b43e07441
 04_Eksport_Geometrii\H_III_91_geometria.stl                        |    268,428,884 | fddf21efe9150c8e30066b187c7f0b45ae743e72b4c7405b678c5c95bf7c2fe5
 06_Projekt_Roboczy\H_III_91.rsproj                                 |         98,538 | 6220a54e813bf25d8e398d84ec88c2a478f5db6e3010dfecf060d124994087e1
 ----------------------------------------------------------------------------------------------------

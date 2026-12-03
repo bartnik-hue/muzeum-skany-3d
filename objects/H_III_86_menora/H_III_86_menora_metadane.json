@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_86",
   "object_name": "Obiekt muzealny H_III_86 (Judaika / złotnictwo)",
-  "digitization_date": "2026:12:02 15:16:31",
+  "digitization_date": "2026:12:03 14:59:59",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -29,44 +29,44 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2181,
-      "global_p95_mm": 0.3681
+      "global_median_mm": 0.2184,
+      "global_p95_mm": 0.3689
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          0.0020965728908777237,
-          -0.016237720847129822,
-          0.33773908019065857
+          0.002429886953905225,
+          -0.015871459618210793,
+          0.3376004099845886
         ],
         "radius_mm": 25.0,
-        "count": 129525,
-        "median_mm": 0.0382,
-        "p95_mm": 0.0795
+        "count": 126711,
+        "median_mm": 0.038,
+        "p95_mm": 0.0792
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.002469141036272049,
-          -0.011859791353344917,
-          0.17306490242481232
+          -0.0030988494399935007,
+          -0.011722266674041748,
+          0.17314854264259338
         ],
         "radius_mm": 25.0,
-        "count": 359856,
-        "median_mm": 0.0381,
-        "p95_mm": 0.0793
+        "count": 360221,
+        "median_mm": 0.0382,
+        "p95_mm": 0.0792
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          -0.00017620465951040387,
-          -0.025596965104341507,
-          0.038009606301784515
+          -0.00034597350168041885,
+          -0.02567262202501297,
+          0.037963639944791794
         ],
         "radius_mm": 25.0,
-        "count": 346123,
-        "median_mm": 0.0381,
+        "count": 345713,
+        "median_mm": 0.0382,
         "p95_mm": 0.0792
       }
     ]
@@ -74,8 +74,8 @@
   "models": {
     "high_poly": {
       "file": "02_Model_Archiwalny_HighPoly/H_III_86_highpoly.obj",
-      "triangles": 4720250,
-      "vertices": 2361376,
+      "triangles": 4752620,
+      "vertices": 2377555,
       "textures": [
         {
           "count": 1,
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_86_lowpoly.glb",
-      "file_size_mb": 22.59,
-      "triangles": 250000,
-      "vertices": 125837,
+      "file_size_mb": 46.83,
+      "triangles": 459043,
+      "vertices": 230587,
       "textures": [
         {
           "count": 1,
@@ -98,18 +98,18 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0691,
-        "mean_mm": 0.0714,
-        "p95_mm": 0.125,
-        "p99_mm": 0.1524,
-        "max_mm": 1.2181,
-        "within_tol_pct": 99.994
+        "median_mm": 0.0645,
+        "mean_mm": 0.067,
+        "p95_mm": 0.1228,
+        "p99_mm": 0.1501,
+        "max_mm": 0.805,
+        "within_tol_pct": 100.0
       }
     },
     "stl_export": {
       "file": "04_Eksport_Geometrii/H_III_86_geometria.stl",
       "format": "Binary STL",
-      "triangles": 4720250,
+      "triangles": 4752620,
       "unit": "m"
     }
   },
@@ -117,13 +117,13 @@
     "unit": "m (1 jednostka = 1 metr)",
     "scaling_method": "Kalibracja 3D z przymiaru L-kształtnego (15.45 px/mm -> -defineDistance + -update w RealityScan).",
     "dimensions_model_mm": {
-      "height_Z": 379.42,
-      "width_X": 228.25,
-      "depth_Y": 133.09
+      "height_Z": 379.55,
+      "width_X": 228.44,
+      "depth_Y": 133.26
     }
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (feet).",
-    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]
 }

@@ -21,32 +21,32 @@
 <body><main class="wrap">
 <div class="act"><a class='btn' href='../../../index.html'>← Powrót do przeglądarki 3D</a><button class="btn btn-p" onclick="window.print()">Drukuj / PDF</button></div>
 <h1>Raport Kontroli Jakości (QA) i Metadane — H_III_86</h1>
-<p><strong>Kategoria:</strong> Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód) &nbsp; <span class="pill">ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE</span></p>
+<p><strong>Kategoria:</strong> Srebrna wieżyczka ażurowa / złotnictwo &nbsp; <span class="pill">ZATWIERDZONO — WSZYSTKIE WYMOGI SPEŁNIONE</span></p>
 <h2>1. Metadane techniczne</h2>
 <table>
-  <tr><th>Numer inwentarzowy</th><td>H_III_86 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód))</td></tr>
+  <tr><th>Numer inwentarzowy</th><td>H_III_86 (Srebrna wieżyczka ażurowa / złotnictwo)</td></tr>
   <tr><th>Metoda i sprzęt</th><td>Fotogrametria (Canon EOS R5 C + EF100mm Macro); 423 / 510 dopasowanych kadrów + maskowanie tła RemBG (isnet-general-use)</td></tr>
   <tr><th>Chmura punktów</th><td><strong>12 000 000</strong> pkt XYZRGB (438,1 MB) · Web PLY: <strong>442 487</strong> pkt (6,33 MB, med. 0,1696 mm)</td></tr>
   <tr><th>Model archiwalny High Poly</th><td><strong>7 330 496</strong> trójkątów / <strong>3 665 228</strong> wierzchołków (OBJ 0,75 GB + PNG 8192×8192)</td></tr>
-  <tr><th>Model użytkowy Low Poly</th><td><strong>280 000</strong> trójkątów / <strong>139 953</strong> wierzchołków (GLB: <strong>15,76 MB</strong> ≤ 50 MB + JPG 4096×4096)</td></tr>
+  <tr><th>Model użytkowy Low Poly</th><td><strong>550 000</strong> trójkątów / <strong>274 964</strong> wierzchołków (GLB: <strong>33,51 MB</strong> ≤ 50 MB + JPG 4096×4096)</td></tr>
   <tr><th>Eksport geometrii STL</th><td><strong>7 330 496</strong> trójkątów (349,5 MB), jednostka: metr (m)</td></tr>
   <tr><th>Skalowanie i wymiary</th><td><strong>270,10 × 83,51 × 67,33 mm</strong> (kalibracja: _D1A3470.jpg, 26,40 px/mm)</td></tr>
-  <tr><th>Uwagi o powierzchni</th><td>Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania.; Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm) oraz załatano drobne ubytki powierzchni.; Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB.</td></tr>
+  <tr><th>Uwagi o powierzchni</th><td>Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG, zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania.; Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i załatano drobne ubytki powierzchni.; Materiał PBR srebra antycznego + wypalona mapa normalnych 4K Cycles (HP->LP) + 8K BaseColor + 2K/4K PBR (ORM + Cycles Normal Bake, srebro metaliczne).</td></tr>
 </table>
 <h2>2. Kontrola wymiarów i skali</h2>
 <div class="fig"><img src="assets/qa_dimensions_scale.png" alt="Skala"><div class="cap">Rys. 1. Zdjęcia kalibracyjne i weryfikacja wymiarów (270,10 × 83,51 × 67,33 mm).</div></div>
 <h2>3. Kontrola chmury punktów (3 rozłączne obszary)</h2>
 <table>
   <tr><th>Obszar</th><th>Punkty (XYZ / PLY)</th><th>Mediana XYZ (PLY)</th><th>P95 XYZ (PLY)</th><th>Ocena</th></tr>
-  <tr><td>Obszar 1: Góra obiektu</td><td>571 482 / 20 446</td><td><strong>0,0259 mm</strong> (0,1715 mm)</td><td><strong>0,0538 mm</strong> (0,2860 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 2: Część środkowa</td><td>737 110 / 27 916</td><td><strong>0,0259 mm</strong> (0,1671 mm)</td><td><strong>0,0539 mm</strong> (0,2757 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 3: Dolna partia / podstawa</td><td>1 057 090 / 39 440</td><td><strong>0,0258 mm</strong> (0,1697 mm)</td><td><strong>0,0539 mm</strong> (0,2813 mm)</td><td class='ok'>PASS</td></tr>
+  <tr><td>Obszar 1: Góra obiektu</td><td>571 482 / 571 482</td><td><strong>0,0259 mm</strong> (0,0259 mm)</td><td><strong>0,0538 mm</strong> (0,0538 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 2: Część środkowa</td><td>737 110 / 737 110</td><td><strong>0,0259 mm</strong> (0,0259 mm)</td><td><strong>0,0539 mm</strong> (0,0539 mm)</td><td class='ok'>PASS</td></tr><tr><td>Obszar 3: Dolna partia / podstawa</td><td>1 057 090 / 1 057 090</td><td><strong>0,0258 mm</strong> (0,0258 mm)</td><td><strong>0,0539 mm</strong> (0,0539 mm)</td><td class='ok'>PASS</td></tr>
 </table>
 <div class="fig"><img src="assets/qa_pointcloud_regions.png" alt="Strefy chmury"><div class="cap">Rys. 2. Lokalizacja trzech rozłącznych obszarów pomiarowych chmury punktów.</div></div>
 <h2>4. Kontrola geometrii (Low Poly vs High Poly)</h2>
 <table>
   <tr><th>Mediana</th><th>Średnia</th><th>P95</th><th>P99</th><th>Maksimum</th><th>Powierzchnia ≤ 1,0 mm</th></tr>
-  <tr><td><strong>0,0324 mm</strong></td><td>0,0356 mm</td><td><strong>0,0672 mm</strong></td><td>0,1020 mm</td><td>2,8767 mm</td><td class="ok">99,992% (PASS)</td></tr>
+  <tr><td><strong>0,0297 mm</strong></td><td>0,0326 mm</td><td><strong>0,0656 mm</strong></td><td>0,0968 mm</td><td>1,7631 mm</td><td class="ok">99,998% (PASS)</td></tr>
 </table>
-<div class="fig"><img src="assets/qa_deviation_map.png" alt="Mapa odchyłek"><div class="cap">Rys. 3. Rozkład odchyłek Low Poly (280 000 trójk.) względem High Poly (7 330 496 trójk.).</div></div>
+<div class="fig"><img src="assets/qa_deviation_map.png" alt="Mapa odchyłek"><div class="cap">Rys. 3. Rozkład odchyłek Low Poly (550 000 trójk.) względem High Poly (7 330 496 trójk.).</div></div>
 <h2>5. Kontrola tekstur</h2>
 <div class="fig"><img src="assets/qa_texture_comparison.png" alt="Tekstury"><div class="cap">Rys. 4. Zestawienie trzech wycinków fotografii źródłowych z renderami finalnego modelu GLB.</div></div>
 <h2>6. Widoki kontrolne GLB</h2>

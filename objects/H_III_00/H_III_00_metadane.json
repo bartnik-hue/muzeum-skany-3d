@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_00",
   "object_name": "Obiekt muzealny H_III_00 (Judaika / mosiądz)",
-  "digitization_date": "2026:12:02 14:56:05",
+  "digitization_date": "2026:12:03 14:54:22",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -29,45 +29,45 @@
     "web_points_count": 550000,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.2151,
-      "global_p95_mm": 0.361
+      "global_median_mm": 0.2146,
+      "global_p95_mm": 0.3626
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          -0.024920757859945297,
-          -0.020182300359010696,
-          0.23947836458683014
+          -0.02603459544479847,
+          -0.02033458836376667,
+          0.2397415190935135
         ],
         "radius_mm": 25.0,
-        "count": 409184,
-        "median_mm": 0.0374,
-        "p95_mm": 0.0779
+        "count": 403921,
+        "median_mm": 0.0375,
+        "p95_mm": 0.078
       },
       {
         "name": "Obszar 2: Część środkowa",
         "center_m": [
-          -0.0008444010163657367,
-          -0.016301726922392845,
-          0.12024736404418945
+          -0.0008092422503978014,
+          -0.016307326033711433,
+          0.12021363526582718
         ],
         "radius_mm": 25.0,
-        "count": 473436,
+        "count": 474131,
         "median_mm": 0.0374,
         "p95_mm": 0.0778
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          0.0026131868362426758,
-          -0.041087932884693146,
-          0.026707559823989868
+          0.003234629286453128,
+          -0.041190728545188904,
+          0.026730431243777275
         ],
         "radius_mm": 25.0,
-        "count": 335727,
-        "median_mm": 0.0373,
-        "p95_mm": 0.0779
+        "count": 336207,
+        "median_mm": 0.0374,
+        "p95_mm": 0.0778
       }
     ]
   },
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_00_lowpoly.glb",
-      "file_size_mb": 22.6,
-      "triangles": 249999,
-      "vertices": 125225,
+      "file_size_mb": 49.82,
+      "triangles": 466597,
+      "vertices": 233596,
       "textures": [
         {
           "count": 1,
@@ -98,11 +98,11 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0664,
-        "mean_mm": 0.0683,
-        "p95_mm": 0.1176,
-        "p99_mm": 0.148,
-        "max_mm": 0.9619,
+        "median_mm": 0.0618,
+        "mean_mm": 0.064,
+        "p95_mm": 0.1153,
+        "p99_mm": 0.1446,
+        "max_mm": 1.035,
         "within_tol_pct": 100.0
       }
     },
@@ -124,6 +124,6 @@
   },
   "interpolated_or_filled_areas": [
     "Oczyszczono podstawę / geometrię ze śladów stołu i wyrównano na Z = 0 (planar_rim_cut).",
-    "Materiał PBR mosiądzu antycznego (metal_brass: zachowana ciepła barwa mosiądzu + 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+    "Materiał PBR mosiądzu antycznego (metal_brass: zachowana ciepła barwa mosiądzu + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]
 }

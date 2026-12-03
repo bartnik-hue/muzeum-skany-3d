@@ -84,6 +84,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = parseFloat(exposureInput.value);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -141,6 +143,7 @@ function updateKeyLightPosition(deg) {
   const rad = THREE.MathUtils.degToRad(deg);
   const radius = 0.9;
   keyLight.position.set(Math.sin(rad) * radius, 0.85, Math.cos(rad) * radius);
+  renderer.shadowMap.needsUpdate = true;
 }
 updateKeyLightPosition(parseFloat(lightAngleInput.value));
 
@@ -218,38 +221,57 @@ const plyLoader = new PLYLoader();
 // --- On-Demand Render Loop ---
 let renderRafId = 0;
 let renderRequested = false;
+let isRenderingFrame = false;
 const prevCamPos = new THREE.Vector3();
 const prevCamQuat = new THREE.Quaternion();
 const prevTarget = new THREE.Vector3();
 
 function renderFrame() {
   renderRafId = 0;
+  if (document.hidden) return;
+
   const hadExtraRequest = renderRequested;
   renderRequested = false;
+  let moved = false;
 
-  prevCamPos.copy(camera.position);
-  prevCamQuat.copy(camera.quaternion);
-  prevTarget.copy(controls.target);
+  isRenderingFrame = true;
+  try {
+    prevCamPos.copy(camera.position);
+    prevCamQuat.copy(camera.quaternion);
+    prevTarget.copy(controls.target);
 
-  controls.update();
-  renderer.render(scene, camera);
+    controls.update();
+    renderer.render(scene, camera);
 
-  const moved =
-    prevCamPos.distanceToSquared(camera.position) > 1e-10 ||
-    prevTarget.distanceToSquared(controls.target) > 1e-10 ||
-    1 - Math.abs(prevCamQuat.dot(camera.quaternion)) > 1e-9;
+    moved =
+      prevCamPos.distanceToSquared(camera.position) > 1e-10 ||
+      prevTarget.distanceToSquared(controls.target) > 1e-10 ||
+      1 - Math.abs(prevCamQuat.dot(camera.quaternion)) > 1e-9;
+  } finally {
+    isRenderingFrame = false;
+  }
 
-  if (hadExtraRequest || controls.autoRotate || (controls.enableDamping && moved)) {
+  if (
+    !document.hidden &&
+    !renderRafId &&
+    (renderRequested || hadExtraRequest || controls.autoRotate || (controls.enableDamping && moved))
+  ) {
     renderRafId = requestAnimationFrame(renderFrame);
   }
 }
 
 function requestRender() {
   renderRequested = true;
-  if (!renderRafId) {
+  if (!isRenderingFrame && !renderRafId && !document.hidden) {
     renderRafId = requestAnimationFrame(renderFrame);
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && (renderRequested || controls.autoRotate)) {
+    requestRender();
+  }
+});
 
 controls.addEventListener('change', requestRender);
 
@@ -342,6 +364,7 @@ function applyTheme(theme, persist = false) {
     }
   });
 
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
 }
 
@@ -1144,6 +1167,7 @@ function clearSceneModels() {
   pendingMeshPromise = null;
   pendingPointCloudPromise = null;
   sharedAlignmentOffset = null;
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
 }
 
@@ -1238,6 +1262,7 @@ async function ensureMeshLoaded(obj, gen) {
       (obj.slug && obj.slug.startsWith('H_III')) ||
       (obj.material && /srebro|metal/i.test(obj.material))
     );
+    const isPatinatedObj = Boolean(obj.material && /patynowan/i.test(obj.material));
 
     root.traverse((child) => {
       if (child.isMesh) {
@@ -1249,7 +1274,7 @@ async function ensureMeshLoaded(obj, gen) {
             m.wireframe = isWireframe;
             const isMetalMat = isMetalObj || (m.metalness !== undefined && m.metalness > 0.5);
             if (m.envMapIntensity !== undefined) {
-              m.envMapIntensity = isMetalMat ? 1.25 : 0.48;
+              m.envMapIntensity = isPatinatedObj ? 0.85 : (isMetalMat ? 1.25 : 0.48);
             }
             for (const texKey of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) {
               if (m[texKey]) {
@@ -1282,6 +1307,7 @@ async function ensureMeshLoaded(obj, gen) {
     const sphere = finalBox.getBoundingSphere(new THREE.Sphere());
     modelRadius = Math.max(0.08, sphere.radius);
 
+    renderer.shadowMap.needsUpdate = true;
     requestRender();
     return cachedMeshGroup;
   })();
@@ -1374,6 +1400,7 @@ function updateModeUI() {
 
   if (cachedMeshGroup) cachedMeshGroup.visible = isMesh;
   if (cachedPointCloudGroup) cachedPointCloudGroup.visible = !isMesh;
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
 }
 

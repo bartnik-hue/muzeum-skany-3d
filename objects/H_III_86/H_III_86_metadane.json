@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_86",
-  "object_name": "Obiekt muzealny H_III_86 (Srebrna wieżyczka / obiekt ażurowy (kategoria 2 — RemBG + otwarty spód))",
-  "digitization_date": "2026:11:29 14:52:46",
+  "object_name": "Obiekt muzealny H_III_86 (Srebrna wieżyczka ażurowa / złotnictwo)",
+  "digitization_date": "2026:12:03 15:09:32",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_86_lowpoly.glb",
-      "file_size_mb": 15.76,
-      "triangles": 280000,
-      "vertices": 139953,
+      "file_size_mb": 33.51,
+      "triangles": 550000,
+      "vertices": 274964,
       "textures": [
         {
           "count": 1,
@@ -98,12 +98,12 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0324,
-        "mean_mm": 0.0356,
-        "p95_mm": 0.0672,
-        "p99_mm": 0.102,
-        "max_mm": 2.8767,
-        "within_tol_pct": 99.992
+        "median_mm": 0.0297,
+        "mean_mm": 0.0326,
+        "p95_mm": 0.0656,
+        "p99_mm": 0.0968,
+        "max_mm": 1.7631,
+        "within_tol_pct": 99.998
       }
     },
     "stl_export": {
@@ -123,8 +123,8 @@
     }
   },
   "interpolated_or_filled_areas": [
-    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG (isnet-general-use), zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania.",
-    "Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i zaokrąglono ich końce na jednej płaszczyźnie (Z = 0,000 mm) oraz załatano drobne ubytki powierzchni.",
-    "Materiał PBR srebra antycznego (BaseColor + Metallic/Roughness/Normal): 4K w pakiecie HighPoly oraz 2K ORM + Normal osadzone w GLB."
+    "Kategoria 2 (obiekt srebrny ażurowy): maskowanie RemBG, zachowane prześwity i otwarty spód podstawy (Z = 0 mm) bez zaślepiania.",
+    "Edycja i naprawa HighPoly w Blenderze (7,330,496 trójk.): usunięto pozostałości stolika pod trzema nóżkami i załatano drobne ubytki powierzchni.",
+    "Materiał PBR srebra antycznego + wypalona mapa normalnych 4K Cycles (HP->LP) + 8K BaseColor + 2K/4K PBR (ORM + Cycles Normal Bake, srebro metaliczne)."
   ]
 }

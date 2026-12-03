@@ -1,7 +1,7 @@
 {
   "inventory_number": "H_III_40",
   "object_name": "Obiekt muzealny H_III_40 (Judaika / złotnictwo)",
-  "digitization_date": "2026:12:02 15:06:13",
+  "digitization_date": "2026:12:03 14:51:49",
   "operator": "Digitalizacja: materiał dostarczony przez klienta | Opracowanie 3D: RealityScan 2.2 + Blender 5.2 + RemBG",
   "method_and_equipment": {
     "method": "Fotogrametria wieloobrazowa (SfM / MVS) z maskowaniem tła RemBG",
@@ -26,23 +26,23 @@
     "file": "01_Chmura_Punktow/H_III_40_chmura_punktow.xyz",
     "format": "XYZRGB (ASCII, X Y Z R G B)",
     "points_count": 12000000,
-    "web_points_count": 178043,
+    "web_points_count": 178340,
     "unit": "m",
     "web_spacing_mm": {
-      "global_median_mm": 0.1483,
-      "global_p95_mm": 0.2487
+      "global_median_mm": 0.1486,
+      "global_p95_mm": 0.2491
     },
     "spacing_3_regions_mm": [
       {
         "name": "Obszar 1: Góra obiektu",
         "center_m": [
-          -5.768874871137086e-06,
-          -0.004158086609095335,
-          0.04536278173327446
+          5.394878826336935e-05,
+          -0.004159042611718178,
+          0.04530174657702446
         ],
         "radius_mm": 15.0,
-        "count": 887590,
-        "median_mm": 0.0143,
+        "count": 892308,
+        "median_mm": 0.0144,
         "p95_mm": 0.0297
       },
       {
@@ -53,19 +53,19 @@
           0.02119852602481842
         ],
         "radius_mm": 15.0,
-        "count": 1011849,
+        "count": 1011588,
         "median_mm": 0.0143,
-        "p95_mm": 0.0298
+        "p95_mm": 0.0297
       },
       {
         "name": "Obszar 3: Dolna partia / podstawa",
         "center_m": [
-          0.0011164798634126782,
-          -0.00940720085054636,
-          0.012999300844967365
+          0.0016561639495193958,
+          -0.009484377689659595,
+          0.013065221719443798
         ],
         "radius_mm": 15.0,
-        "count": 1022593,
+        "count": 1016172,
         "median_mm": 0.0143,
         "p95_mm": 0.0297
       }
@@ -86,9 +86,9 @@
     },
     "low_poly": {
       "file": "03_Model_Uzytkowy_LowPoly/H_III_40_lowpoly.glb",
-      "file_size_mb": 11.09,
-      "triangles": 230000,
-      "vertices": 114994,
+      "file_size_mb": 29.01,
+      "triangles": 600000,
+      "vertices": 299994,
       "textures": [
         {
           "count": 1,
@@ -98,11 +98,11 @@
       ],
       "deviation_vs_highpoly_mm": {
         "tol_mm": 1.0,
-        "median_mm": 0.0269,
-        "mean_mm": 0.0272,
-        "p95_mm": 0.0458,
-        "p99_mm": 0.0543,
-        "max_mm": 0.2439,
+        "median_mm": 0.0248,
+        "mean_mm": 0.0251,
+        "p95_mm": 0.0448,
+        "p99_mm": 0.0528,
+        "max_mm": 0.2123,
         "within_tol_pct": 100.0
       }
     },
@@ -123,6 +123,6 @@
     }
   },
   "interpolated_or_filled_areas": [
-    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + 2K Normal w GLB, 4K PBR w archiwum HighPoly)."
+    "Materiał PBR srebra antycznego (metal_silver: skalibrowany BaseColor + 2K ORM + Normal w GLB, 4K PBR w archiwum HighPoly)."
   ]
 }

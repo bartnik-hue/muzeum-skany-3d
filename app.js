@@ -1035,8 +1035,8 @@ function populateSidebar(obj, idx, total) {
 
   const highPolyRel = obj.highPolyUrl || `objects/${obj.slug}/highpoly/${obj.slug}_highpoly.zip`;
   const highPolyPcRel = obj.highPolyPointCloudUrl || `objects/${obj.slug}/highpoly/${obj.slug}_chmura_punktow_highpoly.xyz`;
-  const highPolyHref = resolveArchiveUrl(highPolyRel);
-  const highPolyPcHref = resolveArchiveUrl(highPolyPcRel);
+  const highPolyHref = obj.archiveDownloadNote ? null : resolveArchiveUrl(highPolyRel);
+  const highPolyPcHref = obj.archiveDownloadNote ? null : resolveArchiveUrl(highPolyPcRel);
 
   document.getElementById('dlGlb').href = obj.glbUrl;
   document.getElementById('dlGlbMeta').textContent = shortenSizeLabel(obj.specs?.lowPolyGlb?.fileSize, 'GLB');
@@ -1044,12 +1044,12 @@ function populateSidebar(obj, idx, total) {
   document.getElementById('dlPlyMeta').textContent = shortenSizeLabel(obj.specs?.pointCloud?.webFileSize, 'PLY');
 
   const dlHighPoly = document.getElementById('dlHighPoly');
-  dlHighPoly.href = highPolyHref;
+  dlHighPoly.href = highPolyHref || "#";
   dlHighPoly.onclick = (e) => handleHighPolyDownload(e, 'Model 3D HighPoly', highPolyHref);
   document.getElementById('dlHighPolyMeta').textContent = `${shortenSizeLabel(obj.specs?.highPoly?.fileSize, 'OBJ')} • OBJ+8K`;
 
   const dlPcHighPoly = document.getElementById('dlPointCloudHighPoly');
-  dlPcHighPoly.href = highPolyPcHref;
+  dlPcHighPoly.href = highPolyPcHref || "#";
   dlPcHighPoly.onclick = (e) => handleHighPolyDownload(e, 'Chmura HighPoly (XYZ)', highPolyPcHref);
   const ptsFullShort = String(obj.specs?.pointCloud?.pointsFull || 'HighPoly').replace(' pkt RGB', ' pkt').replace(' 000 000', ' mln');
   document.getElementById('dlPointCloudHighPolyMeta').textContent = `${ptsFullShort} • ${shortenSizeLabel(obj.specs?.pointCloud?.fullFileSize, 'XYZ')}`;
@@ -1065,7 +1065,9 @@ function populateSidebar(obj, idx, total) {
   if (highPolyNotice) highPolyNotice.classList.add('hidden');
 
   const archiveNote = document.getElementById('archiveNote');
-  if (archiveNote) {
+  if (archiveNote && obj.archiveDownloadNote) {
+    archiveNote.textContent = obj.archiveDownloadNote;
+  } else if (archiveNote) {
     const hpSz = shortenSizeLabel(obj.specs?.highPoly?.fileSize, 'HighPoly OBJ');
     const stlSz = shortenSizeLabel(obj.specs?.stl?.fileSize, 'STL');
     const xyzSz = shortenSizeLabel(obj.specs?.pointCloud?.fullFileSize, 'XYZ');

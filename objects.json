@@ -6491,28 +6491,28 @@
       "manifestUrl": "objects/H_III_91/qa/H_III_91_wykaz_plikow.txt",
       "dimensionsMm": {
         "height": 309.63,
-        "width": 294.4,
-        "depth": 124.1,
-        "label": "309,63 × 294,40 × 124,10 mm"
+        "width": 293.85,
+        "depth": 124.24,
+        "label": "309,63 × 293,85 × 124,24 mm"
       },
       "specs": {
-        "digitization": "Fotogrametria (Canon EOS R5 C + EF 100mm Macro) • 545 zdjęć (522 dopasowanych) • RealityScan 2.2 + Blender 5.2 + RemBG",
-        "scaleMethod": "Jednostka: metr (m), skala 1:1 • Przymiar L-ruler (_D1A1709.jpg, 12,43 px/mm) + wzorzec ColorChecker",
+        "digitization": "Fotogrametria Canon EOS R5 C + EF 100 mm Macro. RealityScan 2.2 i Blender 5.2. Korpus z serii 205 ujęć stojącego obiektu, korona i podstawa z przebiegu obejmującego 545 ujęć.",
+        "scaleMethod": "Skala 1:1, współrzędne w metrach. Kalibracja na podstawie przymiaru L w RealityScan.",
         "pointCloud": {
-          "format": "XYZRGB (archiwum) / PLY RGB (web)",
+          "format": "XYZRGB z nowej rekonstrukcji (archiwum); PLY RGB z wcześniejszej wersji (podgląd web)",
           "pointsFull": "12 000 000 pkt RGB",
           "pointsWeb": "550 000 pkt RGB",
           "webFileSize": "7,87 MB",
-          "fullFileSize": "438,1 MB (.xyz, archiwum lokalne)",
+          "fullFileSize": "495,48 MB (.xyz, archiwum lokalne)",
           "webSpacing": "mediana 0,3214 mm • P95 0,5766 mm",
-          "fullSpacing": "3 strefy kontrolne: Góra obiektu med. 0,0609 mm (P95 0,1264 mm) • Część środkowa med. 0,0608 mm (P95 0,1260 mm) • Dolna partia / podstawa med. 0,0606 mm (P95 0,1262 mm)",
+          "fullSpacing": "Trzy strefy aktualnego XYZ: mediana 0,0610–0,0622 mm, P95 0,1249–0,1283 mm.",
           "specLimit": "limit dla 10–100 cm: mediana ≤ 0,50 mm, P95 ≤ 1,00 mm"
         },
         "highPoly": {
-          "triangles": "9 597 478 trójkątów",
-          "vertices": "4 804 721 wierzchołków",
-          "fileSize": "1126,4 MB (.obj + .mtl PBR, archiwum lokalne)",
-          "texture": "8192 × 8192 px PNG + 4K PBR (BaseColor / Roughness / Metallic / Normal)"
+          "triangles": "23 469 131 trójkątów",
+          "vertices": "11 742 529 wierzchołków",
+          "fileSize": "2665,85 MB (.obj, archiwum lokalne)",
+          "texture": "2 × 8192 × 8192 PNG diffuse oraz mapy PBR 4K dla obu materiałów"
         },
         "lowPolyGlb": {
           "triangles": "399 998 trójkątów",
@@ -6521,23 +6521,28 @@
           "texture": "2 zestawy PBR 2K (basecolor, metallic/roughness i normal)"
         },
         "stl": {
-          "triangles": "9 597 556 trójkątów",
-          "fileSize": "457,6 MB (.stl, archiwum lokalne)"
+          "triangles": "23 469 131 trójkątów",
+          "fileSize": "1173,46 MB (.stl, archiwum lokalne)"
         },
-        "filledAreas": "Nowa rekonstrukcja RealityScan. Korpus z serii 205 ujęć, korona i podstawa z serii 545 ujęć."
+        "filledAreas": "Korpus, korona i podstawa pochodzą z dwóch przebiegów RealityScan. Zachowano prześwity widoczne na zdjęciach. Przy prawym lwie nadal widać drobne ubytki.",
+        "deviation": {
+          "median": "0,01349 mm",
+          "p95": "0,06708 mm",
+          "within1mm": "100% próbek w 1 mm"
+        }
       },
       "qa": {
         "status": "Nowa wersja GLB",
         "sections": [
           {
-            "title": "Model webowy H_III_91",
+            "title": "Porównanie OBJ i GLB",
             "status": "INFO",
-            "detail": "Nowa rekonstrukcja RealityScan. Korpus z serii 205 ujęć, korona i podstawa z serii 545 ujęć."
+            "detail": "18 000 próbek powierzchni OBJ. Mediana 0,01349 mm, P95 0,06708 mm, 100% próbek w tolerancji 1 mm. Pomiar wykonano na siatce o identycznej geometrii jak publikowany GLB."
           },
           {
-            "title": "Dokumentacja archiwalna",
+            "title": "Raport źródłowy",
             "status": "INFO",
-            "detail": "Raport, pomiary odchyłek i dotychczasowe ilustracje QA dotyczą poprzedniej wersji modelu."
+            "detail": "Podlinkowany raport i wykaz archiwalny opisują wcześniejsze wydanie. PLY w podglądzie pochodzi z wcześniejszej wersji."
           }
         ]
       },
@@ -6582,7 +6587,8 @@
           "url": "objects/H_III_91/qa/assets/glb_overview_bottom.png",
           "caption": "Poprzednia wersja. Kontrola czystości podstawy / nóżek na poziomie Z = 0 mm bez pozostałości stołu."
         }
-      ]
+      ],
+      "archiveDownloadNote": "Najnowsze pliki High Poly i XYZ opisane na tej stronie są w lokalnym archiwum produkcyjnym."
     },
     {
       "id": "H_III_99",
